@@ -41,7 +41,6 @@ void run(int argc, _TCHAR* argv[]) {
 		cout << endl;
 
 
-		/*
 		MFST_TRACE_START                              // отладка
 			MFST::Mfst mfst(tables, GRB::getGreibach());  // автомат
 
@@ -50,7 +49,6 @@ void run(int argc, _TCHAR* argv[]) {
 
 		mfst.savededucation();									// сохранить правила вывода
 		mfst.printrules();                         // отладка: вывести правила вывода
-		*/
 
 
 

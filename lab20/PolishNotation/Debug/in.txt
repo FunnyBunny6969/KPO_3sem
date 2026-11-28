@@ -1,6 +1,17 @@
 integer function fi(integer x, integer y) 
 { 
 declare  integer z; 
+declare  integer a; 
+declare  integer b; 
+declare  integer c; 
+declare  integer d; 
+declare  integer e; 
+declare  integer y; 
+y = a*(b+c)-d/e;
+
+
+
+z=x*(x+y)+(strlen('123450')+2)*5; 
 z= x*(x+y); 
 return z;  
 };   

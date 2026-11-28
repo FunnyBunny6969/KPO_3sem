@@ -3,7 +3,7 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "Debug\\PN.obj",
+            "primary-output": "Debug\\PN.cpp.obj.dt.obj",
             "outputs": [
                 "Debug\\PN.cpp.obj.dt.module.json",
                 "Debug\\PN.cpp.obj.dt.d.json"

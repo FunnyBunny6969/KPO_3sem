@@ -27,6 +27,9 @@
 #define LEX_MAIN        'm'
 #define LEX_UNKNOWN     '?'
 
+#define LEX_FUNC_CALL '@' // лексема вызова функции в ПОЛИЗе
+
+
 
 namespace LT    // таблица лексем
 {

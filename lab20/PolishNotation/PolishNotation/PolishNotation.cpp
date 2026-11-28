@@ -1,69 +1,52 @@
 ﻿#include "PolishNotation.h"
 #include <iostream>
 #include <vector>
-#include <string>
 #include <stack>
-#include <algorithm>
-#include <sstream>
+
 using namespace std;
 
 namespace PN {
-    int GetPriority(LT::Entry entry, bool isFunc = false)
+
+    int GetPriority(char lex)
     {
-        // Функции имеют самый высокий приоритет, чтобы оставаться в стеке
-        if (isFunc) return 6;
-
-        char lex = entry.lexema[0];
-
         switch (lex)
         {
-            // Высший приоритет для мат. операторов (5)
-        case LEX_STAR:
-        case LEX_DIRSLASH:
-            return 5;
-
-            // Средний приоритет для мат. операторов (4)
-        case LEX_PLUS:
-        case LEX_MINUS:
-            return 4;
-
-            // Приоритеты для специальных и управляющих лексем
-        case LEX_COMMA:
-            return 1; // Разделитель аргументов
-
-        case LEX_EQUALS:
-        case LEX_PRINT:
-        case LEX_RETURN:
-        //case LEX_IF:
-        //case LEX_ELSE:
-            return 2; // Самый низкий приоритет (должны выходить последними)
-
-			// Скобки и неизвестные лексемы
         case LEX_LEFTHESIS:
         case LEX_RIGHTHESIS:
             return 0;
-
+        case LEX_COMMA:
+            return 1;
+        case LEX_PLUS:
+        case LEX_MINUS:
+            return 2;
+        case LEX_STAR:
+        case LEX_DIRSLASH:
+            return 3;
         default:
-            return 0; // Неизвестный оператор или операнд
+            return -1;
         }
     }
 
+    struct StackItem {
+        LT::Entry entry;
+        bool isFunc = false;
+    };
 
     bool PolishNotation(int lextable_pos, LT::LexTable& lextable, IT::IdTable& idtable)
     {
-        stack<pair<LT::Entry, int>> stack;
-        vector<pair<LT::Entry, int>> out_buffer;
+        stack<StackItem> st;
+        vector<LT::Entry> out_buffer;
 
-        // 1. Находим конец выражения (точка с запятой)
+        // 1. Ищем конец выражения (точку с запятой)
         int end_pos = lextable_pos;
         while (end_pos < lextable.size && lextable.table[end_pos].lexema[0] != LEX_SEMICOLON)
         {
             end_pos++;
         }
 
-        if (end_pos == lextable.size) return false;
+        if (end_pos >= lextable.size) return false;
 
-        // 2. Алгоритм Shunting-yard
+        // 2. Алгоритм сортировочной станции
         for (int i = lextable_pos; i < end_pos; ++i)
         {
             LT::Entry curr = lextable.table[i];
@@ -71,196 +54,153 @@ namespace PN {
 
             switch (lex)
             {
-                // A. Операнды: ID (переменная) и LITERAL
             case LEX_ID:
             case LEX_LITERAL:
             {
-                if (lex == LEX_ID)
+                // Если это вызов функции — кидаем в стек с флагом isFunc = true
+                if (lex == LEX_ID && curr.idxTI != LT_TI_NULLIDX)
                 {
                     IT::Entry itEntry = IT::GetEntry(idtable, curr.idxTI);
-                    // Если это функция, помещаем ее в стек операторов
                     if (itEntry.idtype == IT::F)
                     {
-                        int pCount = idtable.table[curr.idxTI].func_meta.n_params;
-                        stack.push({ curr, pCount });
-                        continue;
+                        st.push({ curr, true });
+                        break;
                     }
                 }
-                out_buffer.push_back({ curr, -1 }); // Операнд в буфер
+                // Обычная переменная или литерал сразу идут в выходной буфер
+                out_buffer.push_back(curr);
                 break;
             }
 
-            // B. Скобки и разделители
             case LEX_LEFTHESIS:
             {
-                stack.push({ curr, -1 });
+                st.push({ curr, false });
+                break;
+            }
+
+            case LEX_COMMA:
+            {
+                // Выталкиваем операторы до '('
+                while (!st.empty() && st.top().entry.lexema[0] != LEX_LEFTHESIS)
+                {
+                    out_buffer.push_back(st.top().entry);
+                    st.pop();
+                }
                 break;
             }
 
             case LEX_RIGHTHESIS:
             {
                 // Выталкиваем операторы до '('
-                while (!stack.empty() && stack.top().first.lexema[0] != LEX_LEFTHESIS)
+                while (!st.empty() && st.top().entry.lexema[0] != LEX_LEFTHESIS)
                 {
-                    out_buffer.push_back(stack.top());
-                    stack.pop();
+                    out_buffer.push_back(st.top().entry);
+                    st.pop();
                 }
 
-                if (!stack.empty()) stack.pop(); // Удаляем '('
+                if (st.empty()) return false; // Несогласованные скобки
+                st.pop(); // Удаляем '('
 
-                // Если на вершине стека была функция, выталкиваем ее
-                if (!stack.empty())
+                // Если под скобкой была функция — меняем её лексему на '@' и кидаем в буфер
+                if (!st.empty() && st.top().isFunc)
                 {
-                    pair<LT::Entry, int> top = stack.top();
-                    if (top.first.lexema[0] == LEX_ID)
-                    {
-                        IT::Entry itEntry = IT::GetEntry(idtable, top.first.idxTI);
-                        if (itEntry.idtype == IT::F)
-                        {
-                            out_buffer.push_back(top); // Функция идет после аргументов
-                            stack.pop();
-                        }
-                    }
+                    LT::Entry funcEntry = st.top().entry;
+                    st.pop();
+
+                    funcEntry.lexema[0] = LEX_FUNC_CALL; // '@' (idxTI остается от функции!)
+                    out_buffer.push_back(funcEntry);
                 }
                 break;
             }
 
-            case LEX_COMMA:
-            {
-                // Выталкиваем операторы до '(' (разделитель аргументов)
-                while (!stack.empty() && stack.top().first.lexema[0] != LEX_LEFTHESIS)
-                {
-                    out_buffer.push_back(stack.top());
-                    stack.pop();
-                }
-                break;
-            }
-
-            // C. Операторы (включая мат. операторы)
             case LEX_PLUS:
             case LEX_MINUS:
             case LEX_STAR:
             case LEX_DIRSLASH:
-            case LEX_EQUALS:
-            case LEX_PRINT:
-            case LEX_RETURN:
-            //case LEX_IF:
-            //case LEX_ELSE:
             {
-                while (!stack.empty())
+                while (!st.empty() && !st.top().isFunc &&
+                    GetPriority(st.top().entry.lexema[0]) >= GetPriority(lex))
                 {
-                    pair<LT::Entry, int> top = stack.top();
-                    char topLex = top.first.lexema[0];
-
-                    // Проверка, является ли вершина стека функцией
-                    bool topIsFunc = (topLex == LEX_ID && IT::GetEntry(idtable, top.first.idxTI).idtype == IT::F);
-
-                    // Условие для выталкивания: Приоритет вершины >= Приоритета текущей лексемы
-                    if (GetPriority(top.first, topIsFunc) >= GetPriority(curr))
-                    {
-                        // Операторы, которые останавливают выталкивание: '('
-                        if (topLex == LEX_LEFTHESIS) break;
-
-                        out_buffer.push_back(top);
-                        stack.pop();
-                    }
-                    else break;
+                    out_buffer.push_back(st.top().entry);
+                    st.pop();
                 }
-                stack.push({ curr, -1 });
+                st.push({ curr, false });
                 break;
             }
-            default: break;
+
+            default:
+                return false;
             }
         }
 
-        // 3. Очистка стека
-        while (!stack.empty())
+        // 3. Очищаем стек
+        while (!st.empty())
         {
-            // Если в стеке осталась скобка, это ошибка
-            if (stack.top().first.lexema[0] == LEX_LEFTHESIS) return false;
-            out_buffer.push_back(stack.top());
-            stack.pop();
+            if (st.top().entry.lexema[0] == LEX_LEFTHESIS) return false;
+            out_buffer.push_back(st.top().entry);
+            st.pop();
         }
 
-        // 4. Запись результатов в ТЛ и заполнение '#'
+        // 4. Записываем результат в таблицу лексем, остаток забиваем '#'
         int out_idx = 0;
         for (int i = lextable_pos; i < end_pos; ++i)
         {
             if (out_idx < out_buffer.size())
             {
-                lextable.table[i] = out_buffer[out_idx++].first;
+                lextable.table[i] = out_buffer[out_idx++];
             }
             else
             {
-                lextable.table[i].lexema[0] = FILLER_CHAR;
+                lextable.table[i].lexema[0] = FILLER_CHAR; // '#'
                 lextable.table[i].idxTI = LT_TI_NULLIDX;
                 lextable.table[i].sn = lextable.table[end_pos].sn;
             }
         }
 
-        // 5. Вывод ОПЗ (оставлен без изменений)
-        // ... (блок cout для печати ОПЗ)
-        cout << "Польская запись (строка " << lextable.table[lextable_pos].sn << "): ";
-        for (const auto& item : out_buffer)
-        {
-            LT::Entry entry = item.first;
-            int pCount = item.second;
-
-            if (entry.lexema[0] == LEX_ID || entry.lexema[0] == LEX_LITERAL)
-            {
-                IT::Entry itEntry = IT::GetEntry(idtable, entry.idxTI);
-                if (itEntry.idtype == IT::L)
-                {
-                    if (itEntry.iddatatype == IT::STR) cout << "'" << itEntry.value.vstr->str << "' ";
-                    else cout << itEntry.value.vint << " ";
-                }
-                else
-                {
-                    cout << itEntry.id;
-                    if (itEntry.idtype == IT::F && pCount != -1) cout << "@" << pCount;
-                    cout << " ";
-                }
-            }
-            else
-            {
-                cout << entry.lexema[0] << " ";
-            }
-        }
-        cout << endl;
-
         return true;
     }
 
+    void FindExpressions(LT::LexTable& lextable, IT::IdTable& idtable)
+    {
+        for (int i = 0; i < lextable.size; ++i)
+        {
+            char lex = lextable.table[i].lexema[0];
 
-    void FindExpressions(LT::LexTable& lextable, IT::IdTable& idtable) {
-        std::cout << "\n=== ПРЕОБРАЗОВАНИЕ В ПОЛИЗ ===\n";
-
-        for (int i = 0; i < lextable.size; ++i) {
-            char lexema = lextable.table[i].lexema[0];
-
-            if (lexema == FILLER_CHAR) continue;
-
-            if ((lexema == LEX_ID && 
-                i + 1 < lextable.size && 
-                lextable.table[i + 1].lexema[0] == LEX_EQUALS) ||
-                lexema == LEX_RETURN || 
-                lexema == LEX_PRINT) 
+            // Пропускаем объявления функций (tfi... или dtfi...)
+            if (lex == LEX_FUNCTION)
             {
-                int expr_start = i;
-
-
-                int t = expr_start;
-				LT::Entry current_entry = lextable.table[t];
-				char lexema = current_entry.lexema[0];
-                while (lexema != ';')
+                while (i < lextable.size && lextable.table[i].lexema[0] != LEX_RIGHTHESIS)
                 {
-					cout << lexema;
-					current_entry = lextable.table[++t];
-					lexema = current_entry.lexema[0];
+                    i++;
                 }
-				cout << endl;
+                continue;
+            }
 
-                PolishNotation(expr_start, lextable, idtable);
+            int expr_start = -1;
+
+            // Вариант 1: Присваивание (i = <выражение>;)
+            if (lex == LEX_ID && i + 1 < lextable.size && lextable.table[i + 1].lexema[0] == LEX_EQUALS)
+            {
+                expr_start = i + 2;
+            }
+            // Вариант 2: return или print
+            else if (lex == LEX_RETURN || lex == LEX_PRINT)
+            {
+                expr_start = i + 1;
+            }
+
+            if (expr_start != -1 && expr_start < lextable.size)
+            {
+                if (!PolishNotation(expr_start, lextable, idtable))
+                {
+                    cout << "Ошибка ПОЛИЗ в строке: " << lextable.table[i].sn << endl;
+                }
+
+                // Проматываем до точки с запятой
+                while (i < lextable.size && lextable.table[i].lexema[0] != LEX_SEMICOLON)
+                {
+                    i++;
+                }
             }
         }
     }

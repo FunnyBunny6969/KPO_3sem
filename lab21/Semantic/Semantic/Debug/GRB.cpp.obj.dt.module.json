@@ -3,7 +3,7 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "Debug\\GRB.obj",
+            "primary-output": "Debug\\GRB.cpp.obj.dt.obj",
             "outputs": [
                 "Debug\\GRB.cpp.obj.dt.module.json",
                 "Debug\\GRB.cpp.obj.dt.d.json"
