@@ -14,6 +14,8 @@ namespace Automata {
     extern const FST::FST GET;          // для "get"
     extern const FST::FST MAIN;         // для "main"
     extern const FST::FST BREAK;        // для "break"
+    extern const FST::FST WHILE;        // для "while"
+    extern const FST::FST IMPORT;       // для "import"
 
     // Автоматы для одиночных символов
     extern const FST::FST SEMICOLON;    // ;

@@ -3,6 +3,9 @@
 #include <cctype>
 #include <string>
 #include <iostream>
+#include <algorithm>
+#include <cstring>
+
 using namespace std;
 
 namespace LEX {
@@ -307,7 +310,7 @@ namespace LEX {
 		IT::Entry idEntry{}; // Обязательно зануляем структуру!
 
 		std::string litName = "L" + std::to_string(literalCount++);
-		int copyLen = std::min<int>(litName.length(), ID_MAXSIZE - 1);
+		int copyLen = std::min<int>(static_cast<int>(litName.length()), ID_MAXSIZE - 1);
 
 		memcpy(idEntry.id, litName.c_str(), copyLen);
 		idEntry.id[copyLen] = IN_CODE_ENDS;
@@ -351,12 +354,18 @@ namespace LEX {
 		else if (Automata::executeAutomata(Automata::STRING_LITERAL, word.c_str())) {
 			idEntry.iddatatype = IT::STR;
 			std::string content = word.substr(1, word.length() - 2);
-			int strLen = std::min<int>(content.length(), TI_STR_MAXSIZE - 1);
 
+			// Если строка больше буфера (254 символа с учетом '\0'), кидаем ошибку 206, чтобы не обрезать пути в import
+			if (content.length() >= TI_STR_MAXSIZE - 1) {
+				throw ERROR_THROW_LINE(206, lineNumber);
+			}
+
+			int strLen = static_cast<int>(content.length());
 			idEntry.value.vstr.len = static_cast<char>(strLen);
 			memcpy(idEntry.value.vstr.str, content.c_str(), strLen);
 			idEntry.value.vstr.str[strLen] = IN_CODE_ENDS;
 		}
+
 
 		int idIndex = CheckLiteralByValue(idTable, idEntry);
 		if (idIndex == TI_NULLIDX) {
@@ -387,29 +396,24 @@ namespace LEX {
 		for (int i = 0; i < lexTable.size; ++i) {
 			char code = lexTable.table[i].lexema[0];
 			const std::string& word = rawWords[i];
-
 			// 1. Вход в главную функцию main
 			if (code == LEX_MAIN) {
 				scopeStack.push_back(MAIN_SCOPE);
 				braceDepthInFunc = 0;
 				continue;
 			}
-
-			// 2. Открывающая круглая скобка после имени функции -> начинаются параметры
-			if (code == LEX_LEFTHESIS && i > 0 && lexTable.table[i - 1].lexema[0] == LEX_ID) {
-				int prevIdIdx = lexTable.table[i - 1].idxTI;
-				if (prevIdIdx != TI_NULLIDX && idTable.table[prevIdIdx].idtype == IT::F) {
-					insideFunctionParams = true;
-				}
+			// 2. Открывающая круглая скобка строго после заголовка объявления функции ([t] [f] [i] [(]) -> начинаются параметры
+			if (code == LEX_LEFTHESIS && i >= 3 &&
+				lexTable.table[i - 1].lexema[0] == LEX_ID &&
+				lexTable.table[i - 2].lexema[0] == LEX_FUNCTION) {
+				insideFunctionParams = true;
 				continue;
 			}
-
 			// 3. Закрывающая круглая скобка -> параметры функции закончились
 			if (code == LEX_RIGHTHESIS && insideFunctionParams) {
 				insideFunctionParams = false;
 				continue;
 			}
-
 			// 4. Контроль фигурных скобок и областей видимости (больше не ломается на switch/if!)
 			if (code == LEX_LEFTBRACE) {
 				if (scopeStack.size() > 1) {
@@ -427,16 +431,13 @@ namespace LEX {
 				}
 				continue;
 			}
-
 			// 5. Обработка идентификаторов с полным знанием контекста
 			if (code == LEX_ID) {
 				if (word.length() >= ID_MAXSIZE) {
 					throw ERROR_THROW_LINE(201, lexTable.table[i].sn);
 				}
-
 				char prevCode = (i > 0) ? lexTable.table[i - 1].lexema[0] : 0;
 				char prevPrevCode = (i > 1) ? lexTable.table[i - 2].lexema[0] : 0;
-
 				// Паттерн А: [тип] [function] [ID] -> Объявление функции
 				if (prevCode == LEX_FUNCTION && prevPrevCode == LEX_SHORT) {
 					IT::Entry idEntry{};
@@ -447,16 +448,10 @@ namespace LEX {
 					idEntry.value.vshort = TI_INT_DEFAULT;
 					idEntry.idxfirstLE = i;
 					idEntry.scope = GLOBAL_SCOPE;
-
-					// Проверка на повторное объявление функции
-					if (IT::IsId(idTable, idEntry.id, GLOBAL_SCOPE) != TI_NULLIDX) {
-						throw ERROR_THROW_LINE(202, lexTable.table[i].sn); // Код ошибки дубликата
-					}
-
+					// Добавляем каждую функцию в IT; проверку дубликатов отдаем семантике
 					IT::Add(idTable, idEntry, false);
 					int funcIdx = idTable.size - 1;
 					lexTable.table[i].idxTI = funcIdx;
-
 					scopeStack.push_back(funcIdx);
 					braceDepthInFunc = 0;
 				}
@@ -470,17 +465,11 @@ namespace LEX {
 					idEntry.value.vshort = TI_INT_DEFAULT;
 					idEntry.idxfirstLE = i;
 					idEntry.scope = scopeStack.back();
-
-					// Запрещаем две одинаковые переменные в одной области видимости
-					if (IT::IsId(idTable, idEntry.id, idEntry.scope) != TI_NULLIDX) {
-						throw ERROR_THROW_LINE(202, lexTable.table[i].sn);
-					}
-
+					// Проверку повторного объявления отдаем семантике;
+					// Но в IT добавляем в любом случае (или проверяем дубликаты в Semantic по idxfirstLE)
 					IT::Add(idTable, idEntry, false);
 					int varIdx = idTable.size - 1;
 					lexTable.table[i].idxTI = varIdx;
-
-					// Если это параметр функции — записываем его тип в метаданные функции
 					if (idEntry.idtype == IT::P) {
 						int funcIdx = scopeStack.back();
 						int pNum = idTable.table[funcIdx].func_meta.n_params;
@@ -490,71 +479,55 @@ namespace LEX {
 						idTable.table[funcIdx].func_meta.n_params++;
 					}
 				}
-				// Паттерн В: Использование уже объявленного идентификатора
+				// Паттерн В: Использование идентификатора (переменной, локальной или библиотечной функции)
 				else {
 					char idBuf[ID_MAXSIZE]{};
 					strncpy_s(idBuf, ID_MAXSIZE, word.c_str(), word.length());
-
-					// Сначала ищем в локальной области видимости, затем в глобальной
+					// Ищем сначала в текущей функции/main, затем в глобальной области
 					int foundIdx = IT::IsId(idTable, idBuf, scopeStack.back());
 					if (foundIdx == TI_NULLIDX && scopeStack.back() != GLOBAL_SCOPE) {
 						foundIdx = IT::IsId(idTable, idBuf, GLOBAL_SCOPE);
 					}
-
-					if (foundIdx == TI_NULLIDX) {
-						throw ERROR_THROW_LINE(208, lexTable.table[i].sn); // Необъявленный идентификатор
-					}
-
+					// Если не нашли (библиотечная функция из import или необъявленная переменная/функция) —
+					// просто записываем TI_NULLIDX, без выброса ошибки!
 					lexTable.table[i].idxTI = foundIdx;
 				}
 			}
 		}
 	}
-
-
-	void Analyze(const char* sourceCode, LT::LexTable& lexTable, IT::IdTable& idTable) {
+	void Analyze(const char* sourceCode, LT::LexTable& lexTable, IT::IdTable& idTable, std::vector<std::string>& outRawWords) {
+		outRawWords.clear();
 		std::vector<std::vector<std::string>> lines;
 		SplitIntoWords(sourceCode, lines);
-
-		std::vector<std::string> rawWords; // Храним исходные слова для 2-го прохода
 		int lineNumber = 1;
 		int wordNumber = 1;
 		int literalCount = 1;
-
 		// Проход 1: Токенизация и занесение литералов
 		for (const auto& line : lines) {
 			for (const auto& word : line) {
 				char code = Automata::getLexemeCode(word.c_str());
-
 				if (code == LEX_UNKNOWN) {
 					throw ERROR_THROW_IN(200, lineNumber, wordNumber);
 				}
-
 				LT::Entry lexEntry{};
 				lexEntry.lexema[0] = code;
 				lexEntry.lexema[1] = IN_CODE_ENDS;
 				lexEntry.sn = lineNumber;
 				lexEntry.idxTI = LT_TI_NULLIDX;
-
 				if (code == LEX_COMP) {
 					strcpy_s(lexEntry.op, sizeof(lexEntry.op), word.c_str());
 				}
-
 				if (code == LEX_LITERAL) {
 					lexEntry.idxTI = ProcessLiteral(word, lineNumber, lexTable.size, literalCount, idTable);
 				}
-
 				LT::Add(lexTable, lexEntry);
-				rawWords.push_back(word);
+				outRawWords.push_back(word);
 				wordNumber++;
 			}
 			lineNumber++;
 			wordNumber = 1;
 		}
-
 		// Проход 2: Разрешение областей видимости и заполнение таблицы идентификаторов
-		BuildIdentifierTable(lexTable, rawWords, idTable);
+		BuildIdentifierTable(lexTable, outRawWords, idTable);
 	}
-
-
 }

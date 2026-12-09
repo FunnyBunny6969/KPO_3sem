@@ -10,7 +10,10 @@ namespace GRB
 
 		// 1. Правило S — структура программы
 		Rule(NS('S'), GRB_ERROR_SERIES + 0,     // Неверная структура программы
-			6,
+			8, // 2 правила для Il; + 6 старых правил
+			Rule::Chain(3, TS('I'), TS('l'), TS(';')),
+			Rule::Chain(4, TS('I'), TS('l'), TS(';'), NS('S')),
+
 			Rule::Chain(5, TS('m'), TS('{'), NS('N'), TS('}'), TS(';')),
 			Rule::Chain(6, TS('m'), TS('{'), NS('N'), TS('}'), TS(';'), NS('S')),
 

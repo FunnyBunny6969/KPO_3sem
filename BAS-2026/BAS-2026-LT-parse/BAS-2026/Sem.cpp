@@ -2,6 +2,7 @@
 #include "Sem.h"
 #include "Error.h"
 #include <vector>
+#include <cstring>
 
 namespace Semantic {
 
@@ -23,12 +24,40 @@ namespace Semantic {
             return pos;
         }
 
+        // Проверка валидности индекса в IT (если LT_TI_NULLIDX / -1 -> ошибка 722)
+        const IT::Entry& SafeGetId(const LT::LexTable& lt, const IT::IdTable& it, int ltPos) {
+            int idx = lt.table[ltPos].idxTI;
+            if (idx == LT_TI_NULLIDX || idx < 0 || idx >= it.size) {
+                throw ERROR_THROW_LINE(722, lt.table[ltPos].sn);
+            }
+            return it.table[idx];
+        }
+
+        // Проверка повторного объявления переменных, параметров и функций в одной области видимости (723)
+        void CheckDuplicateDeclarations(const LT::LexTable& lt, const IT::IdTable& it) {
+            for (int i = 0; i < it.size; ++i) {
+                if (it.table[i].idtype == IT::L) continue;
+
+                for (int j = i + 1; j < it.size; ++j) {
+                    if (it.table[j].idtype == IT::L) continue;
+
+                    if (it.table[i].scope == it.table[j].scope &&
+                        strcmp(it.table[i].id, it.table[j].id) == 0) {
+                        int errLine = (it.table[j].idxfirstLE >= 0 && it.table[j].idxfirstLE < lt.size)
+                            ? lt.table[it.table[j].idxfirstLE].sn
+                            : 1;
+                        throw ERROR_THROW_LINE(723, errLine);
+                    }
+                }
+            }
+        }
+
         bool IsZeroConst(const LT::LexTable& lt, const IT::IdTable& it, int from, int to) {
             while (from < to && (lt.table[from].lexema[0] == LEX_LEFTHESIS || lt.table[from].lexema[0] == LEX_MINUS)) from++;
             while (to > from && lt.table[to - 1].lexema[0] == LEX_RIGHTHESIS) to--;
             if (from + 1 != to || lt.table[from].lexema[0] != LEX_LITERAL) return false;
 
-            const IT::Entry& lit = it.table[lt.table[from].idxTI];
+            const IT::Entry& lit = SafeGetId(lt, it, from);
             return lit.idtype == IT::L && lit.iddatatype == IT::SHORT && lit.value.vshort == 0;
         }
 
@@ -58,7 +87,8 @@ namespace Semantic {
 
                 // Идентификатор или вызов функции
                 if (lex == LEX_ID) {
-                    const IT::Entry& entry = it.table[lt.table[pos].idxTI];
+                    // Безопасно достаем запись из IT (если idxTI == -1 -> кинет 722)
+                    const IT::Entry& entry = SafeGetId(lt, it, pos);
 
                     // Вызов функции: id(...)
                     if (pos + 1 < to && lt.table[pos + 1].lexema[0] == LEX_LEFTHESIS) {
@@ -102,7 +132,7 @@ namespace Semantic {
 
                 // Литерал
                 if (lex == LEX_LITERAL) {
-                    const IT::Entry& lit = it.table[lt.table[pos].idxTI];
+                    const IT::Entry& lit = SafeGetId(lt, it, pos);
                     if (lit.iddatatype == IT::STR && lit.value.vstr.len == 0) {
                         throw ERROR_THROW_LINE(721, line);
                     }
@@ -168,6 +198,9 @@ namespace Semantic {
     bool Run(const LT::LexTable& lt, const IT::IdTable& it) {
         if (lt.size <= 0) throw ERROR_THROW(701);
 
+        // 1. Проверяем дубликаты переменных, параметров и функций в одной области видимости (723)
+        CheckDuplicateDeclarations(lt, it);
+
         int mainCount = 0;
         bool hasReturn = false;
         IT::IDDATATYPE funcRetType = IT::UNDEF;
@@ -179,7 +212,15 @@ namespace Semantic {
             char lex = lt.table[i].lexema[0];
             int line = lt.table[i].sn;
 
-            if (lex == LEX_MAIN) {
+            // Директива import "путь";
+            if (lex == LEX_IMPORT) {
+                const IT::Entry& lit = SafeGetId(lt, it, i + 1);
+                if (lit.iddatatype == IT::STR && lit.value.vstr.len == 0) {
+                    throw ERROR_THROW_LINE(721, line);
+                }
+                i += 3;
+            }
+            else if (lex == LEX_MAIN) {
                 if (++mainCount > 1) throw ERROR_THROW_LINE(702, line);
                 hasReturn = false;
                 funcRetType = IT::SHORT;
@@ -187,12 +228,16 @@ namespace Semantic {
                 i++;
             }
             else if (lex == LEX_SHORT && i + 2 < lt.size && lt.table[i + 1].lexema[0] == LEX_FUNCTION) {
-                const IT::Entry& fn = it.table[lt.table[i + 2].idxTI];
+                const IT::Entry& fn = SafeGetId(lt, it, i + 2);
                 if (fn.func_meta.n_params > IT_MAX_PARAMS) throw ERROR_THROW_LINE(703, line);
                 hasReturn = false;
                 funcRetType = fn.iddatatype;
                 funcLine = line;
                 i = FindCloseParen(lt, i + 3, lt.size) + 1;
+            }
+            // Обычное объявление переменной: short x;
+            else if (lex == LEX_SHORT) {
+                i = FindSemicolon(lt, i + 1) + 1;
             }
             else if (lex == LEX_LEFTBRACE) {
                 braceDepth++;
@@ -220,7 +265,7 @@ namespace Semantic {
                 i += 2;
             }
             else if (lex == LEX_GET) {
-                const IT::Entry& target = it.table[lt.table[i + 1].idxTI];
+                const IT::Entry& target = SafeGetId(lt, it, i + 1);
                 if (target.idtype != IT::V && target.idtype != IT::P) throw ERROR_THROW_LINE(708, line);
                 i += 3;
             }
@@ -240,7 +285,7 @@ namespace Semantic {
             else if (lex == LEX_ID) {
                 int semi = FindSemicolon(lt, i + 1);
                 if (i + 1 < lt.size && lt.table[i + 1].lexema[0] == LEX_EQUALS) {
-                    const IT::Entry& lhs = it.table[lt.table[i].idxTI];
+                    const IT::Entry& lhs = SafeGetId(lt, it, i);
                     if (lhs.idtype != IT::V && lhs.idtype != IT::P) throw ERROR_THROW_LINE(707, line);
                     if (lhs.iddatatype != CheckExpr(lt, it, i + 2, semi)) {
                         throw ERROR_THROW_LINE(706, line);

@@ -4,6 +4,7 @@
 #include "MFST.h"
 #include "Sem.h"
 #include "CodeGen.h"
+#include "LibLoader.h"
 
 #include <iostream>
 #include <cstdlib>
@@ -63,13 +64,14 @@ int _tmain(int argc, _TCHAR* argv[])
         cout << "\n=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===" << endl;
         *log.stream << "\n=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===" << endl;
 
-        tables.lexTable = LT::Create(LT_MAXSIZE);
-        tables.idTable = IT::Create(TI_MAXSIZE);
+        LEX::LEX tables(LT_MAXSIZE, TI_MAXSIZE);
         tablesInitialized = true;
 
-        IT::InitBuiltins(tables.idTable);
+        
+        //IT::InitBuiltins(tables.idTable);
         TestLexer::TestSplitter(in, log);
-        LEX::Analyze((const char*)in.text, tables.lexTable, tables.idTable);
+        std::vector<std::string> rawWords;
+        LEX::Analyze((const char*)in.text, tables.lexTable, tables.idTable, rawWords);
 
         TestLT::PrintLexTable(tables.lexTable, log);
         TestIT::PrintTable(tables.idTable, log);
@@ -87,6 +89,14 @@ int _tmain(int argc, _TCHAR* argv[])
         mfst.printrules();
 
         cout << "Синтаксический анализ выполнен без ошибок." << endl;
+
+        // Загрузка .lib файлов из import и долинковка -1 в LT
+        LibLoader::ResolveImports(tables.lexTable, tables.idTable, rawWords, parm.in);
+        // Обновляем дамп IT в логе после подгрузки библиотечных функций (для наглядности на защите)
+        *log.stream << "\n=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===" << endl;
+        TestIT::PrintTable(tables.idTable, log);
+        TestLexer::PrintFunctionParameters(tables.idTable, log);
+
 
         if (Semantic::Run(tables.lexTable, tables.idTable)) {
             cout << "Семантический анализ выполнен без ошибок." << endl;

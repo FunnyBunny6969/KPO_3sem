@@ -24,9 +24,10 @@ namespace LEX {
         std::vector<std::vector<std::string>>& lines
     );
 
-    void Analyze(
-        const char* sourceCode,
+    void Analyze(const char* sourceCode,
         LT::LexTable& lexTable,
-        IT::IdTable& idTable
+        IT::IdTable& idTable,
+        std::vector<std::string>& outRawWords
     );
 }
+

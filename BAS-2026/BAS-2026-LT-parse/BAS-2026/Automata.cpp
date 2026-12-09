@@ -2,6 +2,52 @@
 #include "Automata.h"
 
 namespace Automata {
+	bool executeAutomata(const FST::FST& automata, const char* text) {
+		FST::FST tempAutomata(text, automata.nstates, automata.nodes[0]);
+		for (short i = 1; i < automata.nstates; i++) {
+			tempAutomata.nodes[i] = automata.nodes[i];
+		}
+		return FST::execute(tempAutomata);
+	}
+
+
+	char getLexemeCode(const char* text) {
+		if (executeAutomata(BREAK, text))              return LEX_BREAK;
+		if (executeAutomata(SHORT, text))              return LEX_SHORT;
+		if (executeAutomata(CHAR, text))               return LEX_CHAR;
+		if (executeAutomata(STRING, text))             return LEX_STRING;
+		if (executeAutomata(FUNCTION, text))           return LEX_FUNCTION;
+		if (executeAutomata(RETURN, text))             return LEX_RETURN;
+		if (executeAutomata(PRINT, text))              return LEX_PRINT;
+		if (executeAutomata(GET, text))                return LEX_GET;
+		if (executeAutomata(MAIN, text))               return LEX_MAIN;
+		if (executeAutomata(WHILE, text))              return LEX_WHILE;
+		if (executeAutomata(IMPORT, text))             return LEX_IMPORT;
+		if (executeAutomata(IDENTIFIER, text))         return LEX_ID;
+		if (executeAutomata(HEX_NUMBER_LITERAL, text)) return LEX_LITERAL;
+		if (executeAutomata(NUMBER_LITERAL, text))     return LEX_LITERAL;
+		if (executeAutomata(CHAR_LITERAL, text))       return LEX_LITERAL;
+		if (executeAutomata(STRING_LITERAL, text))     return LEX_LITERAL;
+		if (executeAutomata(COMP_OPERATOR, text))      return LEX_COMP;
+		if (executeAutomata(SEMICOLON, text))          return LEX_SEMICOLON;
+		if (executeAutomata(COLON, text))              return LEX_COLON;
+		if (executeAutomata(COMMA, text))              return LEX_COMMA;
+		if (executeAutomata(LEFTPAREN, text))          return LEX_LEFTHESIS;
+		if (executeAutomata(RIGHTPAREN, text))         return LEX_RIGHTHESIS;
+		if (executeAutomata(LEFTBRACE, text))          return LEX_LEFTBRACE;
+		if (executeAutomata(RIGHTBRACE, text))         return LEX_RIGHTBRACE;
+		if (executeAutomata(ASSIGN, text))             return LEX_EQUALS;
+		if (executeAutomata(PLUS, text))               return LEX_PLUS;
+		if (executeAutomata(MINUS, text))              return LEX_MINUS;
+		if (executeAutomata(STAR, text))               return LEX_STAR;
+		if (executeAutomata(SLASH, text))              return LEX_DIRSLASH;
+		if (executeAutomata(BIT_AND, text))            return LEX_BIT_AND;
+		if (executeAutomata(BIT_OR, text))             return LEX_BIT_OR;
+		if (executeAutomata(BIT_NOT, text))            return LEX_BIT_NOT;
+		return LEX_UNKNOWN;
+	}
+
+
 	// ========== КЛЮЧЕВЫЕ СЛОВА ==========
 	const FST::FST SHORT = FST::FST(
 		"", 6,
@@ -101,6 +147,17 @@ namespace Automata {
 		FST::NODE(1, FST::RELATION('i', 3)),
 		FST::NODE(1, FST::RELATION('l', 4)),
 		FST::NODE(1, FST::RELATION('e', 5)),
+		FST::NODE()
+	);
+
+	const FST::FST IMPORT = FST::FST(
+		"", 7,
+		FST::NODE(1, FST::RELATION('i', 1)),
+		FST::NODE(1, FST::RELATION('m', 2)),
+		FST::NODE(1, FST::RELATION('p', 3)),
+		FST::NODE(1, FST::RELATION('o', 4)),
+		FST::NODE(1, FST::RELATION('r', 5)),
+		FST::NODE(1, FST::RELATION('t', 6)),
 		FST::NODE()
 	);
 
@@ -701,50 +758,4 @@ namespace Automata {
 		FST::NODE(1, FST::RELATION('~', 1)),
 		FST::NODE()
 	);
-
-
-
-	bool executeAutomata(const FST::FST & automata, const char* text) {
-		FST::FST tempAutomata(text, automata.nstates, automata.nodes[0]);
-		for (short i = 1; i < automata.nstates; i++) {
-			tempAutomata.nodes[i] = automata.nodes[i];
-		}
-		return FST::execute(tempAutomata);
-	}
-
-
-	char getLexemeCode(const char* text) {
-		if (executeAutomata(BREAK, text))    return LEX_BREAK;
-		if (executeAutomata(SHORT, text))    return LEX_SHORT;
-		if (executeAutomata(CHAR, text))     return LEX_CHAR;
-		if (executeAutomata(STRING, text))   return LEX_STRING;
-		if (executeAutomata(FUNCTION, text)) return LEX_FUNCTION;
-		if (executeAutomata(RETURN, text))   return LEX_RETURN;
-		if (executeAutomata(PRINT, text))    return LEX_PRINT;
-		if (executeAutomata(GET, text))      return LEX_GET;
-		if (executeAutomata(MAIN, text))     return LEX_MAIN;
-		if (executeAutomata(WHILE, text))    return LEX_WHILE;
-		if (executeAutomata(IDENTIFIER, text)) return LEX_ID;
-		if (executeAutomata(HEX_NUMBER_LITERAL, text)) return LEX_LITERAL;
-		if (executeAutomata(NUMBER_LITERAL, text))     return LEX_LITERAL;
-		if (executeAutomata(CHAR_LITERAL, text))       return LEX_LITERAL;
-		if (executeAutomata(STRING_LITERAL, text))     return LEX_LITERAL;
-		if (executeAutomata(COMP_OPERATOR, text)) return LEX_COMP;
-		if (executeAutomata(SEMICOLON, text))  return LEX_SEMICOLON;
-		if (executeAutomata(COLON, text))      return LEX_COLON;
-		if (executeAutomata(COMMA, text))      return LEX_COMMA;
-		if (executeAutomata(LEFTPAREN, text))  return LEX_LEFTHESIS;
-		if (executeAutomata(RIGHTPAREN, text)) return LEX_RIGHTHESIS;
-		if (executeAutomata(LEFTBRACE, text))  return LEX_LEFTBRACE;
-		if (executeAutomata(RIGHTBRACE, text)) return LEX_RIGHTBRACE;
-		if (executeAutomata(ASSIGN, text))     return LEX_EQUALS;
-		if (executeAutomata(PLUS, text))       return LEX_PLUS;
-		if (executeAutomata(MINUS, text))      return LEX_MINUS;
-		if (executeAutomata(STAR, text))       return LEX_STAR;
-		if (executeAutomata(SLASH, text))      return LEX_DIRSLASH;
-		if (executeAutomata(BIT_AND, text))    return LEX_BIT_AND;
-		if (executeAutomata(BIT_OR, text))     return LEX_BIT_OR;
-		if (executeAutomata(BIT_NOT, text))    return LEX_BIT_NOT;
-		return LEX_UNKNOWN;
-	}
 }

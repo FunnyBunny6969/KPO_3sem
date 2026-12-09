@@ -65,7 +65,7 @@ namespace IT {
             // Копируем строковое значение
             idtable.table[idtable.size].value.vstr.len = entry.value.vstr.len;
             strncpy_s(idtable.table[idtable.size].value.vstr.str,
-                ID_REALSIZE - 1,
+                TI_STR_MAXSIZE - 2, 
                 entry.value.vstr.str,
                 _TRUNCATE);
         }

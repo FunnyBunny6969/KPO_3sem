@@ -85,8 +85,10 @@ namespace Log {
 	void WriteError(LOG log, Error::ERROR error) {
 		*log.stream << "Ошибка " << error.id << ": " << error.message;
 		if (error.inext.line != -1) {
-			*log.stream << ", строка " << error.inext.line
-				<< ", позиция " << error.inext.col;
+			*log.stream << ", строка " << error.inext.line;
+			if (error.inext.col != -1) {
+				*log.stream << ", позиция " << error.inext.col;
+			}
 		}
 		*log.stream << std::endl << std::endl;
 	}

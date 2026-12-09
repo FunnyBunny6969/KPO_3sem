@@ -24,10 +24,26 @@ namespace CodeGen {
 
 		const IT::Entry& entry = it_.table[idxTI];
 		if (entry.idxfirstLE == -1) {
-			return std::string("_std_") + entry.id;
+			auto typeChar = [](IT::IDDATATYPE dt) -> char {
+				if (dt == IT::SHORT) return 's';
+				if (dt == IT::CHAR)  return 'c';
+				if (dt == IT::STR)   return 't';
+				return 's';
+				};
+
+			std::string mangled = "_bas_";
+			mangled += typeChar(entry.iddatatype);
+			mangled += '_';
+			mangled += entry.id;
+			for (int p = 0; p < entry.func_meta.n_params; ++p) {
+				mangled += '_';
+				mangled += typeChar(entry.func_meta.params_types[p]);
+			}
+			return mangled;
 		}
 		return std::string("F_") + entry.id + "_" + std::to_string(idxTI);
 	}
+
 
 	int Generator::FindCloseParen(int openPos, int limit) const {
 		int depth = 0;
@@ -88,22 +104,53 @@ namespace CodeGen {
 		ss << ".586\n"
 			<< ".model flat, stdcall\n"
 			<< "includelib libucrt.lib\n"
-			<< "includelib kernel32.lib\n"
-			<< "includelib StdLib.lib\n\n"
-			<< "ExitProcess PROTO :DWORD\n"
+			<< "includelib kernel32.lib\n";
+
+		// Автоматически подключаем все библиотеки из директив import "путь"; ('I' 'l' ';')
+		for (int i = 0; i + 2 < lt_.size; ++i) {
+			if (lt_.table[i].lexema[0] == LEX_IMPORT &&
+				lt_.table[i + 1].lexema[0] == LEX_LITERAL &&
+				lt_.table[i + 2].lexema[0] == LEX_SEMICOLON) {
+
+				int litIdx = lt_.table[i + 1].idxTI;
+				if (litIdx >= 0 && litIdx < it_.size && it_.table[litIdx].iddatatype == IT::STR) {
+					std::string libPath(it_.table[litIdx].value.vstr.str,
+						static_cast<unsigned char>(it_.table[litIdx].value.vstr.len));
+					if (libPath.find('.') == std::string::npos) {
+						libPath += ".lib";
+					}
+					ss << "includelib \"" << libPath << "\"\n";
+				}
+				i += 2;
+			}
+		}
+
+		ss << "\nExitProcess PROTO :DWORD\n"
 			<< "SetConsoleCP PROTO :DWORD\n"
 			<< "SetConsoleOutputCP PROTO :DWORD\n\n"
 			<< "_std_print_short PROTO :SDWORD\n"
 			<< "_std_print_char  PROTO :DWORD\n"
 			<< "_std_print_str   PROTO :DWORD\n"
 			<< "_std_input_short PROTO\n"
-			<< "_std_input_char  PROTO\n"
-			<< "_std_pow         PROTO :SDWORD, :SDWORD\n"
-			<< "_std_itos        PROTO :SDWORD\n"
-			<< "_std_topolish    PROTO :DWORD\n\n";
+			<< "_std_input_char  PROTO\n";
+
+		// Автоматически генерируем PROTO для всех импортированных функций из IT (idxfirstLE == -1)
+		for (int i = 0; i < it_.size; ++i) {
+			const IT::Entry& entry = it_.table[i];
+			if (entry.idtype == IT::F && entry.idxfirstLE == -1) {
+				ss << GetMasmFuncName(i) << " PROTO";
+				for (int p = 0; p < entry.func_meta.n_params; ++p) {
+					ss << (p == 0 ? " " : ", ");
+					ss << (entry.func_meta.params_types[p] == IT::SHORT ? ":SDWORD" : ":DWORD");
+				}
+				ss << "\n";
+			}
+		}
+		ss << "\n";
 
 		Out::WriteString(out_, ss.str());
 	}
+
 
 	void Generator::EmitDataSection() {
 		std::ostringstream ss;
@@ -290,7 +337,7 @@ namespace CodeGen {
 						<< "    mov " << GetMasmVarName(varIdxTI) << ", eax\n";
 				}
 				else if (dt == IT::CHAR) {
-					inpSs << "    call std_input_char\n"
+					inpSs << "    call _std_input_char\n"
 						<< "    mov " << GetMasmVarName(varIdxTI) << ", eax\n";
 				}
 				Out::WriteString(out_, inpSs.str());

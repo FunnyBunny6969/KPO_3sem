@@ -17,6 +17,7 @@
 #define LEX_MAIN        'm'         // main
 #define LEX_WHILE       'w'         // while
 #define LEX_BREAK       'b'         // break
+#define LEX_IMPORT      'I'         // import
 #define LEX_SEMICOLON   ';'         // ;
 #define LEX_COMMA       ','         // ,
 #define LEX_COLON       ':'         // :
