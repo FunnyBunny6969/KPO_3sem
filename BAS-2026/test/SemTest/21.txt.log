@@ -1,0 +1,124 @@
+---- Протокол ------ 28.11.2026 16:03:58 ----------------------
+---- Параметры ------
+-log: SemTest\21.txt.log
+-out: SemTest\21.txt.out
+-in: SemTest\21.txt
+---- Исходные данные ------
+Количество символов: 59
+Проигнорировано:     6
+Количество строк:    7
+
+=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===
+=== РЕЗУЛЬТАТ РАЗБИВКИ ===
+Строка 1 (1 слов): [main] 
+Строка 2 (1 слов): [{] 
+Строка 3 (3 слов): [string] [empty_s] [;] 
+Строка 4 (4 слов): [empty_s] [=] [''] [;] 
+Строка 5 (3 слов): [return] [0] [;] 
+Строка 6 (2 слов): [}] [;] 
+Всего строк: 6
+----- ТАБЛИЦА ЛЕКСЕМ -----
+01 m
+02 {
+03 ti;
+04 i=l;
+05 rl;
+06 };
+IT (Identifier Table): size=6
+Index  Identifier      Type     DataType FirstLT      Scope           Value
+--------------------------------------------------------------------
+0      pow             FUNC     SHORT    -1           GLOBAL          -
+1      itos            FUNC     STR      -1           GLOBAL          -
+2      topolish        FUNC     STR      -1           GLOBAL          -
+3      L1              LIT      STR      7            GLOBAL          ''
+4      L2              LIT      SHORT    10           GLOBAL          0
+5      empty_s         VAR      STR      3            MAIN            -
+
+--- FUNCTION METADATA DUMP ---
+FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
+---------------------------------+--------------+----------------------------
+pow                              |            2 | INT, INT
+itos                             |            1 | INT
+topolish                         |            1 | STRING
+---------------------------------+--------------+----------------------------
+
+=== СИНТАКСИЧЕСКИЙ АНАЛИЗ (MFST) ===
+0   : S->m{N};            m{ti;i=l;rl;};                S$                  
+0   : SAVESTATE:          1
+0   :                     m{ti;i=l;rl;};                m{N};$              
+1   :                     {ti;i=l;rl;};                 {N};$               
+2   :                     ti;i=l;rl;};                  N};$                
+3   : N->ti;              ti;i=l;rl;};                  N};$                
+3   : SAVESTATE:          2
+3   :                     ti;i=l;rl;};                  ti;};$              
+4   :                     i;i=l;rl;};                   i;};$               
+5   :                     ;i=l;rl;};                    ;};$                
+6   :                     i=l;rl;};                     };$                 
+7   : TS_NOK/NS_NORULECHAIN
+7   : RESSTATE            
+7   :                     ti;i=l;rl;};                  N};$                
+8   : N->ti;N             ti;i=l;rl;};                  N};$                
+8   : SAVESTATE:          2
+8   :                     ti;i=l;rl;};                  ti;N};$             
+9   :                     i;i=l;rl;};                   i;N};$              
+10  :                     ;i=l;rl;};                    ;N};$               
+11  :                     i=l;rl;};                     N};$                
+12  : N->i=E;             i=l;rl;};                     N};$                
+12  : SAVESTATE:          3
+12  :                     i=l;rl;};                     i=E;};$             
+13  :                     =l;rl;};                      =E;};$              
+14  :                     l;rl;};                       E;};$               
+15  : E->l                l;rl;};                       E;};$               
+15  : SAVESTATE:          4
+15  :                     l;rl;};                       l;};$               
+16  :                     ;rl;};                        ;};$                
+17  :                     rl;};                         };$                 
+18  : TS_NOK/NS_NORULECHAIN
+18  : RESSTATE            
+18  :                     l;rl;};                       E;};$               
+19  : E->lM               l;rl;};                       E;};$               
+19  : SAVESTATE:          4
+19  :                     l;rl;};                       lM;};$              
+20  :                     ;rl;};                        M;};$               
+21  : TNS_NORULECHAIN/NS_NORULE
+21  : RESSTATE            
+21  :                     l;rl;};                       E;};$               
+22  : TNS_NORULECHAIN/NS_NORULE
+22  : RESSTATE            
+22  :                     i=l;rl;};                     N};$                
+23  : N->i=E;N            i=l;rl;};                     N};$                
+23  : SAVESTATE:          3
+23  :                     i=l;rl;};                     i=E;N};$            
+24  :                     =l;rl;};                      =E;N};$             
+25  :                     l;rl;};                       E;N};$              
+26  : E->l                l;rl;};                       E;N};$              
+26  : SAVESTATE:          4
+26  :                     l;rl;};                       l;N};$              
+27  :                     ;rl;};                        ;N};$               
+28  :                     rl;};                         N};$                
+29  : N->rE;              rl;};                         N};$                
+29  : SAVESTATE:          5
+29  :                     rl;};                         rE;};$              
+30  :                     l;};                          E;};$               
+31  : E->l                l;};                          E;};$               
+31  : SAVESTATE:          6
+31  :                     l;};                          l;};$               
+32  :                     ;};                           ;};$                
+33  :                     };                            };$                 
+34  :                     ;                             ;$                  
+35  :                                                   $                   
+36  : LENTA_END           
+37  : -------> NS_LENTA_END
+--------------------------------------------------------------
+Всего лексем 14, Синтаксический анализ выполнен без ошибок
+== ДЕРЕВО РАЗБОРА ==
+
+0   : S->m{N};            
+2   : N->ti;N             
+5   : N->i=E;N            
+7   : E->l                
+9   : N->rE;              
+10  : E->l                
+==========================================================================================
+Ошибка 721: Использование пустого строкового литерала недопустимо, строка 4
+

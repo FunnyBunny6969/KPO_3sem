@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstring>
 #include <algorithm>
+#include <windows.h>
 
 namespace LibLoader {
 
@@ -75,33 +76,29 @@ namespace LibLoader {
         }
 
         std::filesystem::path ResolveLibraryPath(const std::string& rawImportStr,
-            const std::filesystem::path& sourceFilePath) {
+            const std::filesystem::path& /*sourceFilePath*/) {
             std::filesystem::path p(rawImportStr);
             if (!p.has_extension()) {
                 p.replace_extension(".lib");
             }
             p.make_preferred();
 
-            if (p.is_absolute() || std::filesystem::exists(p)) {
-                return p;
+            // 1. Если пользователь прописал явный путь (абсолютный или с директориями, например "C:/Libs/MyLib.lib" или "../MyLib.lib")
+            if (p.is_absolute() || p.has_parent_path()) {
+                return p; // Вернет точный путь как есть; если файла там нет -> кинет ошибку 300
             }
-
-            if (!sourceFilePath.empty() && sourceFilePath.has_parent_path()) {
-                std::filesystem::path relToSrc = sourceFilePath.parent_path() / p;
-                relToSrc.make_preferred();
-                if (std::filesystem::exists(relToSrc)) {
-                    return relToSrc;
-                }
-
-                std::filesystem::path inLibs = sourceFilePath.parent_path() / "libs" / p;
-                inLibs.make_preferred();
-                if (std::filesystem::exists(inLibs)) {
-                    return inLibs;
-                }
+            
+            // 2. Если указано только имя файла ("StdLib.lib" или "StdLib") -> ищем строго рядом с BAS-2026.exe
+            wchar_t exeBuf[MAX_PATH]{};
+            if (GetModuleFileNameW(NULL, exeBuf, MAX_PATH) > 0) {
+                std::filesystem::path nearExe = std::filesystem::path(exeBuf).parent_path() / p;
+                nearExe.make_preferred();
+                return nearExe;
             }
 
             return p;
         }
+
 
         std::vector<ExternalFunc> ReadExportsFromLib(const std::filesystem::path& libPath, int line) {
             std::ifstream file(libPath, std::ios::binary);
