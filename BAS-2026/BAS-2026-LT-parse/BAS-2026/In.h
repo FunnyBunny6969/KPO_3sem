@@ -19,7 +19,7 @@
 /*	@		A		B		C		D		E		F		G		H		I		J		K		L		M		N		O	*/   \
 	IN::F,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 \
 /*	P		Q		R		S		T		U		V		W		X		Y		Z		[		\		]		^		_	*/   \
-	IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::R,	 IN::F,	 IN::R,	 IN::F,	 IN::T,	 \
+	IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::R,	 IN::T,	 IN::R,	 IN::F,	 IN::T,	 \
 /*	`		a		b		c		d		e		f		g		h		i		j		k		l		m		n		o	*/	 \
 	IN::F,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 \
 /*	p		q		r		s		t		u		v		w		x		y		z		{		|		}		~		DEL	*/   \

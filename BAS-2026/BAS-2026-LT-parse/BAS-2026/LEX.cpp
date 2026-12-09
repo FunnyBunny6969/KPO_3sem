@@ -353,7 +353,22 @@ namespace LEX {
 		// 4. Строковый литерал
 		else if (Automata::executeAutomata(Automata::STRING_LITERAL, word.c_str())) {
 			idEntry.iddatatype = IT::STR;
-			std::string content = word.substr(1, word.length() - 2);
+			std::string raw = word.substr(1, word.length() - 2);
+			std::string content;
+			for (size_t k = 0; k < raw.size(); ++k) {
+				if (raw[k] == '\\' && k + 1 < raw.size()) {
+					char next = raw[k + 1];
+					if (next == '\'' || next == '\\') {
+						content += next;
+						++k;
+						continue;
+					}
+					else if (next == 'n') { content += '\n'; ++k; continue; }
+					else if (next == 't') { content += '\t'; ++k; continue; }
+					else if (next == 'r') { content += '\r'; ++k; continue; }
+				}
+				content += raw[k];
+			}
 
 			// Если строка больше буфера (254 символа с учетом '\0'), кидаем ошибку 206, чтобы не обрезать пути в import
 			if (content.length() >= TI_STR_MAXSIZE - 1) {

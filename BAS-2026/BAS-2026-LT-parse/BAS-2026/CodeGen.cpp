@@ -190,6 +190,9 @@ namespace CodeGen {
 		for (int i = 0; i < it_.size; ++i) {
 			const IT::Entry& entry = it_.table[i];
 			if (entry.idtype != IT::V && entry.idtype != IT::P) continue;
+			// Переменные и параметры пользовательских функций (scope >= 0) теперь живут в стеке (LOCAL)
+			if (entry.scope >= 0) continue;
+
 
 			std::string masmName = GetMasmVarName(i);
 			if (entry.iddatatype == IT::SHORT) {
@@ -280,11 +283,22 @@ namespace CodeGen {
 			}
 			ss << "\n";
 
+			// Выделяем на стеке все локальные переменные и копии параметров этой функции (для рекурсии!)
+			for (int k = 0; k < it_.size; ++k) {
+				const IT::Entry& localEntry = it_.table[k];
+				if (localEntry.scope == funcIdxTI && (localEntry.idtype == IT::V || localEntry.idtype == IT::P)) {
+					std::string masmType = (localEntry.iddatatype == IT::SHORT) ? "SDWORD" : "DWORD";
+					ss << "    LOCAL " << GetMasmVarName(k) << ":" << masmType << "\n";
+				}
+			}
+			ss << "\n";
+
 			for (size_t p = 0; p < paramIdxTI.size(); ++p) {
 				ss << "    mov eax, P_ARG_" << p << "\n"
 					<< "    mov " << GetMasmVarName(paramIdxTI[p]) << ", eax\n";
 			}
 			ss << "\n";
+
 
 			pos = closeParen + 1;
 		}
