@@ -59,6 +59,7 @@ int _tmain(int argc, _TCHAR* argv[])
         // Чтение и предварительная очистка исходного файла
         in = In::getin(parm.in);
         Log::WriteIn(log, in);
+        cout << in.text << endl;
 
         // Лексический анализ и построение таблиц LT и IT
         cout << "\n=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===" << endl;

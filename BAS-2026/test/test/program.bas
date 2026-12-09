@@ -167,6 +167,6 @@ main
 
     // Ну и польская запись по рофлу
     print topolish('(a + b) * (c - 2)');
-    print 'Its ok';
+    print 'It\ns ok';
     return 0;
 };

@@ -461,8 +461,8 @@ namespace Automata {
 	);
 
 
-	const FST::FST STRING_LITERAL = FST::FST(
-		"", 3,
+		const FST::FST STRING_LITERAL = FST::FST(
+		"", 4,
 		FST::NODE(1, FST::RELATION('\'', 1)),
 		FST::NODE(256,
 			// Символы 0x01-0x1F (управляющие)
@@ -498,7 +498,7 @@ namespace Automata {
 			FST::RELATION('Q', 1), FST::RELATION('R', 1), FST::RELATION('S', 1),
 			FST::RELATION('T', 1), FST::RELATION('U', 1), FST::RELATION('V', 1),
 			FST::RELATION('W', 1), FST::RELATION('X', 1), FST::RELATION('Y', 1),
-			FST::RELATION('Z', 1), FST::RELATION('[', 1), FST::RELATION('\\', 1),
+			FST::RELATION('Z', 1), FST::RELATION('[', 1), FST::RELATION('\\', 2),
 			FST::RELATION(']', 1), FST::RELATION('^', 1), FST::RELATION('_', 1),
 			FST::RELATION('`', 1), FST::RELATION('a', 1), FST::RELATION('b', 1),
 			FST::RELATION('c', 1), FST::RELATION('d', 1), FST::RELATION('e', 1),
@@ -645,10 +645,22 @@ namespace Automata {
 			FST::RELATION(0xFE, 1), // ю
 			FST::RELATION(0xFF, 1), // я
 
-			FST::RELATION('\'', 2)
+			FST::RELATION('\'', 3)
+		),
+		// Состояние 2: экранированный символ после '\\' -> возвращаемся в 1
+		FST::NODE(7,
+			FST::RELATION('\'', 1),
+			FST::RELATION('\\', 1),
+			FST::RELATION('"', 1),
+			FST::RELATION('n', 1),
+			FST::RELATION('t', 1),
+			FST::RELATION('r', 1),
+			FST::RELATION('0', 1)
 		),
 		FST::NODE()
 	);
+
+
 
 	// ========== ОПЕРАТОРЫ И РАЗДЕЛИТЕЛИ ==========
 

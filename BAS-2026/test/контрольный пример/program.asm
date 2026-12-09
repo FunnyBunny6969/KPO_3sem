@@ -56,20 +56,6 @@ _bas_t_topolish_t PROTO :DWORD
     V_L35_25 DWORD OFFSET V_L35_25_RAW
 
 .data
-    V_min_val_27 SDWORD 0
-    V_max_val_28 SDWORD 0
-    V_zero_val_29 SDWORD 0
-    V_hex_val_30 SDWORD 0
-    V_calc_31 SDWORD 0
-    V_a_33 SDWORD 0
-    V_b_34 SDWORD 0
-    V_res_and_35 SDWORD 0
-    V_res_or_36 SDWORD 0
-    V_res_not_37 SDWORD 0
-    V_limit_39 SDWORD 0
-    V_i_40 SDWORD 0
-    V_j_41 SDWORD 0
-    V_total_42 SDWORD 0
     V_user_num_43 SDWORD 0
     V_symbol_44 DWORD 0
     V_str_num_45 DWORD OFFSET EMPTY_STR
@@ -81,6 +67,12 @@ _bas_t_topolish_t PROTO :DWORD
 .code
 
 F_test_numbers_26 PROC
+    LOCAL V_min_val_27:SDWORD
+    LOCAL V_max_val_28:SDWORD
+    LOCAL V_zero_val_29:SDWORD
+    LOCAL V_hex_val_30:SDWORD
+    LOCAL V_calc_31:SDWORD
+
 
     mov eax, V_L2_1
     movsx eax, ax
@@ -147,6 +139,12 @@ EXIT_F_test_numbers_26_1:
 F_test_numbers_26 ENDP
 
 F_test_bitwise_32 PROC P_ARG_0:SDWORD, P_ARG_1:SDWORD
+    LOCAL V_a_33:SDWORD
+    LOCAL V_b_34:SDWORD
+    LOCAL V_res_and_35:SDWORD
+    LOCAL V_res_or_36:SDWORD
+    LOCAL V_res_not_37:SDWORD
+
     mov eax, P_ARG_0
     mov V_a_33, eax
     mov eax, P_ARG_1
@@ -209,6 +207,11 @@ EXIT_F_test_bitwise_32_2:
 F_test_bitwise_32 ENDP
 
 F_test_nested_while_38 PROC P_ARG_0:SDWORD
+    LOCAL V_limit_39:SDWORD
+    LOCAL V_i_40:SDWORD
+    LOCAL V_j_41:SDWORD
+    LOCAL V_total_42:SDWORD
+
     mov eax, P_ARG_0
     mov V_limit_39, eax
 

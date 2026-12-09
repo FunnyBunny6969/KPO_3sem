@@ -1,0 +1,106 @@
+---- Протокол ------ 09.12.2026 19:34:30 ----------------------
+---- Параметры ------
+-log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\1.bas.log
+-out: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\1.bas.out
+-in: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\1.bas
+---- Исходные данные ------
+Количество символов: 66
+Проигнорировано:     5
+Количество строк:    6
+
+=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===
+=== РЕЗУЛЬТАТ РАЗБИВКИ ===
+Строка 1 (3 слов): [import] ['StdLib'] [;] 
+Строка 2 (5 слов): [short] [function] [helper] [(] [)] 
+Строка 3 (1 слов): [{] 
+Строка 4 (3 слов): [return] [1] [;] 
+Строка 5 (2 слов): [}] [;] 
+Всего строк: 5
+----- ТАБЛИЦА ЛЕКСЕМ -----
+01 Il;
+02 tfi()
+03 {
+04 rl;
+05 };
+IT (Identifier Table): size=3
+Index  Identifier      Type     DataType FirstLT      Scope           Value
+--------------------------------------------------------------------
+0      L1              LIT      STR      1            GLOBAL          'StdLib'
+1      L2              LIT      SHORT    10           GLOBAL          1
+2      helper          FUNC     SHORT    5            GLOBAL          -
+
+--- FUNCTION METADATA DUMP ---
+FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
+---------------------------------+--------------+----------------------------
+helper                           |            0 | 
+---------------------------------+--------------+----------------------------
+
+=== СИНТАКСИЧЕСКИЙ АНАЛИЗ (MFST) ===
+0   : S->Il;              Il;tfi(){rl;};                S$                  
+0   : SAVESTATE:          1
+0   :                     Il;tfi(){rl;};                Il;$                
+1   :                     l;tfi(){rl;};                 l;$                 
+2   :                     ;tfi(){rl;};                  ;$                  
+3   :                     tfi(){rl;};                   $                   
+4   : TS_NOK/NS_NORULECHAIN
+4   : RESSTATE            
+4   :                     Il;tfi(){rl;};                S$                  
+5   : S->Il;S             Il;tfi(){rl;};                S$                  
+5   : SAVESTATE:          1
+5   :                     Il;tfi(){rl;};                Il;S$               
+6   :                     l;tfi(){rl;};                 l;S$                
+7   :                     ;tfi(){rl;};                  ;S$                 
+8   :                     tfi(){rl;};                   S$                  
+9   : S->tfi(){N};        tfi(){rl;};                   S$                  
+9   : SAVESTATE:          2
+9   :                     tfi(){rl;};                   tfi(){N};$          
+10  :                     fi(){rl;};                    fi(){N};$           
+11  :                     i(){rl;};                     i(){N};$            
+12  :                     (){rl;};                      (){N};$             
+13  :                     ){rl;};                       ){N};$              
+14  :                     {rl;};                        {N};$               
+15  :                     rl;};                         N};$                
+16  : N->rE;              rl;};                         N};$                
+16  : SAVESTATE:          3
+16  :                     rl;};                         rE;};$              
+17  :                     l;};                          E;};$               
+18  : E->l                l;};                          E;};$               
+18  : SAVESTATE:          4
+18  :                     l;};                          l;};$               
+19  :                     ;};                           ;};$                
+20  :                     };                            };$                 
+21  :                     ;                             ;$                  
+22  :                                                   $                   
+23  : LENTA_END           
+24  : -------> NS_LENTA_END
+--------------------------------------------------------------
+Всего лексем 14, Синтаксический анализ выполнен без ошибок
+== ДЕРЕВО РАЗБОРА ==
+
+0   : S->Il;S             
+3   : S->tfi(){N};        
+9   : N->rE;              
+10  : E->l                
+==========================================================================================
+
+=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===
+IT (Identifier Table): size=6
+Index  Identifier      Type     DataType FirstLT      Scope           Value
+--------------------------------------------------------------------
+0      L1              LIT      STR      1            GLOBAL          'StdLib'
+1      L2              LIT      SHORT    10           GLOBAL          1
+2      helper          FUNC     SHORT    5            GLOBAL          -
+3      pow             FUNC     SHORT    -1           GLOBAL          -
+4      itos            FUNC     STR      -1           GLOBAL          -
+5      topolish        FUNC     STR      -1           GLOBAL          -
+
+--- FUNCTION METADATA DUMP ---
+FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
+---------------------------------+--------------+----------------------------
+helper                           |            0 | 
+pow                              |            2 | INT, INT
+itos                             |            1 | INT
+topolish                         |            1 | STRING
+---------------------------------+--------------+----------------------------
+Ошибка 701: Отсутствует точка входа main
+

@@ -3,7 +3,7 @@
 #define IN_CODE_ENDL '\n'
 
 #define IN_CODE_ENDS '\0'
-#define SEP '\\'
+#define SEP '\n'
 #define QM '\''
 
 

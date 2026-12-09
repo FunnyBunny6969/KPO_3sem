@@ -1,10 +1,10 @@
----- Протокол ------ 09.12.2026 19:12:51 ----------------------
+---- Протокол ------ 09.12.2026 22:27:14 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\test\program.bas.log
 -out: program.asm
 -in: X:\univer\courses\02\KPO_3sem\BAS-2026\test\test\program.bas
 ---- Исходные данные ------
-Количество символов: 2159
+Количество символов: 2161
 Проигнорировано:     1160
 Количество строк:    173
 
@@ -179,7 +179,7 @@
 Строка 167 (0 слов): 
 Строка 168 (0 слов): 
 Строка 169 (6 слов): [print] [topolish] [(] ['(a + b) * (c - 2)'] [)] [;] 
-Строка 170 (3 слов): [print] ['Its ok'] [;] 
+Строка 170 (3 слов): [print] ['It\0s ok'] [;] 
 Строка 171 (3 слов): [return] [0] [;] 
 Строка 172 (2 слов): [}] [;] 
 Всего строк: 172
@@ -337,7 +337,7 @@ Index  Identifier      Type     DataType FirstLT      Scope           Value
 26     L47             LIT      STR      442          GLOBAL          'Итог вложенных циклов (ожидается 9): '
 27     L48             LIT      STR      448          GLOBAL          'Факториал 5 = '
 28     L49             LIT      STR      456          GLOBAL          '(a + b) * (c - 2)'
-29     L50             LIT      STR      460          GLOBAL          'Its ok'
+29     L50             LIT      STR      460          GLOBAL          'It\0s ok'
 30     test_numbers    FUNC     SHORT    5            GLOBAL          -
 31     min_val         VAR      SHORT    10           test_numbers    -
 32     max_val         VAR      SHORT    13           test_numbers    -
@@ -31033,7 +31033,7 @@ Index  Identifier      Type     DataType FirstLT      Scope           Value
 26     L47             LIT      STR      442          GLOBAL          'Итог вложенных циклов (ожидается 9): '
 27     L48             LIT      STR      448          GLOBAL          'Факториал 5 = '
 28     L49             LIT      STR      456          GLOBAL          '(a + b) * (c - 2)'
-29     L50             LIT      STR      460          GLOBAL          'Its ok'
+29     L50             LIT      STR      460          GLOBAL          'It\0s ok'
 30     test_numbers    FUNC     SHORT    5            GLOBAL          -
 31     min_val         VAR      SHORT    10           test_numbers    -
 32     max_val         VAR      SHORT    13           test_numbers    -

@@ -1,0 +1,10 @@
+import 'StdLib';
+main
+{
+    return 0;
+};
+
+main
+{
+    return 0;
+};

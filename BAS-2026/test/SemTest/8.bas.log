@@ -1,0 +1,212 @@
+---- Протокол ------ 09.12.2026 19:34:30 ----------------------
+---- Параметры ------
+-log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\8.bas.log
+-out: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\8.bas.out
+-in: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\8.bas
+---- Исходные данные ------
+Количество символов: 100
+Проигнорировано:     11
+Количество строк:    12
+
+=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===
+=== РЕЗУЛЬТАТ РАЗБИВКИ ===
+Строка 1 (3 слов): [import] ['StdLib'] [;] 
+Строка 2 (5 слов): [short] [function] [foo] [(] [)] 
+Строка 3 (1 слов): [{] 
+Строка 4 (3 слов): [return] [1] [;] 
+Строка 5 (2 слов): [}] [;] 
+Строка 6 (0 слов): 
+Строка 7 (1 слов): [main] 
+Строка 8 (1 слов): [{] 
+Строка 9 (3 слов): [get] [foo] [;] 
+Строка 10 (3 слов): [return] [0] [;] 
+Строка 11 (2 слов): [}] [;] 
+Всего строк: 11
+----- ТАБЛИЦА ЛЕКСЕМ -----
+01 Il;
+02 tfi()
+03 {
+04 rl;
+05 };
+07 m
+08 {
+09 gi;
+10 rl;
+11 };
+IT (Identifier Table): size=4
+Index  Identifier      Type     DataType FirstLT      Scope           Value
+--------------------------------------------------------------------
+0      L1              LIT      STR      1            GLOBAL          'StdLib'
+1      L2              LIT      SHORT    10           GLOBAL          1
+2      L3              LIT      SHORT    20           GLOBAL          0
+3      foo             FUNC     SHORT    5            GLOBAL          -
+
+--- FUNCTION METADATA DUMP ---
+FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
+---------------------------------+--------------+----------------------------
+foo                              |            0 | 
+---------------------------------+--------------+----------------------------
+
+=== СИНТАКСИЧЕСКИЙ АНАЛИЗ (MFST) ===
+0   : S->Il;              Il;tfi(){rl;};m{gi;rl;};      S$                  
+0   : SAVESTATE:          1
+0   :                     Il;tfi(){rl;};m{gi;rl;};      Il;$                
+1   :                     l;tfi(){rl;};m{gi;rl;};       l;$                 
+2   :                     ;tfi(){rl;};m{gi;rl;};        ;$                  
+3   :                     tfi(){rl;};m{gi;rl;};         $                   
+4   : TS_NOK/NS_NORULECHAIN
+4   : RESSTATE            
+4   :                     Il;tfi(){rl;};m{gi;rl;};      S$                  
+5   : S->Il;S             Il;tfi(){rl;};m{gi;rl;};      S$                  
+5   : SAVESTATE:          1
+5   :                     Il;tfi(){rl;};m{gi;rl;};      Il;S$               
+6   :                     l;tfi(){rl;};m{gi;rl;};       l;S$                
+7   :                     ;tfi(){rl;};m{gi;rl;};        ;S$                 
+8   :                     tfi(){rl;};m{gi;rl;};         S$                  
+9   : S->tfi(){N};        tfi(){rl;};m{gi;rl;};         S$                  
+9   : SAVESTATE:          2
+9   :                     tfi(){rl;};m{gi;rl;};         tfi(){N};$          
+10  :                     fi(){rl;};m{gi;rl;};          fi(){N};$           
+11  :                     i(){rl;};m{gi;rl;};           i(){N};$            
+12  :                     (){rl;};m{gi;rl;};            (){N};$             
+13  :                     ){rl;};m{gi;rl;};             ){N};$              
+14  :                     {rl;};m{gi;rl;};              {N};$               
+15  :                     rl;};m{gi;rl;};               N};$                
+16  : N->rE;              rl;};m{gi;rl;};               N};$                
+16  : SAVESTATE:          3
+16  :                     rl;};m{gi;rl;};               rE;};$              
+17  :                     l;};m{gi;rl;};                E;};$               
+18  : E->l                l;};m{gi;rl;};                E;};$               
+18  : SAVESTATE:          4
+18  :                     l;};m{gi;rl;};                l;};$               
+19  :                     ;};m{gi;rl;};                 ;};$                
+20  :                     };m{gi;rl;};                  };$                 
+21  :                     ;m{gi;rl;};                   ;$                  
+22  :                     m{gi;rl;};                    $                   
+23  : TS_NOK/NS_NORULECHAIN
+23  : RESSTATE            
+23  :                     l;};m{gi;rl;};                E;};$               
+24  : E->lM               l;};m{gi;rl;};                E;};$               
+24  : SAVESTATE:          4
+24  :                     l;};m{gi;rl;};                lM;};$              
+25  :                     ;};m{gi;rl;};                 M;};$               
+26  : TNS_NORULECHAIN/NS_NORULE
+26  : RESSTATE            
+26  :                     l;};m{gi;rl;};                E;};$               
+27  : TNS_NORULECHAIN/NS_NORULE
+27  : RESSTATE            
+27  :                     rl;};m{gi;rl;};               N};$                
+28  : N->rE;N             rl;};m{gi;rl;};               N};$                
+28  : SAVESTATE:          3
+28  :                     rl;};m{gi;rl;};               rE;N};$             
+29  :                     l;};m{gi;rl;};                E;N};$              
+30  : E->l                l;};m{gi;rl;};                E;N};$              
+30  : SAVESTATE:          4
+30  :                     l;};m{gi;rl;};                l;N};$              
+31  :                     ;};m{gi;rl;};                 ;N};$               
+32  :                     };m{gi;rl;};                  N};$                
+33  : TNS_NORULECHAIN/NS_NORULE
+33  : RESSTATE            
+33  :                     l;};m{gi;rl;};                E;N};$              
+34  : E->lM               l;};m{gi;rl;};                E;N};$              
+34  : SAVESTATE:          4
+34  :                     l;};m{gi;rl;};                lM;N};$             
+35  :                     ;};m{gi;rl;};                 M;N};$              
+36  : TNS_NORULECHAIN/NS_NORULE
+36  : RESSTATE            
+36  :                     l;};m{gi;rl;};                E;N};$              
+37  : TNS_NORULECHAIN/NS_NORULE
+37  : RESSTATE            
+37  :                     rl;};m{gi;rl;};               N};$                
+38  : TNS_NORULECHAIN/NS_NORULE
+38  : RESSTATE            
+38  :                     tfi(){rl;};m{gi;rl;};         S$                  
+39  : S->tfi(){N};S       tfi(){rl;};m{gi;rl;};         S$                  
+39  : SAVESTATE:          2
+39  :                     tfi(){rl;};m{gi;rl;};         tfi(){N};S$         
+40  :                     fi(){rl;};m{gi;rl;};          fi(){N};S$          
+41  :                     i(){rl;};m{gi;rl;};           i(){N};S$           
+42  :                     (){rl;};m{gi;rl;};            (){N};S$            
+43  :                     ){rl;};m{gi;rl;};             ){N};S$             
+44  :                     {rl;};m{gi;rl;};              {N};S$              
+45  :                     rl;};m{gi;rl;};               N};S$               
+46  : N->rE;              rl;};m{gi;rl;};               N};S$               
+46  : SAVESTATE:          3
+46  :                     rl;};m{gi;rl;};               rE;};S$             
+47  :                     l;};m{gi;rl;};                E;};S$              
+48  : E->l                l;};m{gi;rl;};                E;};S$              
+48  : SAVESTATE:          4
+48  :                     l;};m{gi;rl;};                l;};S$              
+49  :                     ;};m{gi;rl;};                 ;};S$               
+50  :                     };m{gi;rl;};                  };S$                
+51  :                     ;m{gi;rl;};                   ;S$                 
+52  :                     m{gi;rl;};                    S$                  
+53  : S->m{N};            m{gi;rl;};                    S$                  
+53  : SAVESTATE:          5
+53  :                     m{gi;rl;};                    m{N};$              
+54  :                     {gi;rl;};                     {N};$               
+55  :                     gi;rl;};                      N};$                
+56  : N->gi;              gi;rl;};                      N};$                
+56  : SAVESTATE:          6
+56  :                     gi;rl;};                      gi;};$              
+57  :                     i;rl;};                       i;};$               
+58  :                     ;rl;};                        ;};$                
+59  :                     rl;};                         };$                 
+60  : TS_NOK/NS_NORULECHAIN
+60  : RESSTATE            
+60  :                     gi;rl;};                      N};$                
+61  : N->gi;N             gi;rl;};                      N};$                
+61  : SAVESTATE:          6
+61  :                     gi;rl;};                      gi;N};$             
+62  :                     i;rl;};                       i;N};$              
+63  :                     ;rl;};                        ;N};$               
+64  :                     rl;};                         N};$                
+65  : N->rE;              rl;};                         N};$                
+65  : SAVESTATE:          7
+65  :                     rl;};                         rE;};$              
+66  :                     l;};                          E;};$               
+67  : E->l                l;};                          E;};$               
+67  : SAVESTATE:          8
+67  :                     l;};                          l;};$               
+68  :                     ;};                           ;};$                
+69  :                     };                            };$                 
+70  :                     ;                             ;$                  
+71  :                                                   $                   
+72  : LENTA_END           
+73  : -------> NS_LENTA_END
+--------------------------------------------------------------
+Всего лексем 24, Синтаксический анализ выполнен без ошибок
+== ДЕРЕВО РАЗБОРА ==
+
+0   : S->Il;S             
+3   : S->tfi(){N};S       
+9   : N->rE;              
+10  : E->l                
+14  : S->m{N};            
+16  : N->gi;N             
+19  : N->rE;              
+20  : E->l                
+==========================================================================================
+
+=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===
+IT (Identifier Table): size=7
+Index  Identifier      Type     DataType FirstLT      Scope           Value
+--------------------------------------------------------------------
+0      L1              LIT      STR      1            GLOBAL          'StdLib'
+1      L2              LIT      SHORT    10           GLOBAL          1
+2      L3              LIT      SHORT    20           GLOBAL          0
+3      foo             FUNC     SHORT    5            GLOBAL          -
+4      pow             FUNC     SHORT    -1           GLOBAL          -
+5      itos            FUNC     STR      -1           GLOBAL          -
+6      topolish        FUNC     STR      -1           GLOBAL          -
+
+--- FUNCTION METADATA DUMP ---
+FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
+---------------------------------+--------------+----------------------------
+foo                              |            0 | 
+pow                              |            2 | INT, INT
+itos                             |            1 | INT
+topolish                         |            1 | STRING
+---------------------------------+--------------+----------------------------
+Ошибка 708: Недопустимый операнд для ввода (get применим только к переменным и параметрам), строка 9
+
