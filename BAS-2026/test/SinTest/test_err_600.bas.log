@@ -1,0 +1,111 @@
+---- Протокол ------ 10.12.2026 02:16:19 ----------------------
+---- Параметры ------
+-log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SinTest\test_err_600.bas.log
+-out: test_err_600.asm
+-in: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SinTest\test_err_600.bas
+---- Исходные данные ------
+Количество символов: 160
+Проигнорировано:     119
+Количество строк:    17
+
+=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===
+=== РЕЗУЛЬТАТ РАЗБИВКИ ===
+Строка 1 (0 слов): 
+Строка 2 (0 слов): 
+Строка 3 (3 слов): [import] ['StdLib'] [;] 
+Строка 4 (0 слов): 
+Строка 5 (6 слов): [short] [broken_structure] [(] [short] [x] [)] 
+Строка 6 (1 слов): [{] 
+Строка 7 (5 слов): [return] [x] [+] [1] [;] 
+Строка 8 (2 слов): [}] [;] 
+Строка 9 (0 слов): 
+Строка 10 (1 слов): [main] 
+Строка 11 (1 слов): [{] 
+Строка 12 (3 слов): [short] [a] [;] 
+Строка 13 (7 слов): [a] [=] [broken_structure] [(] [5] [)] [;] 
+Строка 14 (3 слов): [print] [a] [;] 
+Строка 15 (3 слов): [return] [0] [;] 
+Строка 16 (2 слов): [}] [;] 
+Всего строк: 16
+----- ТАБЛИЦА ЛЕКСЕМ -----
+
+03 Il;
+05 ti(ti)
+06 {
+07 ri+l;
+08 };
+10 m
+11 {
+12 ti;
+13 i=i(l);
+14 pi;
+15 rl;
+16 };
+IT (Identifier Table): size=7
+Index  Identifier      Type     DataType FirstLT      Scope           Value
+--------------------------------------------------------------------
+0      L1              LIT      STR      1            GLOBAL          'StdLib'
+1      L2              LIT      SHORT    13           GLOBAL          1
+2      L3              LIT      SHORT    26           GLOBAL          5
+3      L4              LIT      SHORT    33           GLOBAL          0
+4      broken_structure VAR      SHORT    4            GLOBAL          -
+5      x               VAR      SHORT    7            GLOBAL          -
+6      a               VAR      SHORT    20           MAIN            -
+
+--- FUNCTION METADATA DUMP ---
+FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
+---------------------------------+--------------+----------------------------
+---------------------------------+--------------+----------------------------
+
+=== СИНТАКСИЧЕСКИЙ АНАЛИЗ (MFST) ===
+0   : S->Il;              Il;ti(ti){ri+l;};m{ti;i=i     S$                  
+0   : SAVESTATE:          1
+0   :                     Il;ti(ti){ri+l;};m{ti;i=i     Il;$                
+1   :                     l;ti(ti){ri+l;};m{ti;i=i(     l;$                 
+2   :                     ;ti(ti){ri+l;};m{ti;i=i(l     ;$                  
+3   :                     ti(ti){ri+l;};m{ti;i=i(l)     $                   
+4   : TS_NOK/NS_NORULECHAIN
+4   : RESSTATE            
+4   :                     Il;ti(ti){ri+l;};m{ti;i=i     S$                  
+5   : S->Il;S             Il;ti(ti){ri+l;};m{ti;i=i     S$                  
+5   : SAVESTATE:          1
+5   :                     Il;ti(ti){ri+l;};m{ti;i=i     Il;S$               
+6   :                     l;ti(ti){ri+l;};m{ti;i=i(     l;S$                
+7   :                     ;ti(ti){ri+l;};m{ti;i=i(l     ;S$                 
+8   :                     ti(ti){ri+l;};m{ti;i=i(l)     S$                  
+9   : S->tfi(){N};        ti(ti){ri+l;};m{ti;i=i(l)     S$                  
+9   : SAVESTATE:          2
+9   :                     ti(ti){ri+l;};m{ti;i=i(l)     tfi(){N};$          
+10  :                     i(ti){ri+l;};m{ti;i=i(l);     fi(){N};$           
+11  : TS_NOK/NS_NORULECHAIN
+11  : RESSTATE            
+11  :                     ti(ti){ri+l;};m{ti;i=i(l)     S$                  
+12  : S->tfi(){N};S       ti(ti){ri+l;};m{ti;i=i(l)     S$                  
+12  : SAVESTATE:          2
+12  :                     ti(ti){ri+l;};m{ti;i=i(l)     tfi(){N};S$         
+13  :                     i(ti){ri+l;};m{ti;i=i(l);     fi(){N};S$          
+14  : TS_NOK/NS_NORULECHAIN
+14  : RESSTATE            
+14  :                     ti(ti){ri+l;};m{ti;i=i(l)     S$                  
+15  : S->tfi(F){N};       ti(ti){ri+l;};m{ti;i=i(l)     S$                  
+15  : SAVESTATE:          2
+15  :                     ti(ti){ri+l;};m{ti;i=i(l)     tfi(F){N};$         
+16  :                     i(ti){ri+l;};m{ti;i=i(l);     fi(F){N};$          
+17  : TS_NOK/NS_NORULECHAIN
+17  : RESSTATE            
+17  :                     ti(ti){ri+l;};m{ti;i=i(l)     S$                  
+18  : S->tfi(F){N};S      ti(ti){ri+l;};m{ti;i=i(l)     S$                  
+18  : SAVESTATE:          2
+18  :                     ti(ti){ri+l;};m{ti;i=i(l)     tfi(F){N};S$        
+19  :                     i(ti){ri+l;};m{ti;i=i(l);     fi(F){N};S$         
+20  : TS_NOK/NS_NORULECHAIN
+20  : RESSTATE            
+20  :                     ti(ti){ri+l;};m{ti;i=i(l)     S$                  
+21  : TNS_NORULECHAIN/NS_NORULE
+21  : RESSTATE            
+21  :                     Il;ti(ti){ri+l;};m{ti;i=i     S$                  
+22  : TNS_NORULECHAIN/NS_NORULE
+23  : -------> NS_NORULE  
+--------------------------------------------------------------
+Ошибка 600: Неверная структура программы, строка 5
+

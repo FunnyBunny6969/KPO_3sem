@@ -200,20 +200,47 @@ namespace MFST
 
 	bool Mfst::savediagnosis(RC_STEP prc_step)
 	{
-		bool rc = false;
-		short k = 0;
-		while (k < MFST_DIAGN_NUMBER && lenta_position <= diagnosis[k].lenta_position) {
-			k++;
+		if (nrule < 0) return false;
+
+		int errId = grebach.getRule(nrule).iderror;
+
+		// Если не совпал терминал ';' или '}' (TS_NOK) — это ошибка оператора (601), а не выражения (602)
+		if (prc_step == TS_NOK && !st.empty() && (st.top() == TS(';') || st.top() == TS('}'))) {
+			errId = 601;
 		}
-		if (rc = (k < MFST_DIAGN_NUMBER))
-		{
-			diagnosis[k] = MfstDiagnosis(lenta_position, prc_step, nrule, nrulechain);
-			for (short j = k + 1; j < MFST_DIAGN_NUMBER; j++) {
-				diagnosis[j].lenta_position = -1;
+
+		// Если не нашли правило для M (603), но на ленте стоит начало нового оператора или ';' / '}' / ')' —
+		// это не ошибка операции, а пропущенная ';' или скобка (601)
+		if (errId == 603 && lenta_position < lenta_size) {
+			GRBALPHABET cur = lenta[lenta_position];
+			if (cur == TS('p') || cur == TS('t') || cur == TS('g') || cur == TS('r') ||
+				cur == TS('w') || cur == TS('b') || cur == TS('}') || cur == TS(';') || cur == TS(')')) {
+				errId = 601;
 			}
 		}
-		return rc;
+
+		int oldPos = diagnosis[0].lenta_position;
+
+		if (lenta_position > oldPos) {
+			diagnosis[0] = MfstDiagnosis(lenta_position, prc_step, nrule, nrulechain);
+			diagnosis[0].nrule = errId; // временно сохраним точный errId, либо добавим поле errId в MfstDiagnosis
+			for (short j = 1; j < MFST_DIAGN_NUMBER; j++) {
+				diagnosis[j].lenta_position = -1;
+			}
+			return true;
+		}
+
+		if (lenta_position == oldPos) {
+			int oldErrId = diagnosis[0].nrule;
+			if (errId > oldErrId) {
+				diagnosis[0] = MfstDiagnosis(lenta_position, prc_step, errId, nrulechain);
+				return true;
+			}
+		}
+
+		return false;
 	}
+
 
 	bool Mfst::start()
 	{
@@ -231,21 +258,17 @@ namespace MFST
 			MFST_TRACE4("-------> NS_NORULE");
 			if (log && log->stream) {
 				*log->stream << "--------------------------------------------------------------" << endl;
-				for (short i = 0; i < MFST_DIAGN_NUMBER; i++) {
-					char* diag = getDiagnosis(i, buf);
-					if (diag[0] != '\0') {
-						*log->stream << diag << endl;
-					}
-				}
 			}
 			if (diagnosis[0].lenta_position >= 0) {
-				int errid = grebach.getRule(diagnosis[0].nrule).iderror;
-				int line = (diagnosis[0].lenta_position < lex.lexTable.size)
-					? lex.lexTable.table[diagnosis[0].lenta_position].sn
+				int errid = diagnosis[0].nrule;
+				int pos = diagnosis[0].lenta_position;
+				int line = (pos < lex.lexTable.size)
+					? lex.lexTable.table[pos].sn
 					: lex.lexTable.table[lex.lexTable.size - 1].sn;
 				throw ERROR_THROW_LINE(errid, line);
 			}
 			break;
+
 
 		case NS_NORULECHAIN:
 			MFST_TRACE4("------> NS_NORULECHAIN");
@@ -272,6 +295,7 @@ namespace MFST
 
 		return rc;
 	}
+
 
 	char* Mfst::getCSt(char* buf)
 	{
@@ -300,7 +324,7 @@ namespace MFST
 		int lpos = -1;
 		if (n < MFST_DIAGN_NUMBER && (lpos = diagnosis[n].lenta_position) >= 0)
 		{
-			int errid = grebach.getRule(diagnosis[n].nrule).iderror;
+			int errid = diagnosis[n].nrule;
 			Error::ERROR err = Error::geterror(errid);
 			int line = (lpos < lex.lexTable.size)
 				? lex.lexTable.table[lpos].sn

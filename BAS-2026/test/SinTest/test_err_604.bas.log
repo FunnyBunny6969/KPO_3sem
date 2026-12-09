@@ -1,0 +1,158 @@
+---- Протокол ------ 10.12.2026 02:16:19 ----------------------
+---- Параметры ------
+-log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SinTest\test_err_604.bas.log
+-out: test_err_604.asm
+-in: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SinTest\test_err_604.bas
+---- Исходные данные ------
+Количество символов: 161
+Проигнорировано:     128
+Количество строк:    17
+
+=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===
+=== РЕЗУЛЬТАТ РАЗБИВКИ ===
+Строка 1 (0 слов): 
+Строка 2 (0 слов): 
+Строка 3 (3 слов): [import] ['StdLib'] [;] 
+Строка 4 (0 слов): 
+Строка 5 (9 слов): [short] [function] [sum_nums] [(] [short] [a] [,] [b] [)] 
+Строка 6 (1 слов): [{] 
+Строка 7 (5 слов): [return] [a] [+] [b] [;] 
+Строка 8 (2 слов): [}] [;] 
+Строка 9 (0 слов): 
+Строка 10 (1 слов): [main] 
+Строка 11 (1 слов): [{] 
+Строка 12 (3 слов): [short] [r] [;] 
+Строка 13 (9 слов): [r] [=] [sum_nums] [(] [2] [,] [3] [)] [;] 
+Строка 14 (3 слов): [print] [r] [;] 
+Строка 15 (3 слов): [return] [0] [;] 
+Строка 16 (2 слов): [}] [;] 
+Всего строк: 16
+----- ТАБЛИЦА ЛЕКСЕМ -----
+
+03 Il;
+05 tfi(ti,i)
+06 {
+07 ri+i;
+08 };
+10 m
+11 {
+12 ti;
+13 i=i(l,l);
+14 pi;
+15 rl;
+16 };
+IT (Identifier Table): size=7
+Index  Identifier      Type     DataType FirstLT      Scope           Value
+--------------------------------------------------------------------
+0      L1              LIT      STR      1            GLOBAL          'StdLib'
+1      L2              LIT      SHORT    29           GLOBAL          2
+2      L3              LIT      SHORT    31           GLOBAL          3
+3      L4              LIT      SHORT    38           GLOBAL          0
+4      sum_nums        FUNC     SHORT    5            GLOBAL          -
+5      a               PARM     SHORT    8            sum_nums        -
+6      r               VAR      SHORT    23           MAIN            -
+
+--- FUNCTION METADATA DUMP ---
+FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
+---------------------------------+--------------+----------------------------
+sum_nums                         |            1 | INT
+---------------------------------+--------------+----------------------------
+
+=== СИНТАКСИЧЕСКИЙ АНАЛИЗ (MFST) ===
+0   : S->Il;              Il;tfi(ti,i){ri+i;};m{ti;     S$                  
+0   : SAVESTATE:          1
+0   :                     Il;tfi(ti,i){ri+i;};m{ti;     Il;$                
+1   :                     l;tfi(ti,i){ri+i;};m{ti;i     l;$                 
+2   :                     ;tfi(ti,i){ri+i;};m{ti;i=     ;$                  
+3   :                     tfi(ti,i){ri+i;};m{ti;i=i     $                   
+4   : TS_NOK/NS_NORULECHAIN
+4   : RESSTATE            
+4   :                     Il;tfi(ti,i){ri+i;};m{ti;     S$                  
+5   : S->Il;S             Il;tfi(ti,i){ri+i;};m{ti;     S$                  
+5   : SAVESTATE:          1
+5   :                     Il;tfi(ti,i){ri+i;};m{ti;     Il;S$               
+6   :                     l;tfi(ti,i){ri+i;};m{ti;i     l;S$                
+7   :                     ;tfi(ti,i){ri+i;};m{ti;i=     ;S$                 
+8   :                     tfi(ti,i){ri+i;};m{ti;i=i     S$                  
+9   : S->tfi(){N};        tfi(ti,i){ri+i;};m{ti;i=i     S$                  
+9   : SAVESTATE:          2
+9   :                     tfi(ti,i){ri+i;};m{ti;i=i     tfi(){N};$          
+10  :                     fi(ti,i){ri+i;};m{ti;i=i(     fi(){N};$           
+11  :                     i(ti,i){ri+i;};m{ti;i=i(l     i(){N};$            
+12  :                     (ti,i){ri+i;};m{ti;i=i(l,     (){N};$             
+13  :                     ti,i){ri+i;};m{ti;i=i(l,l     ){N};$              
+14  : TS_NOK/NS_NORULECHAIN
+14  : RESSTATE            
+14  :                     tfi(ti,i){ri+i;};m{ti;i=i     S$                  
+15  : S->tfi(){N};S       tfi(ti,i){ri+i;};m{ti;i=i     S$                  
+15  : SAVESTATE:          2
+15  :                     tfi(ti,i){ri+i;};m{ti;i=i     tfi(){N};S$         
+16  :                     fi(ti,i){ri+i;};m{ti;i=i(     fi(){N};S$          
+17  :                     i(ti,i){ri+i;};m{ti;i=i(l     i(){N};S$           
+18  :                     (ti,i){ri+i;};m{ti;i=i(l,     (){N};S$            
+19  :                     ti,i){ri+i;};m{ti;i=i(l,l     ){N};S$             
+20  : TS_NOK/NS_NORULECHAIN
+20  : RESSTATE            
+20  :                     tfi(ti,i){ri+i;};m{ti;i=i     S$                  
+21  : S->tfi(F){N};       tfi(ti,i){ri+i;};m{ti;i=i     S$                  
+21  : SAVESTATE:          2
+21  :                     tfi(ti,i){ri+i;};m{ti;i=i     tfi(F){N};$         
+22  :                     fi(ti,i){ri+i;};m{ti;i=i(     fi(F){N};$          
+23  :                     i(ti,i){ri+i;};m{ti;i=i(l     i(F){N};$           
+24  :                     (ti,i){ri+i;};m{ti;i=i(l,     (F){N};$            
+25  :                     ti,i){ri+i;};m{ti;i=i(l,l     F){N};$             
+26  : F->ti               ti,i){ri+i;};m{ti;i=i(l,l     F){N};$             
+26  : SAVESTATE:          3
+26  :                     ti,i){ri+i;};m{ti;i=i(l,l     ti){N};$            
+27  :                     i,i){ri+i;};m{ti;i=i(l,l)     i){N};$             
+28  :                     ,i){ri+i;};m{ti;i=i(l,l);     ){N};$              
+29  : TS_NOK/NS_NORULECHAIN
+29  : RESSTATE            
+29  :                     ti,i){ri+i;};m{ti;i=i(l,l     F){N};$             
+30  : F->ti,F             ti,i){ri+i;};m{ti;i=i(l,l     F){N};$             
+30  : SAVESTATE:          3
+30  :                     ti,i){ri+i;};m{ti;i=i(l,l     ti,F){N};$          
+31  :                     i,i){ri+i;};m{ti;i=i(l,l)     i,F){N};$           
+32  :                     ,i){ri+i;};m{ti;i=i(l,l);     ,F){N};$            
+33  :                     i){ri+i;};m{ti;i=i(l,l);p     F){N};$             
+34  : TNS_NORULECHAIN/NS_NORULE
+34  : RESSTATE            
+34  :                     ti,i){ri+i;};m{ti;i=i(l,l     F){N};$             
+35  : TNS_NORULECHAIN/NS_NORULE
+35  : RESSTATE            
+35  :                     tfi(ti,i){ri+i;};m{ti;i=i     S$                  
+36  : S->tfi(F){N};S      tfi(ti,i){ri+i;};m{ti;i=i     S$                  
+36  : SAVESTATE:          2
+36  :                     tfi(ti,i){ri+i;};m{ti;i=i     tfi(F){N};S$        
+37  :                     fi(ti,i){ri+i;};m{ti;i=i(     fi(F){N};S$         
+38  :                     i(ti,i){ri+i;};m{ti;i=i(l     i(F){N};S$          
+39  :                     (ti,i){ri+i;};m{ti;i=i(l,     (F){N};S$           
+40  :                     ti,i){ri+i;};m{ti;i=i(l,l     F){N};S$            
+41  : F->ti               ti,i){ri+i;};m{ti;i=i(l,l     F){N};S$            
+41  : SAVESTATE:          3
+41  :                     ti,i){ri+i;};m{ti;i=i(l,l     ti){N};S$           
+42  :                     i,i){ri+i;};m{ti;i=i(l,l)     i){N};S$            
+43  :                     ,i){ri+i;};m{ti;i=i(l,l);     ){N};S$             
+44  : TS_NOK/NS_NORULECHAIN
+44  : RESSTATE            
+44  :                     ti,i){ri+i;};m{ti;i=i(l,l     F){N};S$            
+45  : F->ti,F             ti,i){ri+i;};m{ti;i=i(l,l     F){N};S$            
+45  : SAVESTATE:          3
+45  :                     ti,i){ri+i;};m{ti;i=i(l,l     ti,F){N};S$         
+46  :                     i,i){ri+i;};m{ti;i=i(l,l)     i,F){N};S$          
+47  :                     ,i){ri+i;};m{ti;i=i(l,l);     ,F){N};S$           
+48  :                     i){ri+i;};m{ti;i=i(l,l);p     F){N};S$            
+49  : TNS_NORULECHAIN/NS_NORULE
+49  : RESSTATE            
+49  :                     ti,i){ri+i;};m{ti;i=i(l,l     F){N};S$            
+50  : TNS_NORULECHAIN/NS_NORULE
+50  : RESSTATE            
+50  :                     tfi(ti,i){ri+i;};m{ti;i=i     S$                  
+51  : TNS_NORULECHAIN/NS_NORULE
+51  : RESSTATE            
+51  :                     Il;tfi(ti,i){ri+i;};m{ti;     S$                  
+52  : TNS_NORULECHAIN/NS_NORULE
+53  : -------> NS_NORULE  
+--------------------------------------------------------------
+Ошибка 604: Ошибка в параметрах функции, строка 5
+

@@ -1,7 +1,7 @@
----- Протокол ------ 09.12.2026 19:34:30 ----------------------
+---- Протокол ------ 10.12.2026 02:16:20 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\8.bas.log
--out: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\8.bas.out
+-out: 8.asm
 -in: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\8.bas
 ---- Исходные данные ------
 Количество символов: 100
