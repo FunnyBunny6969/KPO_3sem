@@ -276,6 +276,7 @@ main
     print topolish('(a + b) * (c - 2)');
     print 'It\ns ok';
 
+    print 'bs'=='bs';
 
     short test1; char test2; string test3;
     //get test1; get test2; get test3;
