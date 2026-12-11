@@ -38,6 +38,30 @@ namespace FST {
         position = -1;
 	}
 
+    FST::FST(const char* s, short ns) {
+        string = s;
+        nstates = ns;
+        nodes = new NODE[ns]; // конструктор NODE() по умолчанию ставит n_relation = 0, relations = nullptr
+        rstates = new short[nstates];
+        memset(rstates, 0xff, sizeof(short) * nstates);
+        rstates[0] = 0;
+        position = -1;
+    }
+
+    FST::~FST() {
+        if (nodes != nullptr) {
+            for (short i = 0; i < nstates; ++i) {
+                delete[] nodes[i].relations;
+            }
+            delete[] nodes;
+            nodes = nullptr;
+        }
+        if (rstates != nullptr) {
+            delete[] rstates;
+            rstates = nullptr;
+        }
+    }
+
     bool step(FST& fst, short*& rstates) // один шаг автомата
     {
         bool rc = false;

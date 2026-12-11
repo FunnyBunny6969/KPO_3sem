@@ -17,6 +17,14 @@ namespace LEX {
             lexTable = LT::Create(ltSize);
             idTable = IT::Create(itSize);
         };
+
+        ~LEX() {
+            LT::Delete(lexTable);
+            IT::Delete(idTable);
+        }
+
+        LEX(const LEX&) = delete;
+        LEX& operator=(const LEX&) = delete;
     };
 
     void SplitIntoWords(

@@ -63,32 +63,23 @@ namespace MFST
 		nrule_chain = pnrule_chain;
 	}
 
-	Mfst::Mfst()
+	Mfst::Mfst(const LT::LexTable& plt, const GRB::Greibach& pgrebach, Log::LOG* plog)
+		: lenta(nullptr),
+		lenta_position(0),
+		nrule(-1),
+		nrulechain(-1),
+		lenta_size(static_cast<short>(plt.size)),
+		grebach(pgrebach),
+		lt(plt),
+		log(plog)
 	{
-		lenta = nullptr;
-		lenta_size = 0;
-		lenta_position = 0;
-		nrule = -1;
-		nrulechain = -1;
-		log = nullptr;
-	}
-
-	Mfst::Mfst(LEX::LEX plex, GRB::Greibach pgrebach, Log::LOG* plog)
-	{
-		this->log = plog;
-		grebach = pgrebach;
-		lex = plex;
-		lenta_size = lex.lexTable.size;
 		lenta = new short[lenta_size];
 		for (int k = 0; k < lenta_size; k++) {
-			lenta[k] = TS(lex.lexTable.table[k].lexema[0]);
+			lenta[k] = TS(lt.table[k].lexema[0]);
 		}
 
-		lenta_position = 0;
 		st.push(grebach.stbottomT);
 		st.push(grebach.startN);
-		nrule = -1;
-		nrulechain = -1;
 	}
 
 	Mfst::~Mfst()
@@ -204,13 +195,10 @@ namespace MFST
 
 		int errId = grebach.getRule(nrule).iderror;
 
-		// Если не совпал терминал ';' или '}' (TS_NOK) — это ошибка оператора (601), а не выражения (602)
 		if (prc_step == TS_NOK && !st.empty() && (st.top() == TS(';') || st.top() == TS('}'))) {
 			errId = 601;
 		}
 
-		// Если не нашли правило для M (603), но на ленте стоит начало нового оператора или ';' / '}' / ')' —
-		// это не ошибка операции, а пропущенная ';' или скобка (601)
 		if (errId == 603 && lenta_position < lenta_size) {
 			GRBALPHABET cur = lenta[lenta_position];
 			if (cur == TS('p') || cur == TS('t') || cur == TS('g') || cur == TS('r') ||
@@ -223,7 +211,7 @@ namespace MFST
 
 		if (lenta_position > oldPos) {
 			diagnosis[0] = MfstDiagnosis(lenta_position, prc_step, nrule, nrulechain);
-			diagnosis[0].nrule = errId; // временно сохраним точный errId, либо добавим поле errId в MfstDiagnosis
+			diagnosis[0].nrule = errId;
 			for (short j = 1; j < MFST_DIAGN_NUMBER; j++) {
 				diagnosis[j].lenta_position = -1;
 			}
@@ -241,7 +229,6 @@ namespace MFST
 		return false;
 	}
 
-
 	bool Mfst::start()
 	{
 		bool rc = false;
@@ -249,8 +236,6 @@ namespace MFST
 		while (rc_step == NS_OK || rc_step == NS_NORULECHAIN || rc_step == TS_OK || rc_step == TS_NOK) {
 			rc_step = step();
 		}
-
-		char buf[MFST_DIAGN_MAXSIZE];
 
 		switch (rc_step)
 		{
@@ -262,13 +247,12 @@ namespace MFST
 			if (diagnosis[0].lenta_position >= 0) {
 				int errid = diagnosis[0].nrule;
 				int pos = diagnosis[0].lenta_position;
-				int line = (pos < lex.lexTable.size)
-					? lex.lexTable.table[pos].sn
-					: lex.lexTable.table[lex.lexTable.size - 1].sn;
+				int line = (pos < lt.size)
+					? lt.table[pos].sn
+					: lt.table[lt.size - 1].sn;
 				throw ERROR_THROW_LINE(errid, line);
 			}
 			break;
-
 
 		case NS_NORULECHAIN:
 			MFST_TRACE4("------> NS_NORULECHAIN");
@@ -296,12 +280,11 @@ namespace MFST
 		return rc;
 	}
 
-
 	char* Mfst::getCSt(char* buf)
 	{
 		for (int k = (signed)st.size() - 1; k >= 0; --k)
 		{
-			short p = st._Get_container()[k];
+			short p = st.c[k];
 			buf[st.size() - 1 - k] = GRB::Rule::Chain::alphabet_to_char(p);
 		}
 		buf[st.size()] = 0x00;
@@ -326,9 +309,9 @@ namespace MFST
 		{
 			int errid = diagnosis[n].nrule;
 			Error::ERROR err = Error::geterror(errid);
-			int line = (lpos < lex.lexTable.size)
-				? lex.lexTable.table[lpos].sn
-				: lex.lexTable.table[lex.lexTable.size - 1].sn;
+			int line = (lpos < lt.size)
+				? lt.table[lpos].sn
+				: lt.table[lt.size - 1].sn;
 			sprintf_s(buf, MFST_DIAGN_MAXSIZE, "%d: строка %d, %s", err.id, line, err.message);
 			rc = buf;
 		}
@@ -343,30 +326,10 @@ namespace MFST
 		*log->stream << setfill(' ') << endl;
 		for (unsigned short i = 0; i < storestate.size(); i++)
 		{
-			MfstState state = storestate._Get_container()[i];
+			MfstState state = storestate.c[i];
 			GRB::Rule& rule = grebach.rules[state.nrule];
 			MFST_TRACE7();
 		}
 		*log->stream << setfill('=') << setw(90) << '=' << endl;
 	}
-
-	bool Mfst::savededucation()
-	{
-		size_t count = storestate.size();
-		if (count > 32767) {
-			count = 32767;
-		}
-		deducation.size = static_cast<short>(count);
-		deducation.nrules = new short[count];
-		deducation.nrulechains = new short[count];
-
-		for (size_t k = 0; k < count; k++)
-		{
-			MfstState state = storestate._Get_container()[k];
-			deducation.nrules[k] = state.nrule;
-			deducation.nrulechains[k] = state.nrulechain;
-		}
-		return true;
-	}
-
 }

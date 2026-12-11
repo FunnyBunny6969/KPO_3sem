@@ -3,12 +3,20 @@
 
 namespace Automata {
 	bool executeAutomata(const FST::FST& automata, const char* text) {
-		FST::FST tempAutomata(text, automata.nstates, automata.nodes[0]);
-		for (short i = 1; i < automata.nstates; i++) {
-			tempAutomata.nodes[i] = automata.nodes[i];
+		FST::FST tempAutomata(text, automata.nstates);
+		for (short i = 0; i < automata.nstates; i++) {
+			short nRel = automata.nodes[i].n_relation;
+			tempAutomata.nodes[i].n_relation = nRel;
+			if (nRel > 0) {
+				tempAutomata.nodes[i].relations = new FST::RELATION[nRel];
+				for (short j = 0; j < nRel; j++) {
+					tempAutomata.nodes[i].relations[j] = automata.nodes[i].relations[j];
+				}
+			}
 		}
 		return FST::execute(tempAutomata);
 	}
+
 
 
 	char getLexemeCode(const char* text) {

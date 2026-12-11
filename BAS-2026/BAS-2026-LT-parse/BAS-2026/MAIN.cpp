@@ -22,15 +22,7 @@ int _tmain(int argc, _TCHAR* argv[])
     In::IN in{};
     in.text = nullptr;
 
-    LEX::LEX tables{};
-    bool tablesInitialized = false;
-
     auto cleanup = [&]() {
-        if (tablesInitialized) {
-            LT::Delete(tables.lexTable);
-            IT::Delete(tables.idTable);
-            tablesInitialized = false;
-        }
         if (in.text != nullptr) {
             delete[] in.text;
             in.text = nullptr;
@@ -63,12 +55,7 @@ int _tmain(int argc, _TCHAR* argv[])
         // Лексический анализ и построение таблиц LT и IT
         cout << "\n=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===" << endl;
         *log.stream << "\n=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===" << endl;
-
-        tables = LEX::LEX(LT_MAXSIZE, TI_MAXSIZE);
-        tablesInitialized = true;
-
-        
-        //IT::InitBuiltins(tables.idTable);
+        LEX::LEX tables(LT_MAXSIZE, TI_MAXSIZE);
         TestLexer::TestSplitter(in, log);
         std::vector<std::string> rawWords;
         LEX::Analyze((const char*)in.text, tables.lexTable, tables.idTable, rawWords);
@@ -80,14 +67,9 @@ int _tmain(int argc, _TCHAR* argv[])
         // Синтаксический анализ (магазинный автомат MFST)
         cout << "\n=== СИНТАКСИЧЕСКИЙ АНАЛИЗ (MFST) ===" << endl;
         *log.stream << "\n=== СИНТАКСИЧЕСКИЙ АНАЛИЗ (MFST) ===" << endl;
-
-        MFST::Mfst mfst(tables, GRB::getGreibach(), &log);
-        if (!mfst.start()) {
-            throw ERROR_THROW(600);
-        }
-        mfst.savededucation();
+        MFST::Mfst mfst(tables.lexTable, GRB::getGreibach(), &log);
+        mfst.start();
         mfst.printrules();
-
         cout << "Синтаксический анализ выполнен без ошибок." << endl;
 
         // Загрузка .lib файлов из import и долинковка -1 в LT
