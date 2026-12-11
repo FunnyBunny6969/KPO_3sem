@@ -2,7 +2,7 @@
 import 'StdLib';
 
 : short function power(short, short);
-: string function itos(short);
+:string function itos(short);
 : string function topolish(string);
 
 // 1. Функция без параметров: тест граничных значений short, ведущих нулей и hex

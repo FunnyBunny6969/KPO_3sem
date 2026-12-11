@@ -1,118 +1,157 @@
-// Контрольный тест BAS-2026: граничные значения, вложенные while, битовые операции и унарный минус
+// =========================================================================
+// Контрольный пример на языке BAS-2026 (Курсовой проект, Бурский А.С.)
+// Демонстрация всех возможностей языка, типов данных и стандартной библиотеки
+// =========================================================================
+
 import 'StdLib';
 
-// 1. Функция без параметров: тест граничных значений short, ведущих нулей и hex
-short function test_numbers()
+// Прототипы функций стандартной библиотеки
+: short function power(short, short);
+: string function itos(short);
+: string function topolish(string);
+
+// 1. Рекурсивное вычисление чисел Фибоначчи и проверка унарных/бинарных операций
+short function fib(short n)
 {
-    short min_val;
-    short max_val;
-    short zero_val;
-    short hex_val;
+    short res;
+    res = n;
 
-    // Границы 16-битного signed short (-32768 .. 32767) с ведущими нулями
-    min_val = -00032768;
-    max_val = 0032767;
-    zero_val = -000;
-    hex_val = -0x007F;
-
-    print '--- Тест чисел и границ ---';
-    print min_val;
-    print max_val;
-    print zero_val;
-    print hex_val;
-
-    // Слитные выражения без пробелов: проверка умного SplitIntoWords
-    short calc;
-    calc=-05+10-(2*-3);
-    print calc;
-
-    return max_val - 32767;
-};
-
-// 2. Функция с параметрами: побитовые операции (&&, ||, ~) по заданию
-short function test_bitwise(short a, short b)
-{
-    short res_and;
-    short res_or;
-    short res_not;
-
-    res_and = a && 0x0F;
-    res_or  = b || 0xF0;
-    res_not = ~a;
-
-    print '--- Побитовые операции ---';
-    print res_and;
-    print res_or;
-    print res_not;
-
-    return (res_and || res_or) && ~0x00;
-};
-
-// 3. Вложенные циклы while (while внутри while) и унарный минус в условиях
-short function test_nested_while(short limit)
-{
-    short i;
-    short j;
-    short total;
-
-    i = -2;
-    total = 0;
-
-    // Внешний цикл с отрицательным стартом и сравнением
-    while (i < limit)
+    while (n > 1)
     {
-        j = 2;
-        // Внутренний цикл с унарным минусом в условии
-        while (j > -1)
-        {
-            total = total + 1;
-            j = j - 1;
-        };
-        i = i + 1;
+        res = fib(n - 1) + fib(n - 2);
+        n = 0;
     };
 
-    return total;
+    return res;
 };
 
-// Главная функция программы
+// 2. Вложенные циклы while, оператор break, побитовые операции (&&, ||, ~) и сравнения
+short function calc_checksum(short limit, short mask)
+{
+    short outer;
+    short inner;
+    short acc;
+    short filtered;
+
+    outer = 1;
+    acc = 0;
+
+    while (outer <= limit)
+    {
+        inner = 1;
+        while (inner <= 5)
+        {
+            while (inner > 3)
+            {
+                break;
+            };
+
+            while (inner <= 3)
+            {
+                // Побитовая фильтрация: инверсия (~), И (&&), ИЛИ (||)
+                filtered = ((outer * 16 + inner) && ~mask) || 0x01;
+                acc = acc + filtered;
+                break;
+            };
+
+            inner = inner + 1;
+        };
+        outer = outer + 1;
+    };
+
+    return acc;
+};
+
+// 3. Проверка всех 6 операций сравнения (==, !=, <, >, <=, >=)
+short function check_comparisons(short a, short b)
+{
+    short passed;
+    passed = 0;
+
+    while (a == a)  { passed = passed + 1; break; };
+    while (a != b)  { passed = passed + 1; break; };
+    while (b < a)   { passed = passed + 1; break; };
+    while (a > b)   { passed = passed + 1; break; };
+    while (b <= -5) { passed = passed + 1; break; };
+    while (a >= 10) { passed = passed + 1; break; };
+
+    return passed;
+};
+
 main
 {
+    // --- Объявление переменных всех поддерживаемых типов ---
+    short dec_min;
+    short hex_val;
+    short expr_res;
+    short fib_val;
+    short pow_val;
+    short cmp_ok;
+    short chk_sum;
     short user_num;
-    char symbol;
-    string str_num;
+    char grade;
+    char user_char;
+    string text_info;
+    string num_as_str;
+    string polish_res;
+    string user_str;
 
-    symbol = 'Z';
-    print 'Символ: ';
-    print symbol;
+    // --- 1. Литералы (десятичные, шестнадцатеричные, символьные, строковые с escape) ---
+    dec_min = -00032768;
+    hex_val = -0x001A;
+    grade = 'A';
+    text_info = 'Проверка кириллицы, табуляции:\t[OK]\nПеренос строки выполнен!';
 
-    // Ввод с клавиатуры 
-    print 'Введите число: ';
+    print '=== 1. Тест типов данных и литералов ===';
+    print text_info;
+    print 'Символьная оценка: ';
+    print grade;
+    print 'Минимальный short (-32768): ';
+    print dec_min;
+    print 'Шестнадцатеричный литерал (-0x001A = -26): ';
+    print hex_val;
+
+    // --- 2. Сложные арифметические и побитовые выражения с приоритетами ---
+    expr_res = (-05 + 15) * (0x04 - 2) + (~0xFE && 0x03) || 0x08;
+    print '=== 2. Результат сложного выражения (ожидается 31) ===';
+    print expr_res;
+
+    // --- 3. Вызов функций стандартной библиотеки (power, itos, topolish) ---
+    pow_val = power(2, 6);
+    num_as_str = itos(pow_val);
+    polish_res = topolish('(a + b) * (c - 2) / ~d');
+    print '=== 3. Стандартная библиотека (power, itos, topolish) ===';
+    print '2 в степени 6 (строкой через itos): ';
+    print num_as_str;
+    print 'Обратная польская запись: ';
+    print polish_res;
+
+    // --- 4. Рекурсия, сравнения и вложенные циклы ---
+    fib_val = fib(7);
+    cmp_ok = check_comparisons(10, -5);
+    chk_sum = calc_checksum(3, 0x02);
+
+    print '=== 4. Рекурсия, сравнения и вложенные циклы ===';
+    print 'fib(7) (ожидается 13): ';
+    print fib_val;
+    print 'Пройдено сравнений (ожидается 6): ';
+    print cmp_ok;
+    print 'Контрольная сумма вложенных циклов (ожидается 333): ';
+    print chk_sum;
+
+    // --- 5. Интерактивный ввод из стандартного потока для всех типов (get) ---
+    print '=== 5. Тест ввода (short, char, string) ===';
+    print 'Введите целое число (short): ';
     get user_num;
+    print 'Число + 10 = '; print user_num + 10;
 
-    // Вызов стандартных библиотечных функций из задания (pow и перевод числа в строку)
-    short powered;
-    powered = pow(2, 5);
-    print '2 в степени 5 = ';
-    print powered;
+    print 'Введите один символ (char): ';
+    get user_char;
+    print 'Символ: '; print user_char;
 
-    str_num = itos(-0042);
-    print 'Число в строку: ';
-    print str_num;
-
-    // Запуск всех тестовых функций
-    short r1;
-    short r2;
-    short r3;
-
-    r1 = test_numbers();
-    r2 = test_bitwise(0x1A, 0x05);
-    r3 = test_nested_while(1);
-
-    print 'Итог вложенных циклов (ожидается 9): ';
-    print r3;
-
-    // Ну и польская запись по рофлу
-    print topolish('(a + b) * (c - 2)');
-
+    print 'Введите строку с пробелами (string): ';
+    get user_str;
+    print 'Строка: '; print user_str;
+    
     return 0;
 };
