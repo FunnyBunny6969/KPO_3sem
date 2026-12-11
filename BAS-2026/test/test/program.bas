@@ -121,6 +121,104 @@ short function test_fib()
     return 0;
 };
 
+// Тест вложенных циклов while, break и всех 6 операций сравнения (==, !=, <, >, <=, >=)
+short function test_loops_and_cmp()
+{
+    short ok_count;
+    short outer;
+    short inner;
+
+    ok_count = 0;
+
+    print '=== Тест 1: Все 6 операций сравнения ===';
+
+    // 1. Равно (==)
+    while (5 == 5)
+    {
+        ok_count = ok_count + 1;
+        break;
+    };
+
+    // 2. Не равно (!=)
+    while (5 != 3)
+    {
+        ok_count = ok_count + 1;
+        break;
+    };
+
+    // 3. Меньше (<)
+    while (-10 < 0)
+    {
+        ok_count = ok_count + 1;
+        break;
+    };
+
+    // 4. Больше (>)
+    while (10 > -5)
+    {
+        ok_count = ok_count + 1;
+        break;
+    };
+
+    // 5. Меньше или равно (<=) — проверка на равенстве
+    while (7 <= 7)
+    {
+        ok_count = ok_count + 1;
+        break;
+    };
+
+    // 6. Больше или равно (>=) — проверка на превосходстве
+    while (8 >= 4)
+    {
+        ok_count = ok_count + 1;
+        break;
+    };
+
+    // Ложное условие: не должно сработать ни разу
+    while (10 <= 5)
+    {
+        ok_count = ok_count - 100;
+        break;
+    };
+
+    print 'Пройдено сравнений (ожидается 6): ';
+    print ok_count;
+
+    print '=== Тест 2: Вложенные циклы while и break ===';
+    outer = 1;
+    while (outer <= 3)
+    {
+        inner = 1;
+        while (inner <= 4)
+        {
+            // Прерываем внутренний цикл, когда inner станет больше 2
+            while (inner > 2)
+            {
+                break;
+            };
+            while (inner == 3)
+            {
+                break;
+            };
+
+            // Считаем только при inner <= 2 (по 2 раза на каждую из 3 внешних итераций = 6)
+            while (inner <= 2)
+            {
+                ok_count = ok_count + 1;
+                break;
+            };
+
+            inner = inner + 1;
+        };
+        outer = outer + 1;
+    };
+
+    print 'Итоговый счётчик (ожидается 12): ';
+    print ok_count;
+
+    return ok_count;
+};
+
 
 // Главная функция программы
 main
@@ -175,10 +273,12 @@ main
 
 
     short test1; char test2; string test3;
-    get test1; get test2; get test3;
+    //get test1; get test2; get test3;
     print 'test1 = '; print test1; 
     print '2 = '; print test2; 
     print 'hui na = '; print test3;
+
+    test_loops_and_cmp();
 
     return 0;
 };

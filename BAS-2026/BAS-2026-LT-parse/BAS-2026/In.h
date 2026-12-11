@@ -13,7 +13,7 @@
 /*	DLE		DC1		DC2		DC3		DC4		NAK		SYN		ETB		CAN		EM		SUB		ESC		FS		GS		RS		US	*/   \
 	IN::F,	 IN::F,	 IN::F,	 IN::F,	 IN::F,	 IN::F,	 IN::F,	 IN::F,	 IN::F,	 IN::F,	 IN::F,	 IN::F,	 IN::F,	 IN::F,	 IN::F,	 IN::F,	 \
 /*	SP		!		"		#		$		%		&		'		(		)		*		+		,		-		.		/	*/   \
-	IN::T,	 IN::F,	 IN::T,	 IN::F,	 IN::F,	 IN::T,	 IN::R,	 IN::T,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 \
+	IN::T,	 IN::R,	 IN::T,	 IN::F,	 IN::F,	 IN::T,	 IN::R,	 IN::T,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 \
 /*	0		1		2		3		4		5		6		7		8		9		:		;		<		=		>		?	*/   \
 	IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::T,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 IN::R,	 \
 /*	@		A		B		C		D		E		F		G		H		I		J		K		L		M		N		O	*/   \
