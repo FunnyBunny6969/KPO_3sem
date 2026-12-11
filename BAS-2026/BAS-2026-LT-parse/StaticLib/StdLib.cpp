@@ -2,7 +2,6 @@
 #include <iostream>
 #include <string>
 #include <stack>
-#include <cmath>
 #include <cstring>
 #include <cctype>
 
@@ -10,15 +9,16 @@
 extern "C" {
     // =========================================================================
     //    ПОЛЬЗОВАТЕЛЬСКИЕ ФУНКЦИИ БИБЛИОТЕКИ (автоматически парсятся LibLoader)
-    //    Формат: _bas_<retType>_<funcName>[_<paramType>...]
     //    Типы:   s = short, c = char, t = string (text)
     // =========================================================================
 
-    short __stdcall _bas_s_pow_s_s(short base, short exp) {
-        return static_cast<short>(std::pow(base, exp));
+    short __stdcall power(short base, short exp) {
+        short res = 1;
+        while (exp-- > 0) res = static_cast<short>(res * base);
+        return res;
     }
 
-    const char* __stdcall _bas_t_itos_s(short val) {
+    const char* __stdcall itos(short val) {
         static char buffers[16][32];
         static int idx = 0;
 
@@ -29,7 +29,7 @@ extern "C" {
         return buf;
     }
 
-    const char* __stdcall _bas_t_topolish_t(const char* expr) {
+    const char* __stdcall topolish(const char* expr) {
         static char outBuf[256];
         if (expr == nullptr) {
             outBuf[0] = '\0';

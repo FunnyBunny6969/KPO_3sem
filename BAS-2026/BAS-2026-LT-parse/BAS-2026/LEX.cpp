@@ -421,7 +421,8 @@ namespace LEX {
 			// 2. Открывающая круглая скобка строго после заголовка объявления функции ([t] [f] [i] [(]) -> начинаются параметры
 			if (code == LEX_LEFTHESIS && i >= 3 &&
 				lexTable.table[i - 1].lexema[0] == LEX_ID &&
-				lexTable.table[i - 2].lexema[0] == LEX_FUNCTION) {
+				lexTable.table[i - 2].lexema[0] == LEX_FUNCTION &&
+				!(i >= 4 && lexTable.table[i - 4].lexema[0] == LEX_COLON)) {
 				insideFunctionParams = true;
 				continue;
 			}
@@ -454,8 +455,40 @@ namespace LEX {
 				}
 				char prevCode = (i > 0) ? lexTable.table[i - 1].lexema[0] : 0;
 				char prevPrevCode = (i > 1) ? lexTable.table[i - 2].lexema[0] : 0;
-				// Паттерн А: [тип] [function] [ID] -> Объявление функции
-				if (prevCode == LEX_FUNCTION && prevPrevCode == LEX_SHORT) {
+				char prevPrevPrevCode = (i > 2) ? lexTable.table[i - 3].lexema[0] : 0;
+
+				// Паттерн А1: [:] [тип] [function] [ID] (...) ; -> Прототип внешней функции
+				if (prevCode == LEX_FUNCTION && prevPrevCode == LEX_SHORT && prevPrevPrevCode == LEX_COLON) {
+					IT::Entry idEntry{};
+					strncpy_s(idEntry.id, ID_MAXSIZE, word.c_str(), word.length());
+					idEntry.id[word.length()] = IN_CODE_ENDS;
+					idEntry.idtype = IT::F;
+					idEntry.iddatatype = GetDataTypeFromWord(rawWords[i - 2]);
+					idEntry.value.vshort = TI_INT_DEFAULT;
+					idEntry.idxfirstLE = i;
+					idEntry.scope = GLOBAL_SCOPE;
+					idEntry.external = true;
+
+					// Вычитываем типы параметров внутри (...) до ')'
+					int scan = i + 2; // пропускаем имя и '('
+					while (scan < lexTable.size && lexTable.table[scan].lexema[0] != LEX_RIGHTHESIS) {
+						if (lexTable.table[scan].lexema[0] == LEX_SHORT) {
+							int pNum = idEntry.func_meta.n_params;
+							if (pNum < IT_MAX_PARAMS) {
+								idEntry.func_meta.params_types[pNum] = GetDataTypeFromWord(rawWords[scan]);
+							}
+							idEntry.func_meta.n_params++;
+						}
+						scan++;
+					}
+
+					IT::Add(idTable, idEntry);
+					lexTable.table[i].idxTI = idTable.size - 1;
+					// В scopeStack не пушим, так как тела { ... } у прототипа нет!
+				}
+
+				// Паттерн А2: [тип] [function] [ID] -> Объявление функции
+				else if (prevCode == LEX_FUNCTION && prevPrevCode == LEX_SHORT) {
 					IT::Entry idEntry{};
 					strncpy_s(idEntry.id, ID_MAXSIZE, word.c_str(), word.length());
 					idEntry.id[word.length()] = IN_CODE_ENDS;
@@ -509,6 +542,20 @@ namespace LEX {
 					}
 					// Если не нашли (библиотечная функция из import или необъявленная переменная/функция) —
 					// просто записываем TI_NULLIDX, без выброса ошибки!
+					lexTable.table[i].idxTI = foundIdx;
+				}
+			}
+		}
+		// Долинковка вызовов функций, объявленных ниже по тексту программы
+		for (int i = 0; i < lexTable.size; ++i) {
+			if (lexTable.table[i].lexema[0] == LEX_ID &&
+				lexTable.table[i].idxTI == LT_TI_NULLIDX) {
+
+				char idBuf[ID_REALSIZE]{};
+				strncpy_s(idBuf, ID_REALSIZE, rawWords[i].c_str(), _TRUNCATE);
+
+				int foundIdx = IT::IsId(idTable, idBuf, GLOBAL_SCOPE);
+				if (foundIdx != TI_NULLIDX) {
 					lexTable.table[i].idxTI = foundIdx;
 				}
 			}

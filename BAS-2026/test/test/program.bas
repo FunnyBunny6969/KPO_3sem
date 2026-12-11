@@ -1,6 +1,10 @@
 // Контрольный тест BAS-2026: граничные значения, вложенные while, битовые операции и унарный минус
 import 'StdLib';
 
+: short function power(short, short);
+: string function itos(short);
+: string function topolish(string);
+
 // 1. Функция без параметров: тест граничных значений short, ведущих нулей и hex
 short function test_numbers()
 {
@@ -240,11 +244,11 @@ main
     //get user_name;
     print user_name;
 
-    // Вызов стандартных библиотечных функций из задания (pow и перевод числа в строку)
-    short powered;
-    powered = pow(2, 5);
+    // Вызов стандартных библиотечных функций из задания (powerer и перевод числа в строку)
+    short powerered;
+    powerered = power(2, 5);
     print '2 в степени 5 = ';
-    print powered;
+    print powerered;
 
     str_num = itos(-0042);
     print 'Число в строку: ';
@@ -275,9 +279,9 @@ main
 
     short test1; char test2; string test3;
     //get test1; get test2; get test3;
-    print 'test1 = '; print test1; 
-    print '2 = '; print test2; 
-    print 'hui na = '; print test3;
+    print 'fgbfg fg bfgb \n us РУССИК000000000000000000000000000000000Й'; get test1; print test1; 
+    print '2 = '; get test2;  print test2; 
+    print 'hui na = '; get test3; print test3;
 
     test_loops_and_cmp();
 

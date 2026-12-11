@@ -30,25 +30,11 @@ namespace CodeGen {
 
 		const IT::Entry& entry = it_.table[idxTI];
 		if (entry.external) {
-			auto typeChar = [](IT::IDDATATYPE dt) -> char {
-				if (dt == IT::SHORT) return 's';
-				if (dt == IT::CHAR)  return 'c';
-				if (dt == IT::STR)   return 't';
-				return 's';
-				};
-
-			std::string mangled = "_bas_";
-			mangled += typeChar(entry.iddatatype);
-			mangled += '_';
-			mangled += entry.id;
-			for (int p = 0; p < entry.func_meta.n_params; ++p) {
-				mangled += '_';
-				mangled += typeChar(entry.func_meta.params_types[p]);
-			}
-			return mangled;
+			return std::string(entry.id);
 		}
 		return std::string("F_") + entry.id + "_" + std::to_string(idxTI);
 	}
+
 
 	// Поиск парной закрывающей круглой скобки с учётом вложенности
 	int Generator::FindCloseParen(int openPos, int limit) const {
@@ -206,13 +192,21 @@ namespace CodeGen {
 				}
 				else {
 					for (unsigned int j = 0; j < ulen; ++j) {
-						if (j > 0) ss << ", ";
+						if (j > 0) {
+							if (j % 16 == 0) {
+								ss << "\n        BYTE ";
+							}
+							else {
+								ss << ", ";
+							}
+						}
 						ss << static_cast<int>(static_cast<unsigned char>(entry.value.vstr.str[j]));
 					}
 					ss << ", 0\n";
 				}
 				ss << "    " << masmName << " DWORD OFFSET " << masmName << "_RAW\n";
 			}
+
 		}
 
 		ss << "\n.data\n";
@@ -242,11 +236,14 @@ namespace CodeGen {
 	void Generator::EmitCodeSection() {
 		Out::WriteString(out_, ".code\n\n");
 
-		// 1. Генерация всех пользовательских функций
+		// 1. Генерация всех пользовательских функций (пропуская внешние прототипы с ':')
 		int i = 0;
 		while (i < lt_.size) {
 			char lex = lt_.table[i].lexema[0];
-			if (lex == LEX_SHORT && i + 2 < lt_.size && lt_.table[i + 1].lexema[0] == LEX_FUNCTION) {
+			if (lex == LEX_COLON) {
+				i = FindSemicolon(i + 1) + 1;
+			}
+			else if (lex == LEX_SHORT && i + 2 < lt_.size && lt_.table[i + 1].lexema[0] == LEX_FUNCTION) {
 				EmitFunction(i, false);
 			}
 			else if (lex == LEX_MAIN) {
@@ -263,6 +260,7 @@ namespace CodeGen {
 				i++;
 			}
 		}
+
 		// 2. Генерация главной функции main
 		i = 0;
 		while (i < lt_.size) {

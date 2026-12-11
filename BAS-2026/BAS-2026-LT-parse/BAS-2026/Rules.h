@@ -6,11 +6,11 @@
 namespace GRB
 {
 	Greibach greibach(NS('S'), TS('$'),         // стартовый символ, дно стека
-		6,                                      // количество правил
+		7,                                      // количество правил
 
 		// 1. Правило S — структура программы
 		Rule(NS('S'), GRB_ERROR_SERIES + 0,     // 600: Неверная структура программы
-			8,
+			12,
 			Rule::Chain(3, TS('I'), TS('l'), TS(';')),
 			Rule::Chain(4, TS('I'), TS('l'), TS(';'), NS('S')),
 
@@ -21,7 +21,13 @@ namespace GRB
 			Rule::Chain(10, TS('t'), TS('f'), TS('i'), TS('('), TS(')'), TS('{'), NS('N'), TS('}'), TS(';'), NS('S')),
 
 			Rule::Chain(10, TS('t'), TS('f'), TS('i'), TS('('), NS('F'), TS(')'), TS('{'), NS('N'), TS('}'), TS(';')),
-			Rule::Chain(11, TS('t'), TS('f'), TS('i'), TS('('), NS('F'), TS(')'), TS('{'), NS('N'), TS('}'), TS(';'), NS('S'))
+			Rule::Chain(11, TS('t'), TS('f'), TS('i'), TS('('), NS('F'), TS(')'), TS('{'), NS('N'), TS('}'), TS(';'), NS('S')),
+
+			// Прототипы внешних библиотечных функций: : short function foo(); и : short function pow(short, short);
+			Rule::Chain(7, TS(':'), TS('t'), TS('f'), TS('i'), TS('('), TS(')'), TS(';')),
+			Rule::Chain(8, TS(':'), TS('t'), TS('f'), TS('i'), TS('('), TS(')'), TS(';'), NS('S')),
+			Rule::Chain(8, TS(':'), TS('t'), TS('f'), TS('i'), TS('('), NS('P'), TS(')'), TS(';')),
+			Rule::Chain(9, TS(':'), TS('t'), TS('f'), TS('i'), TS('('), NS('P'), TS(')'), TS(';'), NS('S'))
 		),
 
 		// 2. Правило N — операторы внутри блока
@@ -156,6 +162,13 @@ namespace GRB
 			Rule::Chain(5, TS('-'), NS('E'), NS('M'), TS(','), NS('W')),
 			Rule::Chain(4, TS('~'), NS('E'), TS(','), NS('W')),
 			Rule::Chain(5, TS('~'), NS('E'), NS('M'), TS(','), NS('W'))
+		),
+
+		// 7. Правило P — список типов параметров в прототипе внешней функции
+		Rule(NS('P'), GRB_ERROR_SERIES + 4,     // 604: Ошибка в параметрах функции
+		2,
+		Rule::Chain(1, TS('t')),
+		Rule::Chain(3, TS('t'), TS(','), NS('P'))
 		)
 	);
 }

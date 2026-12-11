@@ -4,7 +4,6 @@
 #include "MFST.h"
 #include "Sem.h"
 #include "CodeGen.h"
-#include "LibLoader.h"
 
 #include <iostream>
 #include <cstdlib>
@@ -71,14 +70,6 @@ int _tmain(int argc, _TCHAR* argv[])
         mfst.start();
         mfst.printrules();
         cout << "Синтаксический анализ выполнен без ошибок." << endl;
-
-        // Загрузка .lib файлов из import и долинковка -1 в LT
-        LibLoader::ResolveImports(tables.lexTable, tables.idTable, rawWords, parm.in);
-        // Обновляем дамп IT в логе после подгрузки библиотечных функций (для наглядности на защите)
-        *log.stream << "\n=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===" << endl;
-        TestIT::PrintTable(tables.idTable, log);
-        TestLexer::PrintFunctionParameters(tables.idTable, log);
-
 
         Semantic::Run(tables.lexTable, tables.idTable);
         cout << "Семантический анализ выполнен без ошибок." << endl;
