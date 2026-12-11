@@ -648,10 +648,9 @@ namespace Automata {
 			FST::RELATION('\'', 3)
 		),
 		// Состояние 2: экранированный символ после '\\' -> возвращаемся в 1
-		FST::NODE(7,
+		FST::NODE(6,
 			FST::RELATION('\'', 1),
 			FST::RELATION('\\', 1),
-			FST::RELATION('"', 1),
 			FST::RELATION('n', 1),
 			FST::RELATION('t', 1),
 			FST::RELATION('r', 1),

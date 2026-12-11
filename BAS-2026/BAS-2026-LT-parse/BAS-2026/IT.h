@@ -25,6 +25,7 @@ namespace IT    // таблица идентификаторов
 		IDDATATYPE iddatatype;               // тип данных
 		IDTYPE     idtype;                   // тип идентификатора
 		int        scope = EMPTY_SCOPE;      // область видимости
+		bool       external = false;         // признак внешней библиотечной функции
 
 		union
 		{
@@ -32,9 +33,10 @@ namespace IT    // таблица идентификаторов
 			char vchar;
 			struct
 			{
-				char len;                      // количество символов в string
+				unsigned char len;             // количество символов в string (0..254)
 				char str[TI_STR_MAXSIZE - 1];  // символы string
 			} vstr;                            // значение string
+			// значение string
 		} value;                       // значение идентификатора
 
 		struct
@@ -51,26 +53,26 @@ namespace IT    // таблица идентификаторов
 		Entry* table;     // массив строк таблицы идентификаторов
 	};
 
-	IdTable Create(       // создать таблицу идентификаторов
-		int size  // емкость таблицы идентификаторов < TI_MAXSIZE
+	IdTable Create(             // создать таблицу идентификаторов
+		int size                // емкость таблицы идентификаторов < TI_MAXSIZE
 	);
 
 	void Add(                   // добавить строку в таблицу идентификаторов
-		IdTable& idtable,   // экземпляр таблицы идентификаторов
-		Entry entry,        // строка таблицы идентификаторов
-		bool needToCheck = true
+		IdTable& idtable,       // экземпляр таблицы идентификаторов
+		Entry entry             // строка таблицы идентификаторов
 	);
 
-	Entry GetEntry(                // получить строку таблицы идентификаторов
-		IdTable& idtable,  // экземпляр таблицы идентификаторов
-		int n              // номер получаемой строки
+	Entry GetEntry(             // получить строку таблицы идентификаторов
+		IdTable& idtable,       // экземпляр таблицы идентификаторов
+		int n                   // номер получаемой строки
 	);
 
-	int IsId(                    // возврат: номер строки (если есть), TI_NULLIDX(если нет)
-		IdTable& idtable,    // экземпляр таблицы идентификаторов
-		char id[ID_MAXSIZE], // идентификатор
-		int
+	int IsId(                   // возврат: номер строки (если есть), TI_NULLIDX (если нет)
+		const IdTable& idtable, // экземпляр таблицы идентификаторов
+		const char* id,         // идентификатор
+		int scope               // область видимости
 	);
+
 
 	void Delete(IdTable& idtable);    // удалить таблицу идентификаторов (освободить память)
 

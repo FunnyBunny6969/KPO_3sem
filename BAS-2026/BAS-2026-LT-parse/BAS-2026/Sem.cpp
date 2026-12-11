@@ -92,7 +92,8 @@ namespace Semantic {
 
                     // Вызов функции: id(...)
                     if (pos + 1 < to && lt.table[pos + 1].lexema[0] == LEX_LEFTHESIS) {
-                        if (entry.idtype != IT::F) throw ERROR_THROW_LINE(710, line);
+                        if (entry.idtype != IT::F)                     throw ERROR_THROW_LINE(710, line);
+                        if (entry.func_meta.n_params > IT_MAX_PARAMS)  throw ERROR_THROW_LINE(703, line);
 
                         int close = FindCloseParen(lt, pos + 1, to);
                         std::vector<IT::IDDATATYPE> args;

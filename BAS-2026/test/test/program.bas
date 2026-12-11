@@ -220,6 +220,7 @@ short function test_loops_and_cmp()
 };
 
 
+
 // Главная функция программы
 main
 {

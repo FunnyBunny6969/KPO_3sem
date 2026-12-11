@@ -1,4 +1,5 @@
 #include "LT.h"
+#include "Error.h"
 #include <iostream>
 
 namespace LT {
@@ -27,7 +28,7 @@ namespace LT {
     // Добавить строку в таблицу лексем
     void Add(LexTable& lextable, Entry entry) {
         if (lextable.size >= lextable.maxsize) {
-            throw std::runtime_error("Переполнение таблицы лексем");
+            throw ERROR_THROW(208);
         }
 
         // Копируем лексему (фиксированный размер 1 символ)

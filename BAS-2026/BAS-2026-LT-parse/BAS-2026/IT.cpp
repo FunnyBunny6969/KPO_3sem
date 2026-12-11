@@ -1,4 +1,5 @@
 #include "IT.h"
+#include "Error.h"
 #include <cstring>
 #include <iostream>
 #include <stdexcept>
@@ -30,51 +31,13 @@ namespace IT {
         return idtable;
     }
 
-    // Добавить строку в таблицу идентификаторов
-    void Add(IdTable& idtable, Entry entry, bool needToCheck) {
+    void Add(IdTable& idtable, Entry entry) {
         if (idtable.size >= idtable.maxsize) {
-            throw std::runtime_error("Переполнение таблицы идентификаторов");
+            throw ERROR_THROW(209);
         }
 
-        // Проверяем, нет ли уже такого идентификатора
-        if (needToCheck) {
-			int existingIndex = IsId(idtable, entry.id, entry.scope);
-			if (existingIndex != TI_NULLIDX) {
-				// Идентификатор уже существует - обновляем запись
-				idtable.table[existingIndex] = entry;
-				return;
-			}
-        }
-
-        // Копируем идентификатор (усекаем до ID_MAXSIZE)
-        strncpy_s(idtable.table[idtable.size].id, ID_REALSIZE, entry.id, _TRUNCATE);
-
-        // Копируем остальные поля
-        idtable.table[idtable.size].idxfirstLE = entry.idxfirstLE;
-        idtable.table[idtable.size].iddatatype = entry.iddatatype;
-        idtable.table[idtable.size].idtype = entry.idtype;
-
-        // Копируем значение в зависимости от типа данных
-        if (entry.iddatatype == SHORT) {
-            idtable.table[idtable.size].value.vshort = entry.value.vshort;
-        }
-        else if (entry.iddatatype == CHAR) {
-            idtable.table[idtable.size].value.vchar = entry.value.vchar;
-        }
-        else if (entry.iddatatype == STR) {
-            // Копируем строковое значение
-            idtable.table[idtable.size].value.vstr.len = entry.value.vstr.len;
-            strncpy_s(idtable.table[idtable.size].value.vstr.str,
-                TI_STR_MAXSIZE - 2, 
-                entry.value.vstr.str,
-                _TRUNCATE);
-        }
-
-        if (entry.idtype == IT::F) {
-            idtable.table[idtable.size].func_meta = entry.func_meta;
-        }
-        idtable.table[idtable.size].scope = entry.scope;
-
+        idtable.table[idtable.size] = entry;
+        idtable.table[idtable.size].id[ID_REALSIZE - 1] = '\0';
         idtable.size++;
     }
 
@@ -93,34 +56,16 @@ namespace IT {
         return idtable.table[n];
     }
 
-    // Проверить наличие идентификатора в таблице
-    int IsId(IdTable& idtable, char id[ID_REALSIZE], int scope) {
+
+    int IsId(const IdTable& idtable, const char* id, int scope) {
         for (int i = 0; i < idtable.size; i++) {
-            
-            //VAR
-            if (strcmp(idtable.table[i].id, id) == 0 &&
-                (idtable.table[i].scope == scope ||
-                    idtable.table[i].scope == GLOBAL_SCOPE) &&
-                (idtable.table[i].idtype == IT::V ||
-                idtable.table[i].idtype == IT::P)
-                ) {
-                return i; 
-            }
-
-            // FUNC
-            if (strcmp(idtable.table[i].id, id) == 0 &&
-                idtable.table[i].idtype == IT::F &&
-                (idtable.table[i].scope == scope ||
-                    idtable.table[i].scope == GLOBAL_SCOPE)) {
-                return i; 
-            }
-
-            //LITERAL
-            if (strcmp(idtable.table[i].id, id) == 0 &&
-                idtable.table[i].idtype == IT::L)
+            if (idtable.table[i].idtype != IT::L &&
+                strcmp(idtable.table[i].id, id) == 0 &&
+                (idtable.table[i].scope == scope || idtable.table[i].scope == GLOBAL_SCOPE)) {
                 return i;
+            }
         }
-        return TI_NULLIDX; // Не найден
+        return TI_NULLIDX;
     }
 
     // Удалить таблицу идентификаторов (освободить память)
@@ -144,7 +89,7 @@ namespace IT {
         powEntry.func_meta.n_params = 2;
         powEntry.func_meta.params_types[0] = IT::SHORT;
         powEntry.func_meta.params_types[1] = IT::SHORT;
-        IT::Add(idTable, powEntry, false);
+        IT::Add(idTable, powEntry);
 
         // 2. itos(short) -> string
         IT::Entry itosEntry{};
@@ -155,7 +100,7 @@ namespace IT {
         itosEntry.scope = GLOBAL_SCOPE;
         itosEntry.func_meta.n_params = 1;
         itosEntry.func_meta.params_types[0] = IT::SHORT;
-        IT::Add(idTable, itosEntry, false);
+        IT::Add(idTable, itosEntry);
 
         // 3. topolish(string) -> string
         IT::Entry rpnEntry{};
@@ -166,7 +111,7 @@ namespace IT {
         rpnEntry.scope = GLOBAL_SCOPE;
         rpnEntry.func_meta.n_params = 1;
         rpnEntry.func_meta.params_types[0] = IT::STR;
-        IT::Add(idTable, rpnEntry, false);
+        IT::Add(idTable, rpnEntry);
     }
 
 }

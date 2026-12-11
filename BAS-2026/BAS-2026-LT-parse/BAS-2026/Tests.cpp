@@ -573,60 +573,45 @@ namespace TestLexer {
 		*log.stream << "Всего строк: " << lines.size() << std::endl;
     }
 
-
     void PrintFunctionParameters(const IT::IdTable& idTable, Log::LOG log)
     {
-        // Заголовок для вывода
         *log.stream << "\n--- FUNCTION METADATA DUMP ---\n";
         char buffer[1024];
-		snprintf(buffer, sizeof(buffer), "%-32s | %s | %s\n", "FUNCTION NAME", "PARAMS COUNT", "PARAM TYPES");
+        snprintf(buffer, sizeof(buffer), "%-32s | %s | %s\n", "FUNCTION NAME", "PARAMS COUNT", "PARAM TYPES");
         *log.stream << buffer;
         *log.stream << "---------------------------------+--------------+----------------------------\n";
 
-        // Итерация по Таблице Идентификаторов
         for (int i = 0; i < idTable.size; i++) {
             const IT::Entry& currentId = idTable.table[i];
 
-            // Ищем только записи функций
             if (currentId.idtype == IT::F) {
-
-                // Имя функции
                 const char* funcName = currentId.id;
-                // Количество параметров
                 int nParams = currentId.func_meta.n_params;
+                int limit = (nParams < IT_MAX_PARAMS) ? nParams : IT_MAX_PARAMS;
 
-                // Формируем строку с типами параметров
-                char paramTypesStr[100] = { 0 }; // Буфер для типов
-                char* ptr = paramTypesStr;
-
-                for (int p = 0; p < nParams; p++) {
+                std::string paramTypesStr;
+                for (int p = 0; p < limit; p++) {
                     IT::IDDATATYPE type = currentId.func_meta.params_types[p];
-                    const char* typeStr = "UNKNOWN";
+                    if (type == IT::SHORT)      paramTypesStr += "INT";
+                    else if (type == IT::STR)   paramTypesStr += "STRING";
+                    else if (type == IT::CHAR)  paramTypesStr += "CHAR";
+                    else                        paramTypesStr += "UNKNOWN";
 
-                    // Конвертируем тип в строку (вам нужно будет адаптировать эти константы)
-                    if (type == IT::SHORT) {       typeStr = "INT"; }
-                    else if (type == IT::STR) {  typeStr = "STRING"; }
-                    else if (type == IT::CHAR) { typeStr = "CHAR"; } 
-
-                    // Копируем строку типа
-                    int len = snprintf(ptr, 100 - (ptr - paramTypesStr), "%s", typeStr);
-                    ptr += len;
-
-                    // Добавляем разделитель, если это не последний параметр
-                    if (p < nParams - 1) {
-                        len = snprintf(ptr, 100 - (ptr - paramTypesStr), ", ");
-                        ptr += len;
+                    if (p < limit - 1) {
+                        paramTypesStr += ", ";
                     }
                 }
+                if (nParams > IT_MAX_PARAMS) {
+                    paramTypesStr += ", ...";
+                }
 
-                // Вывод строки
-                char buffer[1024];
-                snprintf(buffer, sizeof(buffer), "%-32s | %12d | %s\n", funcName, nParams, paramTypesStr);
-				*log.stream << buffer;
+                snprintf(buffer, sizeof(buffer), "%-32s | %12d | %s\n", funcName, nParams, paramTypesStr.c_str());
+                *log.stream << buffer;
             }
         }
         *log.stream << "---------------------------------+--------------+----------------------------\n";
     }
+
 }
 
 

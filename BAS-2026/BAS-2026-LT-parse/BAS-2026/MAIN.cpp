@@ -59,7 +59,6 @@ int _tmain(int argc, _TCHAR* argv[])
         // Чтение и предварительная очистка исходного файла
         in = In::getin(parm.in);
         Log::WriteIn(log, in);
-        cout << in.text << endl;
 
         // Лексический анализ и построение таблиц LT и IT
         cout << "\n=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===" << endl;
@@ -122,17 +121,16 @@ int _tmain(int argc, _TCHAR* argv[])
         }
         cout << endl << endl;
 
-        if (log.stream != nullptr && log.stream->is_open()) {
+        if (log.stream != nullptr) {
             Log::WriteError(log, e);
         }
-        if (out.streamOut != nullptr && out.streamOut->is_open()) {
+        if (out.streamOut != nullptr) {
             Out::WriteErrorOut(out, e);
         }
 
         cleanup();
         return e.id;
     }
-
     catch (const std::exception& e) {
         cout << "\nERROR: Системное исключение: " << e.what() << endl;
         if (log.stream != nullptr && log.stream->is_open()) {
@@ -141,6 +139,15 @@ int _tmain(int argc, _TCHAR* argv[])
         cleanup();
         return -1;
     }
+    catch (...) {
+        cout << "\nERROR: Неизвестное системное исключение" << endl;
+        if (log.stream != nullptr && log.stream->is_open()) {
+            *log.stream << "\nERROR: Неизвестное системное исключение" << endl;
+        }
+        cleanup();
+        return -2;
+    }
+
 
     return 0;
 }

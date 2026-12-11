@@ -377,7 +377,7 @@ namespace LEX {
 			}
 
 			int strLen = static_cast<int>(content.length());
-			idEntry.value.vstr.len = static_cast<char>(strLen);
+			idEntry.value.vstr.len = static_cast<unsigned char>(strLen);
 			memcpy(idEntry.value.vstr.str, content.c_str(), strLen);
 			idEntry.value.vstr.str[strLen] = IN_CODE_ENDS;
 		}
@@ -465,7 +465,7 @@ namespace LEX {
 					idEntry.idxfirstLE = i;
 					idEntry.scope = GLOBAL_SCOPE;
 					// Добавляем каждую функцию в IT; проверку дубликатов отдаем семантике
-					IT::Add(idTable, idEntry, false);
+					IT::Add(idTable, idEntry);
 					int funcIdx = idTable.size - 1;
 					lexTable.table[i].idxTI = funcIdx;
 					scopeStack.push_back(funcIdx);
@@ -483,11 +483,14 @@ namespace LEX {
 					idEntry.scope = scopeStack.back();
 					// Проверку повторного объявления отдаем семантике;
 					// Но в IT добавляем в любом случае (или проверяем дубликаты в Semantic по idxfirstLE)
-					IT::Add(idTable, idEntry, false);
+					IT::Add(idTable, idEntry);
 					int varIdx = idTable.size - 1;
 					lexTable.table[i].idxTI = varIdx;
 					if (idEntry.idtype == IT::P) {
 						int funcIdx = scopeStack.back();
+						if (funcIdx < 0) {
+							throw ERROR_THROW_LINE(600, lexTable.table[i].sn);
+						}
 						int pNum = idTable.table[funcIdx].func_meta.n_params;
 						if (pNum < IT_MAX_PARAMS) {
 							idTable.table[funcIdx].func_meta.params_types[pNum] = idEntry.iddatatype;

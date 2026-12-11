@@ -42,7 +42,8 @@ namespace In {
         while (file.read(reinterpret_cast<char*>(&ch), 1)) {
             // Проверка на переполнение буфера
             if (result.size >= IN_MAX_LEN_TEXT - 1) {
-                break;
+                delete[] result.text;
+                throw ERROR_THROW(114);
             }
 
             // 1. Конец строки — всегда сбрасывает и комментарий, и строковый режим

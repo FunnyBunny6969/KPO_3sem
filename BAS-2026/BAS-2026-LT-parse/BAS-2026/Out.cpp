@@ -53,16 +53,14 @@ namespace Out {
 	}
 
 
-
-
-
 	OUT getout(wchar_t outfile[]) {
 		OUT out;
 		out.streamOut = new std::ofstream;
 		out.streamOut->open(outfile, std::ios::binary);
 		if (!out.streamOut->is_open())
 		{
-			throw ERROR_THROW(110);
+			delete out.streamOut;
+			throw ERROR_THROW(113);
 		}
 
 		wcscpy_s(out.outfile, outfile);

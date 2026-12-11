@@ -29,7 +29,7 @@ namespace CodeGen {
 		if (idxTI < 0 || idxTI >= it_.size) return "INVALID_FUNC";
 
 		const IT::Entry& entry = it_.table[idxTI];
-		if (entry.idxfirstLE == -1) {
+		if (entry.external) {
 			auto typeChar = [](IT::IDDATATYPE dt) -> char {
 				if (dt == IT::SHORT) return 's';
 				if (dt == IT::CHAR)  return 'c';
@@ -160,7 +160,7 @@ namespace CodeGen {
 		ss << "; --- Внешние функции из импортированных библиотек ---\n";
 		for (int i = 0; i < it_.size; ++i) {
 			const IT::Entry& entry = it_.table[i];
-			if (entry.idtype == IT::F && entry.idxfirstLE == -1) {
+			if (entry.idtype == IT::F && entry.external) {
 				ss << GetMasmFuncName(i) << " PROTO";
 				for (int p = 0; p < entry.func_meta.n_params; ++p) {
 					ss << (p == 0 ? " " : ", ");
