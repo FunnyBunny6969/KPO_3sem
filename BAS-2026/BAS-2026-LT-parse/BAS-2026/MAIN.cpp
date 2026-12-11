@@ -80,10 +80,10 @@ int _tmain(int argc, _TCHAR* argv[])
         TestLexer::PrintFunctionParameters(tables.idTable, log);
 
 
-        if (Semantic::Run(tables.lexTable, tables.idTable)) {
-            cout << "Семантический анализ выполнен без ошибок." << endl;
-            *log.stream << "Семантический анализ выполнен без ошибок." << endl;
-        }
+        Semantic::Run(tables.lexTable, tables.idTable);
+        cout << "Семантический анализ выполнен без ошибок." << endl;
+        *log.stream << "Семантический анализ выполнен без ошибок." << endl;
+
 
         CodeGen::Run(tables.lexTable, tables.idTable, out);
         cout << "Ассемблерный код успешно сгенерирован." << endl;

@@ -196,7 +196,7 @@ namespace Semantic {
 
     } // namespace
 
-    bool Run(const LT::LexTable& lt, const IT::IdTable& it) {
+    void Run(const LT::LexTable& lt, const IT::IdTable& it) {
         if (lt.size <= 0) throw ERROR_THROW(701);
 
         // 1. Проверяем дубликаты переменных, параметров и функций в одной области видимости (723)
@@ -302,6 +302,5 @@ namespace Semantic {
             }
         }
         if (mainCount == 0) throw ERROR_THROW(701);
-        return true;
     }
 } // namespace Semantic

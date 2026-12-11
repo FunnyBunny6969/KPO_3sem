@@ -44,7 +44,7 @@ namespace LEX {
 		if (prevWord.empty()) {
 			return true; // Самое начало строки
 		}
-		if (prevWord == "return" || prevWord == "case") {
+		if (prevWord == "return") {
 			return true;
 		}
 		char lastChar = prevWord.back();

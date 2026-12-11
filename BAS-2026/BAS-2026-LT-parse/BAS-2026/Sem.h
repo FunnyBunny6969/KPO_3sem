@@ -3,7 +3,5 @@
 #include "IT.h"
 
 namespace Semantic {
-
-    bool Run(const LT::LexTable& lt, const IT::IdTable& it);
-
+    void Run(const LT::LexTable& lt, const IT::IdTable& it);
 } // namespace Semantic
