@@ -309,7 +309,7 @@ namespace LEX {
 	int ProcessLiteral(const std::string& word, int lineNumber, int lexTableSize, int& literalCount, IT::IdTable& idTable) {
 		IT::Entry idEntry{}; // Обязательно зануляем структуру!
 
-		std::string litName = "L" + std::to_string(literalCount++);
+		std::string litName = "$L" + std::to_string(literalCount++);
 		int copyLen = std::min<int>(static_cast<int>(litName.length()), ID_MAXSIZE - 1);
 
 		memcpy(idEntry.id, litName.c_str(), copyLen);
@@ -366,6 +366,7 @@ namespace LEX {
 					else if (next == 'n') { content += '\n'; ++k; continue; }
 					else if (next == 't') { content += '\t'; ++k; continue; }
 					else if (next == 'r') { content += '\r'; ++k; continue; }
+					else if (next == '0') { content += '\0'; ++k; continue; }
 				}
 				content += raw[k];
 			}

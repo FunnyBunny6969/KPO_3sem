@@ -136,6 +136,10 @@ main
     // Ввод с клавиатуры 
     // print 'Введите число: ';
     // get user_num;
+    short user_name;
+    print 'Пихни имя юзера блять';
+    //get user_name;
+    print user_name;
 
     // Вызов стандартных библиотечных функций из задания (pow и перевод числа в строку)
     short powered;
@@ -168,5 +172,13 @@ main
     // Ну и польская запись по рофлу
     print topolish('(a + b) * (c - 2)');
     print 'It\ns ok';
+
+
+    short test1; char test2; string test3;
+    get test1; get test2; get test3;
+    print 'test1 = '; print test1; 
+    print '2 = '; print test2; 
+    print 'hui na = '; print test3;
+
     return 0;
 };

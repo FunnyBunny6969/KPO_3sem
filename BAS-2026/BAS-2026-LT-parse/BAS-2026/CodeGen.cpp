@@ -9,15 +9,21 @@ namespace CodeGen {
 		: lt_(lt), it_(it), out_(out), labelCounter_(0) {
 	}
 
+	// Генерация уникальных меток для ветвлений, циклов и точек выхода из функций
 	std::string Generator::NewLabel(const std::string& prefix) {
 		return prefix + "_" + std::to_string(++labelCounter_);
 	}
 
+	// Формирование уникального имени переменной/литерала в MASM (с индексом из IT для исключения коллизий)
 	std::string Generator::GetMasmVarName(int idxTI) const {
 		if (idxTI < 0 || idxTI >= it_.size) return "INVALID_VAR";
 		return std::string("V_") + it_.table[idxTI].id + "_" + std::to_string(idxTI);
 	}
 
+	// Формирование имени функции в MASM:
+	// - для main -> "main"
+	// - для библиотечных функций (idxfirstLE == -1) -> декорированное имя _bas_<ret>_<name>_<params>
+	// - для пользовательских функций -> F_<name>_<idxTI>
 	std::string Generator::GetMasmFuncName(int idxTI) const {
 		if (idxTI == MAIN_SCOPE) return "main";
 		if (idxTI < 0 || idxTI >= it_.size) return "INVALID_FUNC";
@@ -44,7 +50,7 @@ namespace CodeGen {
 		return std::string("F_") + entry.id + "_" + std::to_string(idxTI);
 	}
 
-
+	// Поиск парной закрывающей круглой скобки с учётом вложенности
 	int Generator::FindCloseParen(int openPos, int limit) const {
 		int depth = 0;
 		for (int i = openPos; i < limit; ++i) {
@@ -56,11 +62,13 @@ namespace CodeGen {
 		return limit;
 	}
 
+	// Поиск конца текущего оператора (точки с запятой)
 	int Generator::FindSemicolon(int pos) const {
 		while (pos < lt_.size && lt_.table[pos].lexema[0] != LEX_SEMICOLON) pos++;
 		return pos;
 	}
 
+	// Определение результирующего типа выражения (для выбора формата вывода в print и типа возврата в return)
 	IT::IDDATATYPE Generator::GetExprType(int from, int to) const {
 		while (from < to && lt_.table[from].lexema[0] == LEX_LEFTHESIS &&
 			FindCloseParen(from, to) == to - 1) {
@@ -69,7 +77,7 @@ namespace CodeGen {
 		}
 		if (from >= to) return IT::SHORT;
 
-		// Если в выражении есть любая унарная или бинарная операция — результат всегда SHORT
+		// Если в выражении есть любая арифметическая, побитовая или сравнительная операция -> результат всегда SHORT
 		int depth = 0;
 		for (int i = from; i < to; ++i) {
 			char c = lt_.table[i].lexema[0];
@@ -82,7 +90,7 @@ namespace CodeGen {
 			}
 		}
 
-		// Иначе это одиночный идентификатор, литерал или вызов функции
+		// Иначе это одиночный идентификатор, литерал или вызов функции -> берём его тип из таблицы идентификаторов
 		char first = lt_.table[from].lexema[0];
 		if (first == LEX_ID || first == LEX_LITERAL) {
 			int idxTI = lt_.table[from].idxTI;
@@ -93,20 +101,22 @@ namespace CodeGen {
 		return IT::SHORT;
 	}
 
+	// Главный конвейер генерации MASM-файла: Заголовок -> Данные -> Код
 	void Generator::Generate() {
 		EmitHeader();
 		EmitDataSection();
 		EmitCodeSection();
 	}
 
+	// Секция заголовка: модель памяти, системные библиотеки и прототипы внешних функций
 	void Generator::EmitHeader() {
 		std::ostringstream ss;
 		ss << ".586\n"
 			<< ".model flat, stdcall\n"
-			<< "includelib libucrt.lib\n"
-			<< "includelib kernel32.lib\n";
+			<< "includelib kernel32.lib     ; Системное API Windows (завершение процесса, кодировка консоли)\n"
+			<< "includelib msvcrt.lib       ; Стандартная библиотека C (безопасный ввод-вывод и работа с памятью)\n";
 
-		// Автоматически подключаем все библиотеки из директив import "путь"; ('I' 'l' ';')
+		// Автоматически подключаем пользовательские библиотеки из директив import 'путь';
 		for (int i = 0; i + 2 < lt_.size; ++i) {
 			if (lt_.table[i].lexema[0] == LEX_IMPORT &&
 				lt_.table[i + 1].lexema[0] == LEX_LITERAL &&
@@ -125,16 +135,29 @@ namespace CodeGen {
 			}
 		}
 
-		ss << "\nExitProcess PROTO :DWORD\n"
-			<< "SetConsoleCP PROTO :DWORD\n"
-			<< "SetConsoleOutputCP PROTO :DWORD\n\n"
-			<< "_std_print_short PROTO :SDWORD\n"
-			<< "_std_print_char  PROTO :DWORD\n"
-			<< "_std_print_str   PROTO :DWORD\n"
-			<< "_std_input_short PROTO\n"
-			<< "_std_input_char  PROTO\n";
+		// Прототипы функций из kernel32.lib (соглашение stdcall по умолчанию):
+		// - ExitProcess: корректно завершает процесс с кодом возврата (в конце main и при делении на ноль)
+		// - SetConsoleCP / SetConsoleOutputCP: переключают консоль на CP1251 для поддержки кириллицы
+		ss << "\n; --- Функции kernel32.lib (управление процессом и консолью) ---\n"
+			<< "ExitProcess PROTO :DWORD            ; Завершение программы с кодом возврата\n"
+			<< "SetConsoleCP PROTO :DWORD           ; Установка кодовой страницы ввода (1251)\n"
+			<< "SetConsoleOutputCP PROTO :DWORD     ; Установка кодовой страницы вывода (1251)\n\n";
 
-		// Автоматически генерируем PROTO для всех импортированных функций из IT (idxfirstLE == -1)
+		// Прототипы функций из msvcrt.lib (обязательно PROTO C, так как в C используется соглашение cdecl):
+		// - printf: используется в операторе print для форматированного вывода short, char и string
+		// - fgets: используется в операторе get для чтения всей строки до '\n' (очищает буфер от мусора)
+		// - sscanf: используется в операторе get для извлечения числа short из строки, прочитанной через fgets
+		// - malloc: используется в операторе get для выделения динамического буфера (256 байт) под вводимую строку
+		// - __acrt_iob_func: возвращает указатель на стандартный поток ввода stdin (при вызове с аргументом 0)
+		ss << "; --- Функции msvcrt.lib (соглашение C / cdecl для ввода-вывода и памяти) ---\n"
+			<< "printf PROTO C :VARARG              ; Форматированный вывод в консоль (оператор print)\n"
+			<< "fgets  PROTO C :DWORD, :DWORD, :DWORD ; Чтение всей строки до Enter в буфер (очистка буфера в get)\n"
+			<< "sscanf PROTO C :VARARG              ; Парсинг числа short из прочитанного буфера в get\n"
+			<< "malloc PROTO C :DWORD               ; Выделение 256 байт памяти под строку при вводе get\n"
+			<< "__acrt_iob_func PROTO C :DWORD      ; Получение дескриптора потока stdin (вызов с 0)\n\n";
+
+		// Автоматически генерируем PROTO для всех функций из подключённых библиотек (import)
+		ss << "; --- Внешние функции из импортированных библиотек ---\n";
 		for (int i = 0; i < it_.size; ++i) {
 			const IT::Entry& entry = it_.table[i];
 			if (entry.idtype == IT::F && entry.idxfirstLE == -1) {
@@ -151,13 +174,18 @@ namespace CodeGen {
 		Out::WriteString(out_, ss.str());
 	}
 
-
+	// Секции констант (.const) и глобальных данных (.data)
 	void Generator::EmitDataSection() {
 		std::ostringstream ss;
 
 		ss << ".const\n";
 		ss << "    EMPTY_STR BYTE 0\n";
+		ss << "    fmt_out_s BYTE \"%hd\", 10, 0     ; Формат вывода short (printf)\n";
+		ss << "    fmt_out_c BYTE \"%c\", 10, 0      ; Формат вывода char (printf)\n";
+		ss << "    fmt_out_t BYTE \"%s\", 10, 0      ; Формат вывода string (printf)\n";
+		ss << "    fmt_in_s  BYTE \"%hd\", 0         ; Формат разбора short из строки (sscanf)\n";
 
+		// Выгружаем все литералы из таблицы идентификаторов в .const
 		for (int i = 0; i < it_.size; ++i) {
 			const IT::Entry& entry = it_.table[i];
 			if (entry.idtype != IT::L) continue;
@@ -171,12 +199,13 @@ namespace CodeGen {
 					<< static_cast<int>(static_cast<unsigned char>(entry.value.vchar)) << "\n";
 			}
 			else if (entry.iddatatype == IT::STR) {
+				unsigned char ulen = static_cast<unsigned char>(entry.value.vstr.len);
 				ss << "    " << masmName << "_RAW BYTE ";
-				if (entry.value.vstr.len == 0) {
+				if (ulen == 0) {
 					ss << "0\n";
 				}
 				else {
-					for (int j = 0; j < entry.value.vstr.len; ++j) {
+					for (unsigned int j = 0; j < ulen; ++j) {
 						if (j > 0) ss << ", ";
 						ss << static_cast<int>(static_cast<unsigned char>(entry.value.vstr.str[j]));
 					}
@@ -187,12 +216,11 @@ namespace CodeGen {
 		}
 
 		ss << "\n.data\n";
+		// Выгружаем переменные главной функции main (переменные функций scope >= 0 размещаются в стеке через LOCAL)
 		for (int i = 0; i < it_.size; ++i) {
 			const IT::Entry& entry = it_.table[i];
 			if (entry.idtype != IT::V && entry.idtype != IT::P) continue;
-			// Переменные и параметры пользовательских функций (scope >= 0) теперь живут в стеке (LOCAL)
 			if (entry.scope >= 0) continue;
-
 
 			std::string masmName = GetMasmVarName(i);
 			if (entry.iddatatype == IT::SHORT) {
@@ -210,10 +238,11 @@ namespace CodeGen {
 		Out::WriteString(out_, ss.str());
 	}
 
+	// Секция кода (.code): сначала пользовательские функции, затем точка входа main и обработчик деления на 0
 	void Generator::EmitCodeSection() {
 		Out::WriteString(out_, ".code\n\n");
 
-		// Сначала генерируем пользовательские функции
+		// 1. Генерация всех пользовательских функций
 		int i = 0;
 		while (i < lt_.size) {
 			char lex = lt_.table[i].lexema[0];
@@ -234,8 +263,7 @@ namespace CodeGen {
 				i++;
 			}
 		}
-
-		// Затем генерируем точку входа main
+		// 2. Генерация главной функции main
 		i = 0;
 		while (i < lt_.size) {
 			if (lt_.table[i].lexema[0] == LEX_MAIN) {
@@ -244,15 +272,14 @@ namespace CodeGen {
 			}
 			i++;
 		}
-
+		// 3. Аварийный выход при делении на ноль во время выполнения
 		Out::WriteString(out_, "RUNTIME_DIV_ZERO:\n    push -1\n    call ExitProcess\n\nend main\n");
 	}
-
+	// Генерация тела функции или main
 	void Generator::EmitFunction(int& pos, bool isMain) {
 		std::ostringstream ss;
 		std::string funcName = "main";
 		std::string exitLabel;
-
 		if (isMain) {
 			exitLabel = NewLabel("EXIT_main");
 			ss << "main PROC\n"
@@ -260,30 +287,26 @@ namespace CodeGen {
 				<< "    call SetConsoleCP\n"
 				<< "    push 1251\n"
 				<< "    call SetConsoleOutputCP\n\n";
-			pos++; // пропускаем 'm'
+			pos++;
 		}
 		else {
 			int funcIdxTI = lt_.table[pos + 2].idxTI;
 			funcName = GetMasmFuncName(funcIdxTI);
 			exitLabel = NewLabel("EXIT_" + funcName);
-
 			int openParen = pos + 3;
 			int closeParen = FindCloseParen(openParen, lt_.size);
-
 			std::vector<int> paramIdxTI;
 			for (int k = openParen + 1; k < closeParen; ++k) {
 				if (lt_.table[k].lexema[0] == LEX_ID) {
 					paramIdxTI.push_back(lt_.table[k].idxTI);
 				}
 			}
-
 			ss << funcName << " PROC";
 			for (size_t p = 0; p < paramIdxTI.size(); ++p) {
 				ss << (p == 0 ? " " : ", ") << "P_ARG_" << p << ":SDWORD";
 			}
 			ss << "\n";
-
-			// Выделяем на стеке все локальные переменные и копии параметров этой функции (для рекурсии!)
+			// Выделяем стековый кадр (LOCAL) для параметров и локальных переменных (поддержка рекурсии)
 			for (int k = 0; k < it_.size; ++k) {
 				const IT::Entry& localEntry = it_.table[k];
 				if (localEntry.scope == funcIdxTI && (localEntry.idtype == IT::V || localEntry.idtype == IT::P)) {
@@ -292,30 +315,34 @@ namespace CodeGen {
 				}
 			}
 			ss << "\n";
-
+			// Копируем переданные аргументы в локальные слоты функции
 			for (size_t p = 0; p < paramIdxTI.size(); ++p) {
 				ss << "    mov eax, P_ARG_" << p << "\n"
 					<< "    mov " << GetMasmVarName(paramIdxTI[p]) << ", eax\n";
 			}
+			// Инициализируем локальные переменные функции (строки -> EMPTY_STR, числа -> 0)
+			for (int k = 0; k < it_.size; ++k) {
+				const IT::Entry& localEntry = it_.table[k];
+				if (localEntry.scope == funcIdxTI && localEntry.idtype == IT::V) {
+					if (localEntry.iddatatype == IT::STR) {
+						ss << "    mov " << GetMasmVarName(k) << ", OFFSET EMPTY_STR\n";
+					}
+					else {
+						ss << "    mov " << GetMasmVarName(k) << ", 0\n";
+					}
+				}
+			}
 			ss << "\n";
-
-
 			pos = closeParen + 1;
 		}
-
 		Out::WriteString(out_, ss.str());
-
-		// Пропускаем открывающую '{' тела функции
 		if (pos < lt_.size && lt_.table[pos].lexema[0] == LEX_LEFTBRACE) {
 			pos++;
 		}
-
 		int braceDepth = 1;
 		std::vector<LoopLabels> loopStack;
-
 		while (pos < lt_.size && braceDepth > 0) {
 			char lex = lt_.table[pos].lexema[0];
-
 			if (lex == LEX_LEFTBRACE) {
 				braceDepth++;
 				pos++;
@@ -334,43 +361,85 @@ namespace CodeGen {
 			else if (lex == LEX_SEMICOLON) {
 				pos++;
 			}
-			// Объявление переменной: short a;
 			else if (lex == LEX_SHORT) {
 				pos = FindSemicolon(pos + 1) + 1;
 			}
-			// Ввод: get a;
+			// Оператор ввода: get a;
+			// 1) Выделяем буфер 256 байт (malloc)
+			// 2) Читаем всю строку до '\n' через fgets(buf, 256, stdin), чтобы не оставлять мусор в потоке
+			// 3) Отрезаем символы '\r' (13) и '\n' (10)
+			// 4) Извлекаем значение нужного типа (sscanf "%hd" для short, первый байт для char, указатель для string)
 			else if (lex == LEX_GET) {
 				int varIdxTI = lt_.table[pos + 1].idxTI;
-
-
 				IT::IDDATATYPE dt = it_.table[varIdxTI].iddatatype;
+				std::string varName = GetMasmVarName(varIdxTI);
+				std::string trimLoop = NewLabel("TRIM_LOOP");
+				std::string trimDone = NewLabel("TRIM_DONE");
 				std::ostringstream inpSs;
+				inpSs << "    push 256\n"
+					<< "    call malloc\n"
+					<< "    add esp, 4\n"
+					<< "    mov BYTE PTR [eax], 0\n"
+					<< "    mov esi, eax\n"
+					<< "    push 0\n"
+					<< "    call __acrt_iob_func\n"
+					<< "    add esp, 4\n"
+					<< "    push eax\n"
+					<< "    push 256\n"
+					<< "    push esi\n"
+					<< "    call fgets\n"
+					<< "    add esp, 12\n"
+					<< "    mov edi, esi\n"
+					<< trimLoop << ":\n"
+					<< "    mov al, [edi]\n"
+					<< "    test al, al\n"
+					<< "    jz " << trimDone << "\n"
+					<< "    cmp al, 13\n"
+					<< "    je zero" << trimLoop << "\n"
+					<< "    cmp al, 10\n"
+					<< "    je zero" << trimLoop << "\n"
+					<< "    inc edi\n"
+					<< "    jmp " << trimLoop << "\n"
+					<< "zero" << trimLoop << ":\n"
+					<< "    mov BYTE PTR [edi], 0\n"
+					<< trimDone << ":\n";
 				if (dt == IT::SHORT) {
-					inpSs << "    call _std_input_short\n"
-						<< "    movsx eax, ax\n"
-						<< "    mov " << GetMasmVarName(varIdxTI) << ", eax\n";
+					inpSs << "    mov " << varName << ", 0\n"
+						<< "    lea eax, " << varName << "\n"
+						<< "    push eax\n"
+						<< "    push OFFSET fmt_in_s\n"
+						<< "    push esi\n"
+						<< "    call sscanf\n"
+						<< "    add esp, 12\n"
+						<< "    movsx eax, WORD PTR " << varName << "\n"
+						<< "    mov " << varName << ", eax\n";
 				}
 				else if (dt == IT::CHAR) {
-					inpSs << "    call _std_input_char\n"
-						<< "    mov " << GetMasmVarName(varIdxTI) << ", eax\n";
+					inpSs << "    movzx eax, BYTE PTR [esi]\n"
+						<< "    mov " << varName << ", eax\n";
+				}
+				else if (dt == IT::STR) {
+					inpSs << "    mov " << varName << ", esi\n";
 				}
 				Out::WriteString(out_, inpSs.str());
 				pos = FindSemicolon(pos + 1) + 1;
 			}
-			// Вывод: print E;
+			// Оператор вывода: print E; (вызов printf из msvcrt.lib с очисткой 8 байт стека)
 			else if (lex == LEX_PRINT) {
 				int semi = FindSemicolon(pos + 1);
 				IT::IDDATATYPE exprType = GetExprType(pos + 1, semi);
 				EmitExpr(pos + 1, semi);
 				std::ostringstream prnSs;
 				prnSs << "    push eax\n";
-				if (exprType == IT::SHORT) prnSs << "    call _std_print_short\n";
-				else if (exprType == IT::CHAR) prnSs << "    call _std_print_char\n";
-				else if (exprType == IT::STR) prnSs << "    call _std_print_str\n";
+				if (exprType == IT::SHORT) prnSs << "    push OFFSET fmt_out_s\n";
+				else if (exprType == IT::CHAR) prnSs << "    push OFFSET fmt_out_c\n";
+				else if (exprType == IT::STR) prnSs << "    push OFFSET fmt_out_t\n";
+				prnSs << "    call printf\n"
+					<< "    add esp, 8\n";
 				Out::WriteString(out_, prnSs.str());
 				pos = semi + 1;
 			}
-			// Возврат: return E;
+			// Оператор возврата: return E;
 			else if (lex == LEX_RETURN) {
 				int semi = FindSemicolon(pos + 1);
 				IT::IDDATATYPE exprType = GetExprType(pos + 1, semi);
@@ -383,7 +452,7 @@ namespace CodeGen {
 				Out::WriteString(out_, retSs.str());
 				pos = semi + 1;
 			}
-			// Цикл: while (E) { ... };
+			// Цикл while (E) { ... };
 			else if (lex == LEX_WHILE) {
 				int openParen = pos + 1;
 				int closeParen = FindCloseParen(openParen, lt_.size);
@@ -405,7 +474,7 @@ namespace CodeGen {
 				}
 				pos = FindSemicolon(pos + 1) + 1;
 			}
-			// Присваивание (a = E;) или вызов функции (foo(W);)
+			// Присваивание (a = E;) или вызов функции как отдельный оператор (foo(W);)
 			else if (lex == LEX_ID) {
 				int semi = FindSemicolon(pos + 1);
 				if (pos + 1 < lt_.size && lt_.table[pos + 1].lexema[0] == LEX_EQUALS) {
@@ -427,7 +496,6 @@ namespace CodeGen {
 				pos++;
 			}
 		}
-		// Пропускаем ';' после закрывающей '}' функции
 		if (pos < lt_.size && lt_.table[pos].lexema[0] == LEX_SEMICOLON) {
 			pos++;
 		}
@@ -444,7 +512,7 @@ namespace CodeGen {
 		}
 		Out::WriteString(out_, endSs.str());
 	}
-	// ========== ГЕНЕРАЦИЯ ВЫРАЖЕНИЙ С УЧЁТОМ ПРИОРИТЕТОВ ==========
+	// ========== РЕКУРСИВНЫЙ СПУСК ПО ПРИОРИТЕТАМ ВЫРАЖЕНИЙ ==========
 	void Generator::EmitExpr(int from, int to) {
 		while (from < to && lt_.table[from].lexema[0] == LEX_LEFTHESIS &&
 			FindCloseParen(from, to) == to - 1) {
@@ -494,7 +562,7 @@ namespace CodeGen {
 		}
 		EmitAddSubOr(from, to);
 	}
-	// Приоритет 2: +, -, ||
+	// Приоритет 2: сложение (+), вычитание (-), побитовое ИЛИ (||)
 	void Generator::EmitAddSubOr(int from, int to) {
 		int depth = 0;
 		int opPos = -1;
@@ -535,7 +603,7 @@ namespace CodeGen {
 		}
 		EmitMulDivAnd(from, to);
 	}
-	// Приоритет 3: *, /, &&
+	// Приоритет 3: умножение (*), деление (/), побитовое И (&&)
 	void Generator::EmitMulDivAnd(int from, int to) {
 		int depth = 0;
 		int opPos = -1;
@@ -572,7 +640,7 @@ namespace CodeGen {
 		}
 		EmitUnary(from, to);
 	}
-	// Приоритет 4: унарные '-' и '~'
+	// Приоритет 4: унарный минус (-) и побитовое НЕ (~)
 	void Generator::EmitUnary(int from, int to) {
 		if (from >= to) return;
 		char first = lt_.table[from].lexema[0];
@@ -590,7 +658,7 @@ namespace CodeGen {
 		}
 		EmitPrimary(from, to);
 	}
-	// Приоритет 5 (высший): скобки, вызовы функций, переменные и литералы
+	// Приоритет 5 (высший): скобки, вызовы функций (stdcall справа налево), переменные и литералы
 	void Generator::EmitPrimary(int from, int to) {
 		if (from >= to) return;
 		char first = lt_.table[from].lexema[0];
@@ -598,7 +666,6 @@ namespace CodeGen {
 			EmitExpr(from + 1, to - 1);
 			return;
 		}
-		// Вызов функции: id(arg1, arg2, ...)
 		if (first == LEX_ID && from + 1 < to && lt_.table[from + 1].lexema[0] == LEX_LEFTHESIS) {
 			int funcIdxTI = lt_.table[from].idxTI;
 			int closeParen = FindCloseParen(from + 1, to);
@@ -616,7 +683,6 @@ namespace CodeGen {
 					argStart = k + 1;
 				}
 			}
-			// По соглашению stdcall аргументы кладутся в стек справа налево
 			for (int a = (int)args.size() - 1; a >= 0; --a) {
 				EmitExpr(args[a].first, args[a].second);
 				Out::WriteString(out_, "    push eax\n");
@@ -624,7 +690,6 @@ namespace CodeGen {
 			Out::WriteString(out_, "    call " + GetMasmFuncName(funcIdxTI) + "\n");
 			return;
 		}
-		// Переменная, параметр или литерал
 		int idxTI = lt_.table[from].idxTI;
 		Out::WriteString(out_, "    mov eax, " + GetMasmVarName(idxTI) + "\n");
 	}

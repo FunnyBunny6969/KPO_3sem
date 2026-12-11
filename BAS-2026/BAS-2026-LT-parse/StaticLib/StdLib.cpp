@@ -6,41 +6,10 @@
 #include <cstring>
 #include <cctype>
 
+
 extern "C" {
-
     // =========================================================================
-    // 1. СЛУЖЕБНЫЕ ФУНКЦИИ ВВОДА / ВЫВОДА (для ключевых слов print и get)
-    //    Префикс _std_ — LibLoader НЕ заносит их в IT, генератор вызывает напрямую
-    // =========================================================================
-
-    void __stdcall _std_print_short(short val) {
-        std::cout << val << std::endl;
-    }
-
-    void __stdcall _std_print_char(unsigned int ch) {
-        std::cout << static_cast<char>(ch & 0xFF) << std::endl;
-    }
-
-    void __stdcall _std_print_str(const char* str) {
-        if (str != nullptr) {
-            std::cout << str << std::endl;
-        }
-    }
-
-    short __stdcall _std_input_short() {
-        int temp = 0;
-        std::cin >> temp;
-        return static_cast<short>(temp);
-    }
-
-    unsigned int __stdcall _std_input_char() {
-        char ch = 0;
-        std::cin >> ch;
-        return static_cast<unsigned char>(ch);
-    }
-
-    // =========================================================================
-    // 2. ПОЛЬЗОВАТЕЛЬСКИЕ ФУНКЦИИ БИБЛИОТЕКИ (автоматически парсятся LibLoader)
+    //    ПОЛЬЗОВАТЕЛЬСКИЕ ФУНКЦИИ БИБЛИОТЕКИ (автоматически парсятся LibLoader)
     //    Формат: _bas_<retType>_<funcName>[_<paramType>...]
     //    Типы:   s = short, c = char, t = string (text)
     // =========================================================================

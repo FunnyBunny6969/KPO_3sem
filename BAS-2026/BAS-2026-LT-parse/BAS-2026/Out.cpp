@@ -72,7 +72,7 @@ namespace Out {
 
 	void WriteErrorOut(OUT out, Error::ERROR error) {
 		stringstream ss;
-		ss << "[ÎØÈÁÊÀ " + error.id << " : " << error.message << "; ";
+		ss << "[ÎØÈÁÊÀ " << error.id << " : " << error.message << "; ";
 		if (error.inext.line != -1) {
 			ss << "ñòðîêà " << error.inext.line << " ïîçèöèÿ " << error.inext.col;
 		}

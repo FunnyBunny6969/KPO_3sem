@@ -15,7 +15,7 @@ namespace FST {
 
 	NODE::NODE() {
 		n_relation = 0;
-		RELATION* relations = NULL;
+        relations = nullptr;
 	}
 
 	NODE::NODE(short n, RELATION rel, ...) : n_relation(n)

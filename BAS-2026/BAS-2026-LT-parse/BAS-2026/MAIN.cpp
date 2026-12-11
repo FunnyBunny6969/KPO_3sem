@@ -65,7 +65,7 @@ int _tmain(int argc, _TCHAR* argv[])
         cout << "\n=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===" << endl;
         *log.stream << "\n=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===" << endl;
 
-        LEX::LEX tables(LT_MAXSIZE, TI_MAXSIZE);
+        tables = LEX::LEX(LT_MAXSIZE, TI_MAXSIZE);
         tablesInitialized = true;
 
         
@@ -122,12 +122,17 @@ int _tmain(int argc, _TCHAR* argv[])
         }
         cout << endl << endl;
 
-        Log::WriteError(log, e);
-        Out::WriteErrorOut(out, e);
+        if (log.stream != nullptr && log.stream->is_open()) {
+            Log::WriteError(log, e);
+        }
+        if (out.streamOut != nullptr && out.streamOut->is_open()) {
+            Out::WriteErrorOut(out, e);
+        }
 
         cleanup();
         return e.id;
     }
+
     catch (const std::exception& e) {
         cout << "\nERROR: Системное исключение: " << e.what() << endl;
         if (log.stream != nullptr && log.stream->is_open()) {

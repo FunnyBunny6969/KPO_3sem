@@ -1,0 +1,7 @@
+---- Протокол ------ 10.12.2026 02:30:03 ----------------------
+---- Параметры ------
+-log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\LexTest\test_err_200.bas.log
+-out: test_err_200.asm
+-in: X:\univer\courses\02\KPO_3sem\BAS-2026\test\LexTest\test_err_200.bas
+Ошибка 111: Недопустимый символ в исходном файле (-in), строка 7, позиция 12
+

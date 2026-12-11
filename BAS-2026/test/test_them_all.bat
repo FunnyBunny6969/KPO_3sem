@@ -18,6 +18,26 @@ for %%f in (SemTest\*.bas) do (
     findstr /R "[2367][0-9][0-9]: " "%%f.log" >> err.tmp
 )
 sort err.tmp
+
+echo.
+echo === кейяхвеяйхе реярш (LexTest) ===
+if exist err.tmp del err.tmp
+for %%f in (LexTest\*.bas) do (
+    call bas "%%f" > nul
+    findstr /R "[2367][0-9][0-9]: " "%%f.log" >> err.tmp
+)
+sort err.tmp
+
+echo.
+echo ===  реярш LIBLOADER (LibLoaderTest) ===
+if exist err.tmp del err.tmp
+for %%f in (LibLoaderTest\*.bas) do (
+    call bas "%%f" > nul
+    findstr /R "[2367][0-9][0-9]: " "%%f.log" >> err.tmp
+)
+sort err.tmp
+
+
 if exist err.tmp del err.tmp
 
 pause
