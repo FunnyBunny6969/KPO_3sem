@@ -2,7 +2,7 @@
 import 'StdLib';
 
 : short function power(short, short);
-:string function itos(short);
+: string function itos(short);
 : string function topolish(string);
 
 // 1. Функция без параметров: тест граничных значений short, ведущих нулей и hex
@@ -274,14 +274,13 @@ main
     // Ну и польская запись по рофлу
     print topolish('(a + b) * (c - 2)');
     print 'It\ns ok';
-
-    print 'bs'=='bs';
+    char test_char; test_char = '\n'; print test_char;
 
     short test1; char test2; string test3;
     //get test1; get test2; get test3;
-    print 'fgbfg fg bfgb \n us РУССИК000000000000000000000000000000000Й'; get test1; print test1; 
-    print '2 = '; get test2;  print test2; 
-    print 'hui na = '; get test3; print test3;
+    //print 'fgbfg fg bfgb \n us РУССИК000000000000000000000000000000000Й'; get test1; print test1; 
+    //print '2 = '; get test2;  print test2; 
+    //print 'hui na = '; get test3; print test3;
 
     test_loops_and_cmp();
 

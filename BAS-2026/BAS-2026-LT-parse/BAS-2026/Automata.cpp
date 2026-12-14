@@ -281,195 +281,208 @@ namespace Automata {
 
 
 	const FST::FST CHAR_LITERAL = FST::FST(
-		"", 4,
+		"", 5,
+		// Состояние 0: открывающая кавычка ' -> 1
 		FST::NODE(1, FST::RELATION('\'', 1)),
-		FST::NODE(255,
+		// Состояние 1: '\\' -> 2 (escape), любой другой одиночный символ -> 3
+		FST::NODE(254,
 			// Символы 0x01-0x1F (управляющие)
-			FST::RELATION(0x01, 2), FST::RELATION(0x02, 2), FST::RELATION(0x03, 2),
-			FST::RELATION(0x04, 2), FST::RELATION(0x05, 2), FST::RELATION(0x06, 2),
-			FST::RELATION(0x07, 2), FST::RELATION(0x08, 2), FST::RELATION(0x09, 2),
-			FST::RELATION(0x0A, 2), FST::RELATION(0x0B, 2), FST::RELATION(0x0C, 2),
-			FST::RELATION(0x0D, 2), FST::RELATION(0x0E, 2), FST::RELATION(0x0F, 2),
-			FST::RELATION(0x10, 2), FST::RELATION(0x11, 2), FST::RELATION(0x12, 2),
-			FST::RELATION(0x13, 2), FST::RELATION(0x14, 2), FST::RELATION(0x15, 2),
-			FST::RELATION(0x16, 2), FST::RELATION(0x17, 2), FST::RELATION(0x18, 2),
-			FST::RELATION(0x19, 2), FST::RELATION(0x1A, 2), FST::RELATION(0x1B, 2),
-			FST::RELATION(0x1C, 2), FST::RELATION(0x1D, 2), FST::RELATION(0x1E, 2),
-			FST::RELATION(0x1F, 2),
+			FST::RELATION(0x01, 3), FST::RELATION(0x02, 3), FST::RELATION(0x03, 3),
+			FST::RELATION(0x04, 3), FST::RELATION(0x05, 3), FST::RELATION(0x06, 3),
+			FST::RELATION(0x07, 3), FST::RELATION(0x08, 3), FST::RELATION(0x09, 3),
+			FST::RELATION(0x0A, 3), FST::RELATION(0x0B, 3), FST::RELATION(0x0C, 3),
+			FST::RELATION(0x0D, 3), FST::RELATION(0x0E, 3), FST::RELATION(0x0F, 3),
+			FST::RELATION(0x10, 3), FST::RELATION(0x11, 3), FST::RELATION(0x12, 3),
+			FST::RELATION(0x13, 3), FST::RELATION(0x14, 3), FST::RELATION(0x15, 3),
+			FST::RELATION(0x16, 3), FST::RELATION(0x17, 3), FST::RELATION(0x18, 3),
+			FST::RELATION(0x19, 3), FST::RELATION(0x1A, 3), FST::RELATION(0x1B, 3),
+			FST::RELATION(0x1C, 3), FST::RELATION(0x1D, 3), FST::RELATION(0x1E, 3),
+			FST::RELATION(0x1F, 3),
 
 			// Печатные символы 0x20-0x7E
-			FST::RELATION(' ', 2), FST::RELATION('!', 2), FST::RELATION('"', 2),
-			FST::RELATION('#', 2), FST::RELATION('$', 2), FST::RELATION('%', 2),
-			FST::RELATION('&', 2), FST::RELATION('(', 2), FST::RELATION(')', 2),
-			FST::RELATION('*', 2), FST::RELATION('+', 2), FST::RELATION(',', 2),
-			FST::RELATION('-', 2), FST::RELATION('.', 2), FST::RELATION('/', 2),
-			FST::RELATION('0', 2), FST::RELATION('1', 2), FST::RELATION('2', 2),
-			FST::RELATION('3', 2), FST::RELATION('4', 2), FST::RELATION('5', 2),
-			FST::RELATION('6', 2), FST::RELATION('7', 2), FST::RELATION('8', 2),
-			FST::RELATION('9', 2), FST::RELATION(':', 2), FST::RELATION(';', 2),
-			FST::RELATION('<', 2), FST::RELATION('=', 2), FST::RELATION('>', 2),
-			FST::RELATION('?', 2), FST::RELATION('@', 2), FST::RELATION('A', 2),
-			FST::RELATION('B', 2), FST::RELATION('C', 2), FST::RELATION('D', 2),
-			FST::RELATION('E', 2), FST::RELATION('F', 2), FST::RELATION('G', 2),
-			FST::RELATION('H', 2), FST::RELATION('I', 2), FST::RELATION('J', 2),
-			FST::RELATION('K', 2), FST::RELATION('L', 2), FST::RELATION('M', 2),
-			FST::RELATION('N', 2), FST::RELATION('O', 2), FST::RELATION('P', 2),
-			FST::RELATION('Q', 2), FST::RELATION('R', 2), FST::RELATION('S', 2),
-			FST::RELATION('T', 2), FST::RELATION('U', 2), FST::RELATION('V', 2),
-			FST::RELATION('W', 2), FST::RELATION('X', 2), FST::RELATION('Y', 2),
-			FST::RELATION('Z', 2), FST::RELATION('[', 2), FST::RELATION('\\', 2),
-			FST::RELATION(']', 2), FST::RELATION('^', 2), FST::RELATION('_', 2),
-			FST::RELATION('`', 2), FST::RELATION('a', 2), FST::RELATION('b', 2),
-			FST::RELATION('c', 2), FST::RELATION('d', 2), FST::RELATION('e', 2),
-			FST::RELATION('f', 2), FST::RELATION('g', 2), FST::RELATION('h', 2),
-			FST::RELATION('i', 2), FST::RELATION('j', 2), FST::RELATION('k', 2),
-			FST::RELATION('l', 2), FST::RELATION('m', 2), FST::RELATION('n', 2),
-			FST::RELATION('o', 2), FST::RELATION('p', 2), FST::RELATION('q', 2),
-			FST::RELATION('r', 2), FST::RELATION('s', 2), FST::RELATION('t', 2),
-			FST::RELATION('u', 2), FST::RELATION('v', 2), FST::RELATION('w', 2),
-			FST::RELATION('x', 2), FST::RELATION('y', 2), FST::RELATION('z', 2),
-			FST::RELATION('{', 2), FST::RELATION('|', 2), FST::RELATION('}', 2),
-			FST::RELATION('~', 2),
+			FST::RELATION(' ', 3), FST::RELATION('!', 3), FST::RELATION('"', 3),
+			FST::RELATION('#', 3), FST::RELATION('$', 3), FST::RELATION('%', 3),
+			FST::RELATION('&', 3), FST::RELATION('(', 3), FST::RELATION(')', 3),
+			FST::RELATION('*', 3), FST::RELATION('+', 3), FST::RELATION(',', 3),
+			FST::RELATION('-', 3), FST::RELATION('.', 3), FST::RELATION('/', 3),
+			FST::RELATION('0', 3), FST::RELATION('1', 3), FST::RELATION('2', 3),
+			FST::RELATION('3', 3), FST::RELATION('4', 3), FST::RELATION('5', 3),
+			FST::RELATION('6', 3), FST::RELATION('7', 3), FST::RELATION('8', 3),
+			FST::RELATION('9', 3), FST::RELATION(':', 3), FST::RELATION(';', 3),
+			FST::RELATION('<', 3), FST::RELATION('=', 3), FST::RELATION('>', 3),
+			FST::RELATION('?', 3), FST::RELATION('@', 3), FST::RELATION('A', 3),
+			FST::RELATION('B', 3), FST::RELATION('C', 3), FST::RELATION('D', 3),
+			FST::RELATION('E', 3), FST::RELATION('F', 3), FST::RELATION('G', 3),
+			FST::RELATION('H', 3), FST::RELATION('I', 3), FST::RELATION('J', 3),
+			FST::RELATION('K', 3), FST::RELATION('L', 3), FST::RELATION('M', 3),
+			FST::RELATION('N', 3), FST::RELATION('O', 3), FST::RELATION('P', 3),
+			FST::RELATION('Q', 3), FST::RELATION('R', 3), FST::RELATION('S', 3),
+			FST::RELATION('T', 3), FST::RELATION('U', 3), FST::RELATION('V', 3),
+			FST::RELATION('W', 3), FST::RELATION('X', 3), FST::RELATION('Y', 3),
+			FST::RELATION('Z', 3), FST::RELATION('[', 3), FST::RELATION('\\', 2),
+			FST::RELATION(']', 3), FST::RELATION('^', 3), FST::RELATION('_', 3),
+			FST::RELATION('`', 3), FST::RELATION('a', 3), FST::RELATION('b', 3),
+			FST::RELATION('c', 3), FST::RELATION('d', 3), FST::RELATION('e', 3),
+			FST::RELATION('f', 3), FST::RELATION('g', 3), FST::RELATION('h', 3),
+			FST::RELATION('i', 3), FST::RELATION('j', 3), FST::RELATION('k', 3),
+			FST::RELATION('l', 3), FST::RELATION('m', 3), FST::RELATION('n', 3),
+			FST::RELATION('o', 3), FST::RELATION('p', 3), FST::RELATION('q', 3),
+			FST::RELATION('r', 3), FST::RELATION('s', 3), FST::RELATION('t', 3),
+			FST::RELATION('u', 3), FST::RELATION('v', 3), FST::RELATION('w', 3),
+			FST::RELATION('x', 3), FST::RELATION('y', 3), FST::RELATION('z', 3),
+			FST::RELATION('{', 3), FST::RELATION('|', 3), FST::RELATION('}', 3),
+			FST::RELATION('~', 3),
 
 			// Символ 0x7F (DEL)
-			FST::RELATION(0x7F, 2),
+			FST::RELATION(0x7F, 3),
 
 			// Кириллица Win1251 0x80-0xFF
-			FST::RELATION(0x80, 2), // Ђ
-			FST::RELATION(0x81, 2), // Ѓ
-			FST::RELATION(0x82, 2), // ‚
-			FST::RELATION(0x83, 2), // ѓ
-			FST::RELATION(0x84, 2), // „
-			FST::RELATION(0x85, 2), // …
-			FST::RELATION(0x86, 2), // †
-			FST::RELATION(0x87, 2), // ‡
-			FST::RELATION(0x88, 2), // €
-			FST::RELATION(0x89, 2), // ‰
-			FST::RELATION(0x8A, 2), // Љ
-			FST::RELATION(0x8B, 2), // ‹
-			FST::RELATION(0x8C, 2), // Њ
-			FST::RELATION(0x8D, 2), // Ќ
-			FST::RELATION(0x8E, 2), // Ћ
-			FST::RELATION(0x8F, 2), // Џ
-			FST::RELATION(0x90, 2), // ђ
-			FST::RELATION(0x91, 2), // ‘
-			FST::RELATION(0x92, 2), // ’
-			FST::RELATION(0x93, 2), // “
-			FST::RELATION(0x94, 2), // ”
-			FST::RELATION(0x95, 2), // •
-			FST::RELATION(0x96, 2), // –
-			FST::RELATION(0x97, 2), // —
-			FST::RELATION(0x98, 2), // 
-			FST::RELATION(0x99, 2), // ™
-			FST::RELATION(0x9A, 2), // љ
-			FST::RELATION(0x9B, 2), // ›
-			FST::RELATION(0x9C, 2), // њ
-			FST::RELATION(0x9D, 2), // ќ
-			FST::RELATION(0x9E, 2), // ћ
-			FST::RELATION(0x9F, 2), // џ
-			FST::RELATION(0xA0, 2), // NO-BREAK SPACE
-			FST::RELATION(0xA1, 2), // Ў
-			FST::RELATION(0xA2, 2), // ў
-			FST::RELATION(0xA3, 2), // Ј
-			FST::RELATION(0xA4, 2), // ¤
-			FST::RELATION(0xA5, 2), // Ґ
-			FST::RELATION(0xA6, 2), // ¦
-			FST::RELATION(0xA7, 2), // §
-			FST::RELATION(0xA8, 2), // Ё
-			FST::RELATION(0xA9, 2), // ©
-			FST::RELATION(0xAA, 2), // Є
-			FST::RELATION(0xAB, 2), // «
-			FST::RELATION(0xAC, 2), // ¬
-			FST::RELATION(0xAD, 2), // SHY
-			FST::RELATION(0xAE, 2), // ®
-			FST::RELATION(0xAF, 2), // Ї
-			FST::RELATION(0xB0, 2), // °
-			FST::RELATION(0xB1, 2), // ±
-			FST::RELATION(0xB2, 2), // І
-			FST::RELATION(0xB3, 2), // і
-			FST::RELATION(0xB4, 2), // ґ
-			FST::RELATION(0xB5, 2), // µ
-			FST::RELATION(0xB6, 2), // ¶
-			FST::RELATION(0xB7, 2), // ·
-			FST::RELATION(0xB8, 2), // ё
-			FST::RELATION(0xB9, 2), // №
-			FST::RELATION(0xBA, 2), // є
-			FST::RELATION(0xBB, 2), // »
-			FST::RELATION(0xBC, 2), // ј
-			FST::RELATION(0xBD, 2), // Ѕ
-			FST::RELATION(0xBE, 2), // ѕ
-			FST::RELATION(0xBF, 2), // ї
-			FST::RELATION(0xC0, 2), // А
-			FST::RELATION(0xC1, 2), // Б
-			FST::RELATION(0xC2, 2), // В
-			FST::RELATION(0xC3, 2), // Г
-			FST::RELATION(0xC4, 2), // Д
-			FST::RELATION(0xC5, 2), // Е
-			FST::RELATION(0xC6, 2), // Ж
-			FST::RELATION(0xC7, 2), // З
-			FST::RELATION(0xC8, 2), // И
-			FST::RELATION(0xC9, 2), // Й
-			FST::RELATION(0xCA, 2), // К
-			FST::RELATION(0xCB, 2), // Л
-			FST::RELATION(0xCC, 2), // М
-			FST::RELATION(0xCD, 2), // Н
-			FST::RELATION(0xCE, 2), // О
-			FST::RELATION(0xCF, 2), // П
-			FST::RELATION(0xD0, 2), // Р
-			FST::RELATION(0xD1, 2), // С
-			FST::RELATION(0xD2, 2), // Т
-			FST::RELATION(0xD3, 2), // У
-			FST::RELATION(0xD4, 2), // Ф
-			FST::RELATION(0xD5, 2), // Х
-			FST::RELATION(0xD6, 2), // Ц
-			FST::RELATION(0xD7, 2), // Ч
-			FST::RELATION(0xD8, 2), // Ш
-			FST::RELATION(0xD9, 2), // Щ
-			FST::RELATION(0xDA, 2), // Ъ
-			FST::RELATION(0xDB, 2), // Ы
-			FST::RELATION(0xDC, 2), // Ь
-			FST::RELATION(0xDD, 2), // Э
-			FST::RELATION(0xDE, 2), // Ю
-			FST::RELATION(0xDF, 2), // Я
-			FST::RELATION(0xE0, 2), // а
-			FST::RELATION(0xE1, 2), // б
-			FST::RELATION(0xE2, 2), // в
-			FST::RELATION(0xE3, 2), // г
-			FST::RELATION(0xE4, 2), // д
-			FST::RELATION(0xE5, 2), // е
-			FST::RELATION(0xE6, 2), // ж
-			FST::RELATION(0xE7, 2), // з
-			FST::RELATION(0xE8, 2), // и
-			FST::RELATION(0xE9, 2), // й
-			FST::RELATION(0xEA, 2), // к
-			FST::RELATION(0xEB, 2), // л
-			FST::RELATION(0xEC, 2), // м
-			FST::RELATION(0xED, 2), // н
-			FST::RELATION(0xEE, 2), // о
-			FST::RELATION(0xEF, 2), // п
-			FST::RELATION(0xF0, 2), // р
-			FST::RELATION(0xF1, 2), // с
-			FST::RELATION(0xF2, 2), // т
-			FST::RELATION(0xF3, 2), // у
-			FST::RELATION(0xF4, 2), // ф
-			FST::RELATION(0xF5, 2), // х
-			FST::RELATION(0xF6, 2), // ц
-			FST::RELATION(0xF7, 2), // ч
-			FST::RELATION(0xF8, 2), // ш
-			FST::RELATION(0xF9, 2), // щ
-			FST::RELATION(0xFA, 2), // ъ
-			FST::RELATION(0xFB, 2), // ы
-			FST::RELATION(0xFC, 2), // ь
-			FST::RELATION(0xFD, 2), // э
-			FST::RELATION(0xFE, 2), // ю
-			FST::RELATION(0xFF, 2)  // я
+			FST::RELATION(0x80, 3), // Ђ
+			FST::RELATION(0x81, 3), // Ѓ
+			FST::RELATION(0x82, 3), // ‚
+			FST::RELATION(0x83, 3), // ѓ
+			FST::RELATION(0x84, 3), // „
+			FST::RELATION(0x85, 3), // …
+			FST::RELATION(0x86, 3), // †
+			FST::RELATION(0x87, 3), // ‡
+			FST::RELATION(0x88, 3), // €
+			FST::RELATION(0x89, 3), // ‰
+			FST::RELATION(0x8A, 3), // Љ
+			FST::RELATION(0x8B, 3), // ‹
+			FST::RELATION(0x8C, 3), // Њ
+			FST::RELATION(0x8D, 3), // Ќ
+			FST::RELATION(0x8E, 3), // Ћ
+			FST::RELATION(0x8F, 3), // Џ
+			FST::RELATION(0x90, 3), // ђ
+			FST::RELATION(0x91, 3), // ‘
+			FST::RELATION(0x92, 3), // ’
+			FST::RELATION(0x93, 3), // “
+			FST::RELATION(0x94, 3), // ”
+			FST::RELATION(0x95, 3), // •
+			FST::RELATION(0x96, 3), // –
+			FST::RELATION(0x97, 3), // —
+			FST::RELATION(0x98, 3), // 
+			FST::RELATION(0x99, 3), // ™
+			FST::RELATION(0x9A, 3), // љ
+			FST::RELATION(0x9B, 3), // ›
+			FST::RELATION(0x9C, 3), // њ
+			FST::RELATION(0x9D, 3), // ќ
+			FST::RELATION(0x9E, 3), // ћ
+			FST::RELATION(0x9F, 3), // џ
+			FST::RELATION(0xA0, 3), // NO-BREAK SPACE
+			FST::RELATION(0xA1, 3), // Ў
+			FST::RELATION(0xA2, 3), // ў
+			FST::RELATION(0xA3, 3), // Ј
+			FST::RELATION(0xA4, 3), // ¤
+			FST::RELATION(0xA5, 3), // Ґ
+			FST::RELATION(0xA6, 3), // ¦
+			FST::RELATION(0xA7, 3), // §
+			FST::RELATION(0xA8, 3), // Ё
+			FST::RELATION(0xA9, 3), // ©
+			FST::RELATION(0xAA, 3), // Є
+			FST::RELATION(0xAB, 3), // «
+			FST::RELATION(0xAC, 3), // ¬
+			FST::RELATION(0xAD, 3), // SHY
+			FST::RELATION(0xAE, 3), // ®
+			FST::RELATION(0xAF, 3), // Ї
+			FST::RELATION(0xB0, 3), // °
+			FST::RELATION(0xB1, 3), // ±
+			FST::RELATION(0xB2, 3), // І
+			FST::RELATION(0xB3, 3), // і
+			FST::RELATION(0xB4, 3), // ґ
+			FST::RELATION(0xB5, 3), // µ
+			FST::RELATION(0xB6, 3), // ¶
+			FST::RELATION(0xB7, 3), // ·
+			FST::RELATION(0xB8, 3), // ё
+			FST::RELATION(0xB9, 3), // №
+			FST::RELATION(0xBA, 3), // є
+			FST::RELATION(0xBB, 3), // »
+			FST::RELATION(0xBC, 3), // ј
+			FST::RELATION(0xBD, 3), // Ѕ
+			FST::RELATION(0xBE, 3), // ѕ
+			FST::RELATION(0xBF, 3), // ї
+			FST::RELATION(0xC0, 3), // А
+			FST::RELATION(0xC1, 3), // Б
+			FST::RELATION(0xC2, 3), // В
+			FST::RELATION(0xC3, 3), // Г
+			FST::RELATION(0xC4, 3), // Д
+			FST::RELATION(0xC5, 3), // Е
+			FST::RELATION(0xC6, 3), // Ж
+			FST::RELATION(0xC7, 3), // З
+			FST::RELATION(0xC8, 3), // И
+			FST::RELATION(0xC9, 3), // Й
+			FST::RELATION(0xCA, 3), // К
+			FST::RELATION(0xCB, 3), // Л
+			FST::RELATION(0xCC, 3), // М
+			FST::RELATION(0xCD, 3), // Н
+			FST::RELATION(0xCE, 3), // О
+			FST::RELATION(0xCF, 3), // П
+			FST::RELATION(0xD0, 3), // Р
+			FST::RELATION(0xD1, 3), // С
+			FST::RELATION(0xD2, 3), // Т
+			FST::RELATION(0xD3, 3), // У
+			FST::RELATION(0xD4, 3), // Ф
+			FST::RELATION(0xD5, 3), // Х
+			FST::RELATION(0xD6, 3), // Ц
+			FST::RELATION(0xD7, 3), // Ч
+			FST::RELATION(0xD8, 3), // Ш
+			FST::RELATION(0xD9, 3), // Щ
+			FST::RELATION(0xDA, 3), // Ъ
+			FST::RELATION(0xDB, 3), // Ы
+			FST::RELATION(0xDC, 3), // Ь
+			FST::RELATION(0xDD, 3), // Э
+			FST::RELATION(0xDE, 3), // Ю
+			FST::RELATION(0xDF, 3), // Я
+			FST::RELATION(0xE0, 3), // а
+			FST::RELATION(0xE1, 3), // б
+			FST::RELATION(0xE2, 3), // в
+			FST::RELATION(0xE3, 3), // г
+			FST::RELATION(0xE4, 3), // д
+			FST::RELATION(0xE5, 3), // е
+			FST::RELATION(0xE6, 3), // ж
+			FST::RELATION(0xE7, 3), // з
+			FST::RELATION(0xE8, 3), // и
+			FST::RELATION(0xE9, 3), // й
+			FST::RELATION(0xEA, 3), // к
+			FST::RELATION(0xEB, 3), // л
+			FST::RELATION(0xEC, 3), // м
+			FST::RELATION(0xED, 3), // н
+			FST::RELATION(0xEE, 3), // о
+			FST::RELATION(0xEF, 3), // п
+			FST::RELATION(0xF0, 3), // р
+			FST::RELATION(0xF1, 3), // с
+			FST::RELATION(0xF2, 3), // т
+			FST::RELATION(0xF3, 3), // у
+			FST::RELATION(0xF4, 3), // ф
+			FST::RELATION(0xF5, 3), // х
+			FST::RELATION(0xF6, 3), // ц
+			FST::RELATION(0xF7, 3), // ч
+			FST::RELATION(0xF8, 3), // ш
+			FST::RELATION(0xF9, 3), // щ
+			FST::RELATION(0xFA, 3), // ъ
+			FST::RELATION(0xFB, 3), // ы
+			FST::RELATION(0xFC, 3), // ь
+			FST::RELATION(0xFD, 3), // э
+			FST::RELATION(0xFE, 3), // ю
+			FST::RELATION(0xFF, 3)  // я
 		),
-		FST::NODE(1, FST::RELATION('\'', 3)),
+		// Состояние 2: экранированный символ после '\\' -> 3
+		FST::NODE(6,
+			FST::RELATION('\'', 3),
+			FST::RELATION('\\', 3),
+			FST::RELATION('n', 3),
+			FST::RELATION('t', 3),
+			FST::RELATION('r', 3),
+			FST::RELATION('0', 3)
+		),
+		// Состояние 3: закрывающая кавычка ' -> конечное 4
+		FST::NODE(1, FST::RELATION('\'', 4)),
 		FST::NODE()
 	);
 
 
-		const FST::FST STRING_LITERAL = FST::FST(
+
+	const FST::FST STRING_LITERAL = FST::FST(
 		"", 4,
 		FST::NODE(1, FST::RELATION('\'', 1)),
 		FST::NODE(256,
