@@ -4,13 +4,27 @@ from playwright.sync_api import sync_playwright
 files = sorted(glob.glob("*.svg"), key=lambda s: [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', s)])
 
 html = """<html><head><style>
-@page { size: A3 landscape; margin: 10mm; }
+@page { size: A3 landscape; margin: 4mm 10mm 6mm 10mm; }
 body { margin: 0; }
-.page { page-break-after: always; display: flex; flex-direction: column; height: 277mm; font-family: "Times New Roman"; font-size: 14pt; }
-img { width: 100%; height: 93%; object-fit: contain; margin: auto; }
+.page { 
+    page-break-after: always; 
+    display: flex; 
+    justify-content: center; 
+    align-items: flex-start;
+    width: 100%;
+    height: 285mm; 
+}
+.page:last-child { page-break-after: auto; }
+img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain;
+    object-position: top center; /* прижимает к верху и гарантированно вписывает низ */
+}
+
 </style></head><body>"""
 
-for i, f in enumerate(files, 1):
+for f in files:
     abs_path = os.path.abspath(f).replace("\\", "/")
     html += f"<div class='page'><img src='file:///{abs_path}'></div>"
 html += "</body></html>"
@@ -26,4 +40,4 @@ with sync_playwright() as p:
     browser.close()
 
 os.remove("temp_a3.html")
-print("Готово! Идеальный файл trees_A3_perfect.pdf создан.")
+print("Готово! Схемы растянуты на 92% площади каждого листа А3.")

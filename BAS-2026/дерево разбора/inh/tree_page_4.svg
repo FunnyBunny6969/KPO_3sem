@@ -1,254 +1,341 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1061" height="481" viewBox="0 0 1061 481">
+<svg xmlns="http://www.w3.org/2000/svg" width="1285" height="581" viewBox="0 0 1285 581">
 <rect width="100%" height="100%" fill="white"/>
 <g transform="translate(0.0, 0)">
 <g fill="none" stroke="black" stroke-width="0.7">
-<polyline points="491.5,61.5 491.5,62.5 487.0,66.5 59.5,66.5 55.0,71.0 55.0,105.2"/>
-<polyline points="492.2,61.5 492.2,63.2 487.7,67.7 75.5,67.7 71.0,72.2 71.0,105.2"/>
-<polyline points="492.9,61.5 492.9,64.4 488.4,68.9 91.5,68.9 87.0,73.4 87.0,105.2"/>
-<polyline points="493.6,61.5 493.6,65.6 489.1,70.1 107.5,70.1 103.0,74.6 103.0,105.2"/>
-<polyline points="494.3,61.5 494.3,69.0 489.8,73.5 151.5,73.5 147.0,78.0 147.0,105.2"/>
-<polyline points="144.1,118.7 144.1,119.7 139.6,123.7 123.5,123.7 119.0,128.2 119.0,140.0"/>
-<polyline points="146.0,118.7 146.0,125.8 141.5,130.3 139.5,130.3 135.0,134.8 135.0,140.0"/>
-<polyline points="148.0,118.7 148.0,132.6 149.5,134.1 149.5,134.1 151.0,135.6 151.0,140.0"/>
-<polyline points="149.9,118.7 149.9,119.7 154.4,123.7 170.5,123.7 175.0,128.2 175.0,140.0"/>
-<polyline points="173.1,153.5 173.1,155.5 170.0,158.5 170.0,158.5 167.0,161.5 167.0,178.0"/>
-<polyline points="176.9,153.5 176.9,155.5 180.0,158.5 180.0,158.5 183.0,161.5 183.0,178.0"/>
-<polyline points="495.0,61.5 495.0,73.0 490.5,77.5 203.5,77.5 199.0,82.0 199.0,105.2"/>
-<polyline points="495.7,61.5 495.7,74.2 491.2,78.7 219.5,78.7 215.0,83.2 215.0,105.2"/>
-<polyline points="496.4,61.5 496.4,82.5 491.9,87.0 326.5,87.0 322.0,91.5 322.0,105.2"/>
-<polyline points="319.1,118.7 319.1,119.7 314.6,123.7 235.5,123.7 231.0,128.2 231.0,140.0"/>
-<polyline points="321.0,118.7 321.0,121.1 316.5,125.6 251.5,125.6 247.0,130.1 247.0,140.0"/>
-<polyline points="323.0,118.7 323.0,123.0 318.5,127.5 267.5,127.5 263.0,132.0 263.0,140.0"/>
-<polyline points="324.9,118.7 324.9,119.7 329.4,123.7 408.5,123.7 413.0,128.2 413.0,140.0"/>
-<polyline points="409.9,153.5 409.9,154.5 405.4,158.5 283.5,158.5 279.0,163.0 279.0,178.0"/>
-<polyline points="411.5,153.5 411.5,155.7 407.0,160.2 299.5,160.2 295.0,164.7 295.0,178.0"/>
-<polyline points="413.0,153.5 413.0,157.3 408.5,161.8 315.5,161.8 311.0,166.3 311.0,178.0"/>
-<line x1="311.0" y1="191.5" x2="311.0" y2="228.8"/>
-<polyline points="414.5,153.5 414.5,159.0 410.0,163.5 331.5,163.5 327.0,168.0 327.0,178.0"/>
-<polyline points="416.1,153.5 416.1,154.5 420.6,158.5 542.5,158.5 547.0,163.0 547.0,178.0"/>
-<polyline points="543.6,191.5 543.6,192.5 539.1,196.5 347.5,196.5 343.0,201.0 343.0,228.8"/>
-<polyline points="544.4,191.5 544.4,194.1 539.9,198.6 363.5,198.6 359.0,203.1 359.0,228.8"/>
-<polyline points="545.3,191.5 545.3,197.9 540.8,202.4 391.5,202.4 387.0,206.9 387.0,228.8"/>
-<polyline points="385.1,242.3 385.1,243.3 380.6,247.3 379.5,247.3 375.0,251.8 375.0,279.6"/>
-<polyline points="388.9,242.3 388.9,243.3 393.4,247.3 394.5,247.3 399.0,251.8 399.0,279.6"/>
-<polyline points="397.1,293.1 397.1,295.1 394.0,298.1 394.0,298.1 391.0,301.1 391.0,317.6"/>
-<polyline points="400.9,293.1 400.9,295.1 404.0,298.1 404.0,298.1 407.0,301.1 407.0,317.6"/>
-<line x1="407.0" y1="331.1" x2="407.0" y2="351.6"/>
-<polyline points="546.1,191.5 546.1,202.7 541.6,207.2 427.5,207.2 423.0,211.7 423.0,228.8"/>
-<polyline points="547.0,191.5 547.0,204.8 542.5,209.3 443.5,209.3 439.0,213.8 439.0,228.8"/>
-<polyline points="547.9,191.5 547.9,214.1 543.4,218.6 511.5,218.6 507.0,223.1 507.0,228.8"/>
-<polyline points="503.9,242.3 503.9,243.3 499.4,247.3 459.5,247.3 455.0,251.8 455.0,279.6"/>
-<polyline points="505.5,242.3 505.5,251.0 501.0,255.5 475.5,255.5 471.0,260.0 471.0,279.6"/>
-<polyline points="507.0,242.3 507.0,266.6 503.0,270.6 503.0,270.6 499.0,274.6 499.0,279.6"/>
-<polyline points="497.1,293.1 497.1,294.1 492.6,298.1 491.5,298.1 487.0,302.6 487.0,317.6"/>
-<polyline points="500.9,293.1 500.9,294.1 505.4,298.1 506.5,298.1 511.0,302.6 511.0,317.6"/>
-<polyline points="509.1,331.1 509.1,333.1 506.0,336.1 506.0,336.1 503.0,339.1 503.0,351.6"/>
-<polyline points="512.9,331.1 512.9,333.1 516.0,336.1 516.0,336.1 519.0,339.1 519.0,351.6"/>
-<line x1="519.0" y1="365.1" x2="519.0" y2="385.6"/>
-<polyline points="508.5,242.3 508.5,255.6 513.0,260.1 530.5,260.1 535.0,264.6 535.0,279.6"/>
-<polyline points="510.1,242.3 510.1,243.3 514.6,247.3 554.5,247.3 559.0,251.8 559.0,279.6"/>
-<polyline points="557.1,293.1 557.1,295.1 554.0,298.1 554.0,298.1 551.0,301.1 551.0,317.6"/>
-<polyline points="560.9,293.1 560.9,295.1 564.0,298.1 564.0,298.1 567.0,301.1 567.0,317.6"/>
-<polyline points="548.7,191.5 548.7,215.0 553.2,219.5 578.5,219.5 583.0,224.0 583.0,228.8"/>
-<polyline points="549.6,191.5 549.6,212.9 554.1,217.4 594.5,217.4 599.0,221.9 599.0,228.8"/>
-<polyline points="550.4,191.5 550.4,192.5 554.9,196.5 746.5,196.5 751.0,201.0 751.0,228.8"/>
-<polyline points="747.6,242.3 747.6,243.3 743.1,247.3 619.5,247.3 615.0,251.8 615.0,279.6"/>
-<polyline points="748.4,242.3 748.4,246.0 743.9,250.5 635.5,250.5 631.0,255.0 631.0,279.6"/>
-<polyline points="749.3,242.3 749.3,251.7 744.8,256.2 663.5,256.2 659.0,260.7 659.0,279.6"/>
-<polyline points="657.1,293.1 657.1,294.1 652.6,298.1 651.5,298.1 647.0,302.6 647.0,317.6"/>
-<polyline points="660.9,293.1 660.9,294.1 665.4,298.1 666.5,298.1 671.0,302.6 671.0,317.6"/>
-<polyline points="669.1,331.1 669.1,333.1 666.0,336.1 666.0,336.1 663.0,339.1 663.0,351.6"/>
-<polyline points="672.9,331.1 672.9,333.1 676.0,336.1 676.0,336.1 679.0,339.1 679.0,351.6"/>
-<line x1="679.0" y1="365.1" x2="679.0" y2="385.6"/>
-<polyline points="750.1,242.3 750.1,259.0 745.6,263.5 699.5,263.5 695.0,268.0 695.0,279.6"/>
-<polyline points="751.0,242.3 751.0,262.2 746.5,266.7 715.5,266.7 711.0,271.2 711.0,279.6"/>
-<polyline points="751.9,242.3 751.9,264.9 756.4,269.4 774.5,269.4 779.0,273.9 779.0,279.6"/>
-<polyline points="775.9,293.1 775.9,294.1 771.4,298.1 731.5,298.1 727.0,302.6 727.0,317.6"/>
-<polyline points="777.5,293.1 777.5,298.0 773.0,302.5 747.5,302.5 743.0,307.0 743.0,317.6"/>
-<polyline points="779.0,293.1 779.0,306.6 775.0,310.6 775.0,310.6 771.0,314.6 771.0,317.6"/>
-<polyline points="769.1,331.1 769.1,332.1 764.6,336.1 763.5,336.1 759.0,340.6 759.0,351.6"/>
-<polyline points="772.9,331.1 772.9,332.1 777.4,336.1 778.5,336.1 783.0,340.6 783.0,351.6"/>
-<polyline points="781.1,365.1 781.1,367.1 778.0,370.1 778.0,370.1 775.0,373.1 775.0,385.6"/>
-<polyline points="784.9,365.1 784.9,367.1 788.0,370.1 788.0,370.1 791.0,373.1 791.0,385.6"/>
-<line x1="791.0" y1="399.1" x2="791.0" y2="419.6"/>
-<polyline points="780.5,293.1 780.5,300.5 785.0,305.0 802.5,305.0 807.0,309.5 807.0,317.6"/>
-<polyline points="782.1,293.1 782.1,294.1 786.6,298.1 826.5,298.1 831.0,302.6 831.0,317.6"/>
-<polyline points="829.1,331.1 829.1,333.1 826.0,336.1 826.0,336.1 823.0,339.1 823.0,351.6"/>
-<polyline points="832.9,331.1 832.9,333.1 836.0,336.1 836.0,336.1 839.0,339.1 839.0,351.6"/>
-<polyline points="752.7,242.3 752.7,249.2 757.2,253.7 850.5,253.7 855.0,258.2 855.0,279.6"/>
-<polyline points="753.6,242.3 753.6,246.0 758.1,250.5 866.5,250.5 871.0,255.0 871.0,279.6"/>
-<polyline points="754.4,242.3 754.4,243.3 758.9,247.3 882.5,247.3 887.0,251.8 887.0,279.6"/>
-<polyline points="497.1,61.5 497.1,64.4 501.6,68.9 898.5,68.9 903.0,73.4 903.0,105.2"/>
-<polyline points="497.8,61.5 497.8,63.2 502.3,67.7 914.5,67.7 919.0,72.2 919.0,105.2"/>
-<polyline points="498.5,61.5 498.5,62.5 503.0,66.5 930.5,66.5 935.0,71.0 935.0,105.2"/>
+<polyline points="333.9,61.5 333.9,62.5 329.4,66.5 59.5,66.5 55.0,71.0 55.0,86.0"/>
+<polyline points="335.5,61.5 335.5,62.8 331.0,67.3 75.5,67.3 71.0,71.8 71.0,86.0"/>
+<polyline points="337.0,61.5 337.0,63.6 332.5,68.1 91.5,68.1 87.0,72.6 87.0,86.0"/>
+<line x1="87.0" y1="99.5" x2="87.0" y2="136.8"/>
+<polyline points="338.5,61.5 338.5,64.3 334.0,68.8 107.5,68.8 103.0,73.3 103.0,86.0"/>
+<polyline points="340.1,61.5 340.1,62.5 344.6,66.5 614.5,66.5 619.0,71.0 619.0,86.0"/>
+<polyline points="615.6,99.5 615.6,100.5 611.1,104.5 123.5,104.5 119.0,109.0 119.0,136.8"/>
+<polyline points="616.4,99.5 616.4,100.8 611.9,105.3 139.5,105.3 135.0,109.8 135.0,136.8"/>
+<polyline points="617.3,99.5 617.3,102.4 612.8,106.9 167.5,106.9 163.0,111.4 163.0,136.8"/>
+<polyline points="161.1,150.3 161.1,151.3 156.6,155.3 155.5,155.3 151.0,159.8 151.0,187.6"/>
+<polyline points="164.9,150.3 164.9,151.3 169.4,155.3 170.5,155.3 175.0,159.8 175.0,187.6"/>
+<polyline points="173.1,201.1 173.1,203.1 170.0,206.1 170.0,206.1 167.0,209.1 167.0,238.4"/>
+<polyline points="176.9,201.1 176.9,203.1 180.0,206.1 180.0,206.1 183.0,209.1 183.0,238.4"/>
+<line x1="183.0" y1="251.9" x2="183.0" y2="276.4"/>
+<polyline points="618.1,99.5 618.1,104.3 613.6,108.8 203.5,108.8 199.0,113.3 199.0,136.8"/>
+<polyline points="619.0,99.5 619.0,105.2 614.5,109.7 219.5,109.7 215.0,114.2 215.0,136.8"/>
+<polyline points="619.9,99.5 619.9,119.1 615.4,123.6 469.5,123.6 465.0,128.1 465.0,136.8"/>
+<polyline points="461.6,150.3 461.6,151.3 457.1,155.3 235.5,155.3 231.0,159.8 231.0,187.6"/>
+<polyline points="462.4,150.3 462.4,152.6 457.9,157.1 251.5,157.1 247.0,161.6 247.0,187.6"/>
+<polyline points="463.3,150.3 463.3,155.9 458.8,160.4 279.5,160.4 275.0,164.9 275.0,187.6"/>
+<polyline points="273.1,201.1 273.1,202.1 268.6,206.1 267.5,206.1 263.0,210.6 263.0,238.4"/>
+<polyline points="276.9,201.1 276.9,202.1 281.4,206.1 282.5,206.1 287.0,210.6 287.0,238.4"/>
+<polyline points="285.1,251.9 285.1,253.9 282.0,256.9 282.0,256.9 279.0,259.9 279.0,276.4"/>
+<polyline points="288.9,251.9 288.9,253.9 292.0,256.9 292.0,256.9 295.0,259.9 295.0,276.4"/>
+<line x1="295.0" y1="289.9" x2="295.0" y2="314.4"/>
+<polyline points="464.1,150.3 464.1,160.1 459.6,164.6 315.5,164.6 311.0,169.1 311.0,187.6"/>
+<polyline points="465.0,150.3 465.0,162.0 460.5,166.5 331.5,166.5 327.0,171.0 327.0,187.6"/>
+<polyline points="465.9,150.3 465.9,164.8 461.4,169.3 355.5,169.3 351.0,173.8 351.0,187.6"/>
+<polyline points="349.1,201.1 349.1,203.1 346.0,206.1 346.0,206.1 343.0,209.1 343.0,238.4"/>
+<polyline points="352.9,201.1 352.9,203.1 356.0,206.1 356.0,206.1 359.0,209.1 359.0,238.4"/>
+<polyline points="466.7,150.3 466.7,167.5 462.2,172.0 379.5,172.0 375.0,176.5 375.0,187.6"/>
+<polyline points="467.6,150.3 467.6,169.4 463.1,173.9 395.5,173.9 391.0,178.4 391.0,187.6"/>
+<polyline points="468.4,150.3 468.4,151.3 472.9,155.3 694.5,155.3 699.0,159.8 699.0,187.6"/>
+<polyline points="695.6,201.1 695.6,202.1 691.1,206.1 411.5,206.1 407.0,210.6 407.0,238.4"/>
+<polyline points="696.4,201.1 696.4,203.1 691.9,207.6 427.5,207.6 423.0,212.1 423.0,238.4"/>
+<polyline points="697.3,201.1 697.3,205.7 692.8,210.2 455.5,210.2 451.0,214.7 451.0,238.4"/>
+<polyline points="449.1,251.9 449.1,252.9 444.6,256.9 443.5,256.9 439.0,261.4 439.0,276.4"/>
+<polyline points="452.9,251.9 452.9,252.9 457.4,256.9 458.5,256.9 463.0,261.4 463.0,276.4"/>
+<polyline points="461.1,289.9 461.1,291.9 458.0,294.9 458.0,294.9 455.0,297.9 455.0,314.4"/>
+<polyline points="464.9,289.9 464.9,291.9 468.0,294.9 468.0,294.9 471.0,297.9 471.0,314.4"/>
+<line x1="471.0" y1="327.9" x2="471.0" y2="349.2"/>
+<polyline points="698.1,201.1 698.1,209.1 693.6,213.6 491.5,213.6 487.0,218.1 487.0,238.4"/>
+<polyline points="699.0,201.1 699.0,210.5 694.5,215.0 507.5,215.0 503.0,219.5 503.0,238.4"/>
+<polyline points="699.9,201.1 699.9,227.6 695.4,232.1 685.5,232.1 681.0,236.6 681.0,238.4"/>
+<polyline points="677.9,251.9 677.9,252.9 673.4,256.9 523.5,256.9 519.0,261.4 519.0,276.4"/>
+<polyline points="679.5,251.9 679.5,253.8 675.0,258.3 539.5,258.3 535.0,262.8 535.0,276.4"/>
+<polyline points="681.0,251.9 681.0,264.6 676.5,269.1 655.5,269.1 651.0,273.6 651.0,276.4"/>
+<polyline points="648.1,289.9 648.1,290.9 643.6,294.9 555.5,294.9 551.0,299.4 551.0,314.4"/>
+<polyline points="650.0,289.9 650.0,302.2 645.5,306.7 633.5,306.7 629.0,311.2 629.0,314.4"/>
+<polyline points="626.1,327.9 626.1,328.9 621.6,332.9 571.5,332.9 567.0,337.4 567.0,349.2"/>
+<polyline points="628.0,327.9 628.0,334.2 623.5,338.7 602.5,338.7 598.0,343.2 598.0,349.2"/>
+<polyline points="596.1,362.7 596.1,363.7 591.6,367.7 587.5,367.7 583.0,372.2 583.0,383.2"/>
+<polyline points="599.9,362.7 599.9,363.7 604.4,367.7 608.5,367.7 613.0,372.2 613.0,383.2"/>
+<polyline points="611.1,396.7 611.1,397.7 606.6,401.7 603.5,401.7 599.0,406.2 599.0,417.2"/>
+<polyline points="614.9,396.7 614.9,397.7 619.4,401.7 622.5,401.7 627.0,406.2 627.0,417.2"/>
+<polyline points="625.1,430.7 625.1,431.7 620.6,435.7 619.5,435.7 615.0,440.2 615.0,451.2"/>
+<polyline points="628.9,430.7 628.9,431.7 633.4,435.7 634.5,435.7 639.0,440.2 639.0,451.2"/>
+<polyline points="637.1,464.7 637.1,466.7 634.0,469.7 634.0,469.7 631.0,472.7 631.0,485.2"/>
+<polyline points="640.9,464.7 640.9,466.7 644.0,469.7 644.0,469.7 647.0,472.7 647.0,485.2"/>
+<line x1="647.0" y1="498.7" x2="647.0" y2="519.2"/>
+<polyline points="630.0,327.9 630.0,333.6 634.5,338.1 658.5,338.1 663.0,342.6 663.0,349.2"/>
+<polyline points="631.9,327.9 631.9,328.9 636.4,332.9 686.5,332.9 691.0,337.4 691.0,349.2"/>
+<polyline points="689.1,362.7 689.1,363.7 684.6,367.7 683.5,367.7 679.0,372.2 679.0,383.2"/>
+<polyline points="692.9,362.7 692.9,363.7 697.4,367.7 698.5,367.7 703.0,372.2 703.0,383.2"/>
+<polyline points="701.1,396.7 701.1,398.7 698.0,401.7 698.0,401.7 695.0,404.7 695.0,417.2"/>
+<polyline points="704.9,396.7 704.9,398.7 708.0,401.7 708.0,401.7 711.0,404.7 711.0,417.2"/>
+<line x1="711.0" y1="430.7" x2="711.0" y2="451.2"/>
+<polyline points="652.0,289.9 652.0,293.8 656.5,298.3 722.5,298.3 727.0,302.8 727.0,314.4"/>
+<polyline points="653.9,289.9 653.9,290.9 658.4,294.9 746.5,294.9 751.0,299.4 751.0,314.4"/>
+<polyline points="749.1,327.9 749.1,329.9 746.0,332.9 746.0,332.9 743.0,335.9 743.0,349.2"/>
+<polyline points="752.9,327.9 752.9,329.9 756.0,332.9 756.0,332.9 759.0,335.9 759.0,349.2"/>
+<line x1="759.0" y1="362.7" x2="759.0" y2="383.2"/>
+<polyline points="682.5,251.9 682.5,258.7 687.0,263.2 770.5,263.2 775.0,267.7 775.0,276.4"/>
+<polyline points="684.1,251.9 684.1,252.9 688.6,256.9 838.5,256.9 843.0,261.4 843.0,276.4"/>
+<polyline points="839.9,289.9 839.9,290.9 835.4,294.9 795.5,294.9 791.0,299.4 791.0,314.4"/>
+<polyline points="841.5,289.9 841.5,294.8 837.0,299.3 811.5,299.3 807.0,303.8 807.0,314.4"/>
+<polyline points="843.0,289.9 843.0,303.4 839.0,307.4 839.0,307.4 835.0,311.4 835.0,314.4"/>
+<polyline points="833.1,327.9 833.1,328.9 828.6,332.9 827.5,332.9 823.0,337.4 823.0,349.2"/>
+<polyline points="836.9,327.9 836.9,328.9 841.4,332.9 842.5,332.9 847.0,337.4 847.0,349.2"/>
+<polyline points="845.1,362.7 845.1,364.7 842.0,367.7 842.0,367.7 839.0,370.7 839.0,383.2"/>
+<polyline points="848.9,362.7 848.9,364.7 852.0,367.7 852.0,367.7 855.0,370.7 855.0,383.2"/>
+<line x1="855.0" y1="396.7" x2="855.0" y2="417.2"/>
+<polyline points="844.5,289.9 844.5,297.3 849.0,301.8 866.5,301.8 871.0,306.3 871.0,314.4"/>
+<polyline points="846.1,289.9 846.1,290.9 850.6,294.9 890.5,294.9 895.0,299.4 895.0,314.4"/>
+<polyline points="893.1,327.9 893.1,329.9 890.0,332.9 890.0,332.9 887.0,335.9 887.0,349.2"/>
+<polyline points="896.9,327.9 896.9,329.9 900.0,332.9 900.0,332.9 903.0,335.9 903.0,349.2"/>
+<polyline points="700.7,201.1 700.7,208.4 705.2,212.9 914.5,212.9 919.0,217.4 919.0,238.4"/>
+<polyline points="701.6,201.1 701.6,206.9 706.1,211.4 930.5,211.4 935.0,215.9 935.0,238.4"/>
+<polyline points="702.4,201.1 702.4,202.1 706.9,206.1 986.5,206.1 991.0,210.6 991.0,238.4"/>
+<polyline points="988.1,251.9 988.1,252.9 983.6,256.9 955.5,256.9 951.0,261.4 951.0,276.4"/>
+<polyline points="990.0,251.9 990.0,258.1 985.5,262.6 971.5,262.6 967.0,267.1 967.0,276.4"/>
+<polyline points="992.0,251.9 992.0,269.2 993.5,270.7 993.5,270.7 995.0,272.2 995.0,276.4"/>
+<polyline points="993.1,289.9 993.1,290.9 988.6,294.9 987.5,294.9 983.0,299.4 983.0,314.4"/>
+<polyline points="996.9,289.9 996.9,290.9 1001.4,294.9 1002.5,294.9 1007.0,299.4 1007.0,314.4"/>
+<polyline points="1005.1,327.9 1005.1,329.9 1002.0,332.9 1002.0,332.9 999.0,335.9 999.0,349.2"/>
+<polyline points="1008.9,327.9 1008.9,329.9 1012.0,332.9 1012.0,332.9 1015.0,335.9 1015.0,349.2"/>
+<line x1="1015.0" y1="362.7" x2="1015.0" y2="383.2"/>
+<polyline points="993.9,251.9 993.9,252.9 998.4,256.9 1026.5,256.9 1031.0,261.4 1031.0,276.4"/>
+<polyline points="620.7,99.5 620.7,103.9 625.2,108.4 1042.5,108.4 1047.0,112.9 1047.0,136.8"/>
+<polyline points="621.6,99.5 621.6,103.1 626.1,107.6 1058.5,107.6 1063.0,112.1 1063.0,136.8"/>
+<polyline points="622.4,99.5 622.4,100.5 626.9,104.5 1114.5,104.5 1119.0,109.0 1119.0,136.8"/>
+<polyline points="1116.1,150.3 1116.1,151.3 1111.6,155.3 1083.5,155.3 1079.0,159.8 1079.0,187.6"/>
+<polyline points="1118.0,150.3 1118.0,161.3 1113.5,165.8 1099.5,165.8 1095.0,170.3 1095.0,187.6"/>
+<polyline points="1120.0,150.3 1120.0,179.3 1121.5,180.8 1121.5,180.8 1123.0,182.3 1123.0,187.6"/>
+<polyline points="1121.1,201.1 1121.1,202.1 1116.6,206.1 1115.5,206.1 1111.0,210.6 1111.0,238.4"/>
+<polyline points="1124.9,201.1 1124.9,202.1 1129.4,206.1 1130.5,206.1 1135.0,210.6 1135.0,238.4"/>
+<polyline points="1133.1,251.9 1133.1,253.9 1130.0,256.9 1130.0,256.9 1127.0,259.9 1127.0,276.4"/>
+<polyline points="1136.9,251.9 1136.9,253.9 1140.0,256.9 1140.0,256.9 1143.0,259.9 1143.0,276.4"/>
+<line x1="1143.0" y1="289.9" x2="1143.0" y2="314.4"/>
+<polyline points="1121.9,150.3 1121.9,151.3 1126.4,155.3 1154.5,155.3 1159.0,159.8 1159.0,187.6"/>
 </g>
 <g font-family="Times New Roman, serif" font-size="9.5" text-anchor="middle">
-<circle cx="495.0" cy="55.0" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="495.0" y="55.0" dy="0.35em">S</text>
-<line x1="502.0" y1="55.0" x2="511.0" y2="55.0" stroke="black" stroke-width="0.7" stroke-dasharray="2,2"/>
-<text x="513.0" y="55.0" dy="0.35em" text-anchor="start" font-size="8.5" font-weight="bold">&lt;&lt;&lt; Лист 2 (Поз. 193)</text>
-<circle cx="55.0" cy="112.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="55.0" y="112.2" dy="0.35em">t</text>
-<circle cx="71.0" cy="112.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="71.0" y="112.2" dy="0.35em">f</text>
-<circle cx="87.0" cy="112.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="87.0" y="112.2" dy="0.35em">i</text>
-<circle cx="103.0" cy="112.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="103.0" y="112.2" dy="0.35em">(</text>
-<circle cx="147.0" cy="112.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="147.0" y="112.2" dy="0.35em">F</text>
-<circle cx="119.0" cy="147.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="119.0" y="147.0" dy="0.35em">t</text>
-<circle cx="135.0" cy="147.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="135.0" y="147.0" dy="0.35em">i</text>
-<circle cx="151.0" cy="147.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="151.0" y="147.0" dy="0.35em">,</text>
-<circle cx="175.0" cy="147.0" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="175.0" y="147.0" dy="0.35em">F</text>
-<circle cx="167.0" cy="185.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="167.0" y="185.0" dy="0.35em">t</text>
-<circle cx="183.0" cy="185.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="183.0" y="185.0" dy="0.35em">i</text>
-<circle cx="199.0" cy="112.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="199.0" y="112.2" dy="0.35em">)</text>
-<circle cx="215.0" cy="112.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="215.0" y="112.2" dy="0.35em">{</text>
-<circle cx="322.0" cy="112.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="322.0" y="112.2" dy="0.35em">N</text>
-<circle cx="231.0" cy="147.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="231.0" y="147.0" dy="0.35em">t</text>
-<circle cx="247.0" cy="147.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="247.0" y="147.0" dy="0.35em">i</text>
-<circle cx="263.0" cy="147.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="263.0" y="147.0" dy="0.35em">;</text>
-<circle cx="413.0" cy="147.0" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="413.0" y="147.0" dy="0.35em">N</text>
-<circle cx="279.0" cy="185.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="279.0" y="185.0" dy="0.35em">i</text>
-<circle cx="295.0" cy="185.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="295.0" y="185.0" dy="0.35em">=</text>
-<circle cx="311.0" cy="185.0" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="311.0" y="185.0" dy="0.35em">E</text>
-<circle cx="311.0" cy="235.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="311.0" y="235.8" dy="0.35em">l</text>
-<circle cx="327.0" cy="185.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="327.0" y="185.0" dy="0.35em">;</text>
-<circle cx="547.0" cy="185.0" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="547.0" y="185.0" dy="0.35em">N</text>
-<circle cx="343.0" cy="235.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="343.0" y="235.8" dy="0.35em">w</text>
-<circle cx="359.0" cy="235.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="359.0" y="235.8" dy="0.35em">(</text>
-<circle cx="387.0" cy="235.8" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="387.0" y="235.8" dy="0.35em">E</text>
-<circle cx="375.0" cy="286.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="375.0" y="286.6" dy="0.35em">i</text>
-<circle cx="399.0" cy="286.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="399.0" y="286.6" dy="0.35em">M</text>
-<circle cx="391.0" cy="324.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="391.0" y="324.6" dy="0.35em">c</text>
-<circle cx="407.0" cy="324.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="407.0" y="324.6" dy="0.35em">E</text>
-<circle cx="407.0" cy="358.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="407.0" y="358.6" dy="0.35em">i</text>
-<circle cx="423.0" cy="235.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="423.0" y="235.8" dy="0.35em">)</text>
-<circle cx="439.0" cy="235.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="439.0" y="235.8" dy="0.35em">{</text>
-<circle cx="507.0" cy="235.8" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="507.0" y="235.8" dy="0.35em">N</text>
-<circle cx="455.0" cy="286.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="455.0" y="286.6" dy="0.35em">i</text>
-<circle cx="471.0" cy="286.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="471.0" y="286.6" dy="0.35em">=</text>
-<circle cx="499.0" cy="286.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="499.0" y="286.6" dy="0.35em">E</text>
-<circle cx="487.0" cy="324.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="487.0" y="324.6" dy="0.35em">i</text>
-<circle cx="511.0" cy="324.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="511.0" y="324.6" dy="0.35em">M</text>
-<circle cx="503.0" cy="358.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="503.0" y="358.6" dy="0.35em">+</text>
-<circle cx="519.0" cy="358.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="519.0" y="358.6" dy="0.35em">E</text>
-<circle cx="519.0" cy="392.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="519.0" y="392.6" dy="0.35em">l</text>
-<circle cx="535.0" cy="286.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="535.0" y="286.6" dy="0.35em">;</text>
-<circle cx="559.0" cy="286.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="559.0" y="286.6" dy="0.35em">N</text>
-<circle cx="551.0" cy="324.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="551.0" y="324.6" dy="0.35em">b</text>
-<circle cx="567.0" cy="324.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="567.0" y="324.6" dy="0.35em">;</text>
-<circle cx="583.0" cy="235.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="583.0" y="235.8" dy="0.35em">}</text>
-<circle cx="599.0" cy="235.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="599.0" y="235.8" dy="0.35em">;</text>
-<circle cx="751.0" cy="235.8" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="751.0" y="235.8" dy="0.35em">N</text>
-<circle cx="615.0" cy="286.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="615.0" y="286.6" dy="0.35em">w</text>
-<circle cx="631.0" cy="286.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="631.0" y="286.6" dy="0.35em">(</text>
-<circle cx="659.0" cy="286.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="659.0" y="286.6" dy="0.35em">E</text>
-<circle cx="647.0" cy="324.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="647.0" y="324.6" dy="0.35em">i</text>
-<circle cx="671.0" cy="324.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="671.0" y="324.6" dy="0.35em">M</text>
-<circle cx="663.0" cy="358.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="663.0" y="358.6" dy="0.35em">c</text>
-<circle cx="679.0" cy="358.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="679.0" y="358.6" dy="0.35em">E</text>
-<circle cx="679.0" cy="392.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="679.0" y="392.6" dy="0.35em">i</text>
-<circle cx="695.0" cy="286.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="695.0" y="286.6" dy="0.35em">)</text>
-<circle cx="711.0" cy="286.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="711.0" y="286.6" dy="0.35em">{</text>
-<circle cx="779.0" cy="286.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="779.0" y="286.6" dy="0.35em">N</text>
-<circle cx="727.0" cy="324.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="727.0" y="324.6" dy="0.35em">i</text>
-<circle cx="743.0" cy="324.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="743.0" y="324.6" dy="0.35em">=</text>
-<circle cx="771.0" cy="324.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="771.0" y="324.6" dy="0.35em">E</text>
-<circle cx="759.0" cy="358.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="759.0" y="358.6" dy="0.35em">i</text>
-<circle cx="783.0" cy="358.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="783.0" y="358.6" dy="0.35em">M</text>
-<circle cx="775.0" cy="392.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="775.0" y="392.6" dy="0.35em">+</text>
-<circle cx="791.0" cy="392.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="791.0" y="392.6" dy="0.35em">E</text>
-<circle cx="791.0" cy="426.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="791.0" y="426.6" dy="0.35em">l</text>
-<circle cx="807.0" cy="324.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="807.0" y="324.6" dy="0.35em">;</text>
-<circle cx="831.0" cy="324.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
-<text x="831.0" y="324.6" dy="0.35em">N</text>
-<circle cx="823.0" cy="358.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="823.0" y="358.6" dy="0.35em">b</text>
-<circle cx="839.0" cy="358.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="839.0" y="358.6" dy="0.35em">;</text>
-<circle cx="855.0" cy="286.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="855.0" y="286.6" dy="0.35em">}</text>
-<circle cx="871.0" cy="286.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="871.0" y="286.6" dy="0.35em">;</text>
-<circle cx="887.0" cy="286.6" r="9.0" fill="#fff8dc" stroke="black" stroke-width="0.9"/>
-<circle cx="887.0" cy="286.6" r="7.0" fill="#fff8dc" stroke="black" stroke-width="0.7"/>
-<text x="887.0" y="286.6" dy="0.35em" font-weight="bold">N</text>
-<line x1="896.0" y1="286.6" x2="905.0" y2="286.6" stroke="black" stroke-width="0.7" stroke-dasharray="2,2"/>
-<text x="907.0" y="286.6" dy="0.35em" text-anchor="start" font-size="8.5" font-weight="bold">&gt;&gt;&gt; Лист 7 (Поз. 245)</text>
-<circle cx="903.0" cy="112.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="903.0" y="112.2" dy="0.35em">}</text>
-<circle cx="919.0" cy="112.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
-<text x="919.0" y="112.2" dy="0.35em">;</text>
-<circle cx="935.0" cy="112.2" r="9.0" fill="#fff8dc" stroke="black" stroke-width="0.9"/>
-<circle cx="935.0" cy="112.2" r="7.0" fill="#fff8dc" stroke="black" stroke-width="0.7"/>
-<text x="935.0" y="112.2" dy="0.35em" font-weight="bold">S</text>
-<line x1="935.0" y1="121.2" x2="935.0" y2="132.2" stroke="black" stroke-width="0.7" stroke-dasharray="2,2"/>
-<text x="935.0" y="139.2" dy="0.35em" text-anchor="middle" font-size="8.5" font-weight="bold">&gt;&gt;&gt; Лист 6 (Поз. 318)</text>
+<circle cx="337.0" cy="55.0" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="337.0" y="55.0" dy="0.35em">N</text>
+<line x1="344.0" y1="55.0" x2="353.0" y2="55.0" stroke="black" stroke-width="0.7" stroke-dasharray="2,2"/>
+<text x="355.0" y="55.0" dy="0.35em" text-anchor="start" font-size="8.5" font-weight="bold">&lt;&lt;&lt; Лист 2 (Поз. 116)</text>
+<circle cx="55.0" cy="93.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="55.0" y="93.0" dy="0.35em">i</text>
+<circle cx="71.0" cy="93.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="71.0" y="93.0" dy="0.35em">=</text>
+<circle cx="87.0" cy="93.0" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="87.0" y="93.0" dy="0.35em">E</text>
+<circle cx="87.0" cy="143.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="87.0" y="143.8" dy="0.35em">l</text>
+<circle cx="103.0" cy="93.0" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="103.0" y="93.0" dy="0.35em">;</text>
+<circle cx="619.0" cy="93.0" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="619.0" y="93.0" dy="0.35em">N</text>
+<circle cx="119.0" cy="143.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="119.0" y="143.8" dy="0.35em">w</text>
+<circle cx="135.0" cy="143.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="135.0" y="143.8" dy="0.35em">(</text>
+<circle cx="163.0" cy="143.8" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="163.0" y="143.8" dy="0.35em">E</text>
+<circle cx="151.0" cy="194.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="151.0" y="194.6" dy="0.35em">i</text>
+<circle cx="175.0" cy="194.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="175.0" y="194.6" dy="0.35em">M</text>
+<circle cx="167.0" cy="245.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="167.0" y="245.4" dy="0.35em">c</text>
+<circle cx="183.0" cy="245.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="183.0" y="245.4" dy="0.35em">E</text>
+<circle cx="183.0" cy="283.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="183.0" y="283.4" dy="0.35em">l</text>
+<circle cx="199.0" cy="143.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="199.0" y="143.8" dy="0.35em">)</text>
+<circle cx="215.0" cy="143.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="215.0" y="143.8" dy="0.35em">{</text>
+<circle cx="465.0" cy="143.8" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="465.0" y="143.8" dy="0.35em">N</text>
+<circle cx="231.0" cy="194.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="231.0" y="194.6" dy="0.35em">w</text>
+<circle cx="247.0" cy="194.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="247.0" y="194.6" dy="0.35em">(</text>
+<circle cx="275.0" cy="194.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="275.0" y="194.6" dy="0.35em">E</text>
+<circle cx="263.0" cy="245.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="263.0" y="245.4" dy="0.35em">i</text>
+<circle cx="287.0" cy="245.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="287.0" y="245.4" dy="0.35em">M</text>
+<circle cx="279.0" cy="283.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="279.0" y="283.4" dy="0.35em">c</text>
+<circle cx="295.0" cy="283.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="295.0" y="283.4" dy="0.35em">E</text>
+<circle cx="295.0" cy="321.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="295.0" y="321.4" dy="0.35em">l</text>
+<circle cx="311.0" cy="194.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="311.0" y="194.6" dy="0.35em">)</text>
+<circle cx="327.0" cy="194.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="327.0" y="194.6" dy="0.35em">{</text>
+<circle cx="351.0" cy="194.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="351.0" y="194.6" dy="0.35em">N</text>
+<circle cx="343.0" cy="245.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="343.0" y="245.4" dy="0.35em">b</text>
+<circle cx="359.0" cy="245.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="359.0" y="245.4" dy="0.35em">;</text>
+<circle cx="375.0" cy="194.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="375.0" y="194.6" dy="0.35em">}</text>
+<circle cx="391.0" cy="194.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="391.0" y="194.6" dy="0.35em">;</text>
+<circle cx="699.0" cy="194.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="699.0" y="194.6" dy="0.35em">N</text>
+<circle cx="407.0" cy="245.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="407.0" y="245.4" dy="0.35em">w</text>
+<circle cx="423.0" cy="245.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="423.0" y="245.4" dy="0.35em">(</text>
+<circle cx="451.0" cy="245.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="451.0" y="245.4" dy="0.35em">E</text>
+<circle cx="439.0" cy="283.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="439.0" y="283.4" dy="0.35em">i</text>
+<circle cx="463.0" cy="283.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="463.0" y="283.4" dy="0.35em">M</text>
+<circle cx="455.0" cy="321.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="455.0" y="321.4" dy="0.35em">c</text>
+<circle cx="471.0" cy="321.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="471.0" y="321.4" dy="0.35em">E</text>
+<circle cx="471.0" cy="356.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="471.0" y="356.2" dy="0.35em">l</text>
+<circle cx="487.0" cy="245.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="487.0" y="245.4" dy="0.35em">)</text>
+<circle cx="503.0" cy="245.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="503.0" y="245.4" dy="0.35em">{</text>
+<circle cx="681.0" cy="245.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="681.0" y="245.4" dy="0.35em">N</text>
+<circle cx="519.0" cy="283.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="519.0" y="283.4" dy="0.35em">i</text>
+<circle cx="535.0" cy="283.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="535.0" y="283.4" dy="0.35em">=</text>
+<circle cx="651.0" cy="283.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="651.0" y="283.4" dy="0.35em">E</text>
+<circle cx="551.0" cy="321.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="551.0" y="321.4" dy="0.35em">(</text>
+<circle cx="629.0" cy="321.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="629.0" y="321.4" dy="0.35em">E</text>
+<circle cx="567.0" cy="356.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="567.0" y="356.2" dy="0.35em">(</text>
+<circle cx="598.0" cy="356.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="598.0" y="356.2" dy="0.35em">E</text>
+<circle cx="583.0" cy="390.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="583.0" y="390.2" dy="0.35em">i</text>
+<circle cx="613.0" cy="390.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="613.0" y="390.2" dy="0.35em">M</text>
+<circle cx="599.0" cy="424.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="599.0" y="424.2" dy="0.35em">*</text>
+<circle cx="627.0" cy="424.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="627.0" y="424.2" dy="0.35em">E</text>
+<circle cx="615.0" cy="458.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="615.0" y="458.2" dy="0.35em">l</text>
+<circle cx="639.0" cy="458.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="639.0" y="458.2" dy="0.35em">M</text>
+<circle cx="631.0" cy="492.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="631.0" y="492.2" dy="0.35em">+</text>
+<circle cx="647.0" cy="492.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="647.0" y="492.2" dy="0.35em">E</text>
+<circle cx="647.0" cy="526.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="647.0" y="526.2" dy="0.35em">i</text>
+<circle cx="663.0" cy="356.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="663.0" y="356.2" dy="0.35em">)</text>
+<circle cx="691.0" cy="356.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="691.0" y="356.2" dy="0.35em">M</text>
+<circle cx="679.0" cy="390.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="679.0" y="390.2" dy="0.35em">&amp;</text>
+<circle cx="703.0" cy="390.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="703.0" y="390.2" dy="0.35em">E</text>
+<circle cx="695.0" cy="424.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="695.0" y="424.2" dy="0.35em">~</text>
+<circle cx="711.0" cy="424.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="711.0" y="424.2" dy="0.35em">E</text>
+<circle cx="711.0" cy="458.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="711.0" y="458.2" dy="0.35em">i</text>
+<circle cx="727.0" cy="321.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="727.0" y="321.4" dy="0.35em">)</text>
+<circle cx="751.0" cy="321.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="751.0" y="321.4" dy="0.35em">M</text>
+<circle cx="743.0" cy="356.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="743.0" y="356.2" dy="0.35em">|</text>
+<circle cx="759.0" cy="356.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="759.0" y="356.2" dy="0.35em">E</text>
+<circle cx="759.0" cy="390.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="759.0" y="390.2" dy="0.35em">l</text>
+<circle cx="775.0" cy="283.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="775.0" y="283.4" dy="0.35em">;</text>
+<circle cx="843.0" cy="283.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="843.0" y="283.4" dy="0.35em">N</text>
+<circle cx="791.0" cy="321.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="791.0" y="321.4" dy="0.35em">i</text>
+<circle cx="807.0" cy="321.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="807.0" y="321.4" dy="0.35em">=</text>
+<circle cx="835.0" cy="321.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="835.0" y="321.4" dy="0.35em">E</text>
+<circle cx="823.0" cy="356.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="823.0" y="356.2" dy="0.35em">i</text>
+<circle cx="847.0" cy="356.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="847.0" y="356.2" dy="0.35em">M</text>
+<circle cx="839.0" cy="390.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="839.0" y="390.2" dy="0.35em">+</text>
+<circle cx="855.0" cy="390.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="855.0" y="390.2" dy="0.35em">E</text>
+<circle cx="855.0" cy="424.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="855.0" y="424.2" dy="0.35em">i</text>
+<circle cx="871.0" cy="321.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="871.0" y="321.4" dy="0.35em">;</text>
+<circle cx="895.0" cy="321.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="895.0" y="321.4" dy="0.35em">N</text>
+<circle cx="887.0" cy="356.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="887.0" y="356.2" dy="0.35em">b</text>
+<circle cx="903.0" cy="356.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="903.0" y="356.2" dy="0.35em">;</text>
+<circle cx="919.0" cy="245.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="919.0" y="245.4" dy="0.35em">}</text>
+<circle cx="935.0" cy="245.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="935.0" y="245.4" dy="0.35em">;</text>
+<circle cx="991.0" cy="245.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="991.0" y="245.4" dy="0.35em">N</text>
+<circle cx="951.0" cy="283.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="951.0" y="283.4" dy="0.35em">i</text>
+<circle cx="967.0" cy="283.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="967.0" y="283.4" dy="0.35em">=</text>
+<circle cx="995.0" cy="283.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="995.0" y="283.4" dy="0.35em">E</text>
+<circle cx="983.0" cy="321.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="983.0" y="321.4" dy="0.35em">i</text>
+<circle cx="1007.0" cy="321.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="1007.0" y="321.4" dy="0.35em">M</text>
+<circle cx="999.0" cy="356.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="999.0" y="356.2" dy="0.35em">+</text>
+<circle cx="1015.0" cy="356.2" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="1015.0" y="356.2" dy="0.35em">E</text>
+<circle cx="1015.0" cy="390.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="1015.0" y="390.2" dy="0.35em">l</text>
+<circle cx="1031.0" cy="283.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="1031.0" y="283.4" dy="0.35em">;</text>
+<circle cx="1047.0" cy="143.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="1047.0" y="143.8" dy="0.35em">}</text>
+<circle cx="1063.0" cy="143.8" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="1063.0" y="143.8" dy="0.35em">;</text>
+<circle cx="1119.0" cy="143.8" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="1119.0" y="143.8" dy="0.35em">N</text>
+<circle cx="1079.0" cy="194.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="1079.0" y="194.6" dy="0.35em">i</text>
+<circle cx="1095.0" cy="194.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="1095.0" y="194.6" dy="0.35em">=</text>
+<circle cx="1123.0" cy="194.6" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="1123.0" y="194.6" dy="0.35em">E</text>
+<circle cx="1111.0" cy="245.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="1111.0" y="245.4" dy="0.35em">i</text>
+<circle cx="1135.0" cy="245.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="1135.0" y="245.4" dy="0.35em">M</text>
+<circle cx="1127.0" cy="283.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="1127.0" y="283.4" dy="0.35em">+</text>
+<circle cx="1143.0" cy="283.4" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
+<text x="1143.0" y="283.4" dy="0.35em">E</text>
+<circle cx="1143.0" cy="321.4" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="1143.0" y="321.4" dy="0.35em">l</text>
+<circle cx="1159.0" cy="194.6" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
+<text x="1159.0" y="194.6" dy="0.35em">;</text>
 </g></g></svg>

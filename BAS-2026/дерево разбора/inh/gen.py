@@ -6,9 +6,13 @@ import html
 NONTERMINALS = set("SNEPMFW")
 DX = 16.0
 R = 7.0
-TARGET_LEAVES = 75
+# TARGET_LEAVES = 75
+# MIN_KEPT = 45
+# MIN_TAIL = 25
+
+TARGET_LEAVES = 95
 MIN_KEPT = 45
-MIN_TAIL = 25
+MIN_TAIL = 45
 
 
 class Node:

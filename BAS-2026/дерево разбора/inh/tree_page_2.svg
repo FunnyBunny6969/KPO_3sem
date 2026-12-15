@@ -179,7 +179,7 @@
 <circle cx="663.0" cy="378.2" r="7.0" fill="#fff8dc" stroke="black" stroke-width="0.7"/>
 <text x="663.0" y="378.2" dy="0.35em" font-weight="bold">N</text>
 <line x1="663.0" y1="387.2" x2="663.0" y2="398.2" stroke="black" stroke-width="0.7" stroke-dasharray="2,2"/>
-<text x="663.0" y="405.2" dy="0.35em" text-anchor="middle" font-size="8.5" font-weight="bold">&gt;&gt;&gt; Лист 5 (Поз. 116)</text>
+<text x="663.0" y="405.2" dy="0.35em" text-anchor="middle" font-size="8.5" font-weight="bold">&gt;&gt;&gt; Лист 4 (Поз. 116)</text>
 <circle cx="679.0" cy="378.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
 <text x="679.0" y="378.2" dy="0.35em">}</text>
 <circle cx="695.0" cy="378.2" r="7.0" fill="#ffffff" stroke="black" stroke-width="0.8"/>
@@ -202,5 +202,5 @@
 <circle cx="791.0" cy="112.2" r="7.0" fill="#fff8dc" stroke="black" stroke-width="0.7"/>
 <text x="791.0" y="112.2" dy="0.35em" font-weight="bold">S</text>
 <line x1="791.0" y1="121.2" x2="791.0" y2="132.2" stroke="black" stroke-width="0.7" stroke-dasharray="2,2"/>
-<text x="791.0" y="139.2" dy="0.35em" text-anchor="middle" font-size="8.5" font-weight="bold">&gt;&gt;&gt; Лист 4 (Поз. 193)</text>
+<text x="791.0" y="139.2" dy="0.35em" text-anchor="middle" font-size="8.5" font-weight="bold">&gt;&gt;&gt; Лист 3 (Поз. 193)</text>
 </g></g></svg>
