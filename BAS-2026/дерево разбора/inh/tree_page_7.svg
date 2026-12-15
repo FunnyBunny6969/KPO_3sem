@@ -25,7 +25,7 @@
 <polyline points="260.5,180.7 260.5,188.7 265.0,193.2 270.5,193.2 275.0,197.7 275.0,205.2"/>
 <polyline points="262.1,180.7 262.1,181.7 266.6,185.7 286.5,185.7 291.0,190.2 291.0,205.2"/>
 </g>
-<g font-family="Arial" font-size="8.5" text-anchor="middle" dominant-baseline="central">
+<g font-family="Times New Roman" font-size="9.5" text-anchor="middle" dominant-baseline="central">
 <circle cx="82.0" cy="35.0" r="7.0" fill="#eeeeee" stroke="black" stroke-width="0.8"/>
 <text x="82.0" y="35.0">N</text>
 <text x="94.0" y="35.0" text-anchor="start" font-size="8.5">&lt;- с Листа 6 (поз. 350)</text>

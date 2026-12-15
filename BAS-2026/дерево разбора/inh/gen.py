@@ -470,7 +470,8 @@ for p_num, page_root in pages:
 
     draw_pcb_edges(page_root)
     svg.append('</g>')
-    svg.append('<g font-family="Arial" font-size="8.5" text-anchor="middle" dominant-baseline="central">')
+    svg.append('<g font-family="Times New Roman" font-size="9.5" text-anchor="middle" dominant-baseline="central">')
+
 
     def draw_nodes(node):
         if node.link_note and not node.children:
