@@ -1,0 +1,1 @@
+py gen.py && py topdf.py && py topng.py
