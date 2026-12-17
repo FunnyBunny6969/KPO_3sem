@@ -1,4 +1,4 @@
----- Протокол ------ 10.12.2026 02:30:03 ----------------------
+---- Протокол ------ 18.12.2026 01:03:37 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\4.bas.log
 -out: 4.asm
@@ -36,9 +36,9 @@
 IT (Identifier Table): size=6
 Index  Identifier      Type     DataType FirstLT      Scope           Value
 --------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    18           GLOBAL          1
-2      L3              LIT      SHORT    25           GLOBAL          0
+0      $L1             LIT      STR      1            GLOBAL          'StdLib'
+1      $L2             LIT      SHORT    18           GLOBAL          1
+2      $L3             LIT      SHORT    25           GLOBAL          0
 3      no_ret          FUNC     SHORT    5            GLOBAL          -
 4      a               PARM     SHORT    8            no_ret          -
 5      b               VAR      SHORT    12           no_ret          -
@@ -465,28 +465,5 @@ no_ret                           |            1 | INT
 24  : N->rE;              
 25  : E->l                
 ==========================================================================================
-
-=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===
-IT (Identifier Table): size=9
-Index  Identifier      Type     DataType FirstLT      Scope           Value
---------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    18           GLOBAL          1
-2      L3              LIT      SHORT    25           GLOBAL          0
-3      no_ret          FUNC     SHORT    5            GLOBAL          -
-4      a               PARM     SHORT    8            no_ret          -
-5      b               VAR      SHORT    12           no_ret          -
-6      pow             FUNC     SHORT    -1           GLOBAL          -
-7      itos            FUNC     STR      -1           GLOBAL          -
-8      topolish        FUNC     STR      -1           GLOBAL          -
-
---- FUNCTION METADATA DUMP ---
-FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
----------------------------------+--------------+----------------------------
-no_ret                           |            1 | INT
-pow                              |            2 | INT, INT
-itos                             |            1 | INT
-topolish                         |            1 | STRING
----------------------------------+--------------+----------------------------
 Ошибка 704: Отсутствует оператор return в теле функции, строка 2
 

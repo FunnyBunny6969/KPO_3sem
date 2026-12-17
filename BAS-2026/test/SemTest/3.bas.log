@@ -1,4 +1,4 @@
----- Протокол ------ 10.12.2026 02:30:03 ----------------------
+---- Протокол ------ 18.12.2026 01:03:37 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\3.bas.log
 -out: 3.asm
@@ -34,8 +34,8 @@
 IT (Identifier Table): size=12
 Index  Identifier      Type     DataType FirstLT      Scope           Value
 --------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    43           GLOBAL          0
+0      $L1             LIT      STR      1            GLOBAL          'StdLib'
+1      $L2             LIT      SHORT    43           GLOBAL          0
 2      too_many        FUNC     SHORT    5            GLOBAL          -
 3      p1              PARM     SHORT    8            too_many        -
 4      p2              PARM     SHORT    11           too_many        -
@@ -50,7 +50,7 @@ Index  Identifier      Type     DataType FirstLT      Scope           Value
 --- FUNCTION METADATA DUMP ---
 FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
 ---------------------------------+--------------+----------------------------
-too_many                         |            9 | INT, INT, INT, INT, INT, INT, INT, INT, UNKNOWN
+too_many                         |            9 | INT, INT, INT, INT, INT, INT, INT, INT, ...
 ---------------------------------+--------------+----------------------------
 
 === СИНТАКСИЧЕСКИЙ АНАЛИЗ (MFST) ===
@@ -559,34 +559,5 @@ too_many                         |            9 | INT, INT, INT, INT, INT, INT, 
 42  : N->rE;              
 43  : E->l                
 ==========================================================================================
-
-=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===
-IT (Identifier Table): size=15
-Index  Identifier      Type     DataType FirstLT      Scope           Value
---------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    43           GLOBAL          0
-2      too_many        FUNC     SHORT    5            GLOBAL          -
-3      p1              PARM     SHORT    8            too_many        -
-4      p2              PARM     SHORT    11           too_many        -
-5      p3              PARM     SHORT    14           too_many        -
-6      p4              PARM     SHORT    17           too_many        -
-7      p5              PARM     SHORT    20           too_many        -
-8      p6              PARM     SHORT    23           too_many        -
-9      p7              PARM     SHORT    26           too_many        -
-10     p8              PARM     SHORT    29           too_many        -
-11     p9              PARM     SHORT    32           too_many        -
-12     pow             FUNC     SHORT    -1           GLOBAL          -
-13     itos            FUNC     STR      -1           GLOBAL          -
-14     topolish        FUNC     STR      -1           GLOBAL          -
-
---- FUNCTION METADATA DUMP ---
-FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
----------------------------------+--------------+----------------------------
-too_many                         |            9 | INT, INT, INT, INT, INT, INT, INT, INT, UNKNOWN
-pow                              |            2 | INT, INT
-itos                             |            1 | INT
-topolish                         |            1 | STRING
----------------------------------+--------------+----------------------------
 Ошибка 703: Превышено допустимое число параметров функции (максимум 8), строка 2
 

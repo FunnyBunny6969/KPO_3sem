@@ -1,4 +1,4 @@
----- Протокол ------ 10.12.2026 02:30:02 ----------------------
+---- Протокол ------ 18.12.2026 01:03:37 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\21.bas.log
 -out: 21.asm
@@ -29,9 +29,9 @@
 IT (Identifier Table): size=4
 Index  Identifier      Type     DataType FirstLT      Scope           Value
 --------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      STR      10           GLOBAL          ''
-2      L3              LIT      SHORT    13           GLOBAL          0
+0      $L1             LIT      STR      1            GLOBAL          'StdLib'
+1      $L2             LIT      STR      10           GLOBAL          ''
+2      $L3             LIT      SHORT    13           GLOBAL          0
 3      empty_s         VAR      STR      6            MAIN            -
 
 --- FUNCTION METADATA DUMP ---
@@ -133,25 +133,5 @@ FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
 12  : N->rE;              
 13  : E->l                
 ==========================================================================================
-
-=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===
-IT (Identifier Table): size=7
-Index  Identifier      Type     DataType FirstLT      Scope           Value
---------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      STR      10           GLOBAL          ''
-2      L3              LIT      SHORT    13           GLOBAL          0
-3      empty_s         VAR      STR      6            MAIN            -
-4      pow             FUNC     SHORT    -1           GLOBAL          -
-5      itos            FUNC     STR      -1           GLOBAL          -
-6      topolish        FUNC     STR      -1           GLOBAL          -
-
---- FUNCTION METADATA DUMP ---
-FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
----------------------------------+--------------+----------------------------
-pow                              |            2 | INT, INT
-itos                             |            1 | INT
-topolish                         |            1 | STRING
----------------------------------+--------------+----------------------------
 Ошибка 721: Использование пустого строкового литерала недопустимо, строка 5
 

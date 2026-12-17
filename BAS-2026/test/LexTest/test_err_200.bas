@@ -4,7 +4,7 @@ import 'StdLib';
 main
 {
     short a;
-    a = 10 @ 5;
+    a = 10 1bzbz 5;
     print a;
     return 0;
 };

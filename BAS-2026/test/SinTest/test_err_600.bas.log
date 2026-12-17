@@ -1,4 +1,4 @@
----- Протокол ------ 10.12.2026 02:30:01 ----------------------
+---- Протокол ------ 18.12.2026 01:03:36 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SinTest\test_err_600.bas.log
 -out: test_err_600.asm
@@ -44,10 +44,10 @@
 IT (Identifier Table): size=7
 Index  Identifier      Type     DataType FirstLT      Scope           Value
 --------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    13           GLOBAL          1
-2      L3              LIT      SHORT    26           GLOBAL          5
-3      L4              LIT      SHORT    33           GLOBAL          0
+0      $L1             LIT      STR      1            GLOBAL          'StdLib'
+1      $L2             LIT      SHORT    13           GLOBAL          1
+2      $L3             LIT      SHORT    26           GLOBAL          5
+3      $L4             LIT      SHORT    33           GLOBAL          0
 4      broken_structure VAR      SHORT    4            GLOBAL          -
 5      x               VAR      SHORT    7            GLOBAL          -
 6      a               VAR      SHORT    20           MAIN            -

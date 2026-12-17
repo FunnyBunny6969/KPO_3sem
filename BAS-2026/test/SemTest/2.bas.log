@@ -1,4 +1,4 @@
----- Протокол ------ 10.12.2026 02:30:02 ----------------------
+---- Протокол ------ 18.12.2026 01:03:37 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\2.bas.log
 -out: 2.asm
@@ -34,8 +34,8 @@
 IT (Identifier Table): size=2
 Index  Identifier      Type     DataType FirstLT      Scope           Value
 --------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    6            GLOBAL          0
+0      $L1             LIT      STR      1            GLOBAL          'StdLib'
+1      $L2             LIT      SHORT    6            GLOBAL          0
 
 --- FUNCTION METADATA DUMP ---
 FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
@@ -158,23 +158,5 @@ FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
 12  : N->rE;              
 13  : E->l                
 ==========================================================================================
-
-=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===
-IT (Identifier Table): size=5
-Index  Identifier      Type     DataType FirstLT      Scope           Value
---------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    6            GLOBAL          0
-2      pow             FUNC     SHORT    -1           GLOBAL          -
-3      itos            FUNC     STR      -1           GLOBAL          -
-4      topolish        FUNC     STR      -1           GLOBAL          -
-
---- FUNCTION METADATA DUMP ---
-FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
----------------------------------+--------------+----------------------------
-pow                              |            2 | INT, INT
-itos                             |            1 | INT
-topolish                         |            1 | STRING
----------------------------------+--------------+----------------------------
 Ошибка 702: Задано более одной точки входа main, строка 7
 

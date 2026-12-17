@@ -1,4 +1,4 @@
----- Протокол ------ 10.12.2026 02:30:02 ----------------------
+---- Протокол ------ 18.12.2026 01:03:36 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\1.bas.log
 -out: 1.asm
@@ -25,8 +25,8 @@
 IT (Identifier Table): size=3
 Index  Identifier      Type     DataType FirstLT      Scope           Value
 --------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    10           GLOBAL          1
+0      $L1             LIT      STR      1            GLOBAL          'StdLib'
+1      $L2             LIT      SHORT    10           GLOBAL          1
 2      helper          FUNC     SHORT    5            GLOBAL          -
 
 --- FUNCTION METADATA DUMP ---
@@ -82,25 +82,5 @@ helper                           |            0 |
 9   : N->rE;              
 10  : E->l                
 ==========================================================================================
-
-=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===
-IT (Identifier Table): size=6
-Index  Identifier      Type     DataType FirstLT      Scope           Value
---------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    10           GLOBAL          1
-2      helper          FUNC     SHORT    5            GLOBAL          -
-3      pow             FUNC     SHORT    -1           GLOBAL          -
-4      itos            FUNC     STR      -1           GLOBAL          -
-5      topolish        FUNC     STR      -1           GLOBAL          -
-
---- FUNCTION METADATA DUMP ---
-FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
----------------------------------+--------------+----------------------------
-helper                           |            0 | 
-pow                              |            2 | INT, INT
-itos                             |            1 | INT
-topolish                         |            1 | STRING
----------------------------------+--------------+----------------------------
 Ошибка 701: Отсутствует точка входа main
 

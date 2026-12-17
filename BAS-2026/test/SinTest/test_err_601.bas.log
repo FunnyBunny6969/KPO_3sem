@@ -1,4 +1,4 @@
----- Протокол ------ 10.12.2026 02:30:01 ----------------------
+---- Протокол ------ 18.12.2026 01:03:36 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SinTest\test_err_601.bas.log
 -out: test_err_601.asm
@@ -35,9 +35,9 @@
 IT (Identifier Table): size=4
 Index  Identifier      Type     DataType FirstLT      Scope           Value
 --------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    10           GLOBAL          10
-2      L3              LIT      SHORT    15           GLOBAL          0
+0      $L1             LIT      STR      1            GLOBAL          'StdLib'
+1      $L2             LIT      SHORT    10           GLOBAL          10
+2      $L3             LIT      SHORT    15           GLOBAL          0
 3      a               VAR      SHORT    6            MAIN            -
 
 --- FUNCTION METADATA DUMP ---

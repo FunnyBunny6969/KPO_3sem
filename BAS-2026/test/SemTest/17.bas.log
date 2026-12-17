@@ -1,4 +1,4 @@
----- Протокол ------ 10.12.2026 02:30:02 ----------------------
+---- Протокол ------ 18.12.2026 01:03:36 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\17.bas.log
 -out: 17.asm
@@ -41,10 +41,10 @@
 IT (Identifier Table): size=6
 Index  Identifier      Type     DataType FirstLT      Scope           Value
 --------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      STR      13           GLOBAL          'abc'
-2      L3              LIT      STR      17           GLOBAL          'def'
-3      L4              LIT      SHORT    32           GLOBAL          0
+0      $L1             LIT      STR      1            GLOBAL          'StdLib'
+1      $L2             LIT      STR      13           GLOBAL          'abc'
+2      $L3             LIT      STR      17           GLOBAL          'def'
+3      $L4             LIT      SHORT    32           GLOBAL          0
 4      s1              VAR      STR      6            MAIN            -
 5      s2              VAR      STR      9            MAIN            -
 
@@ -577,27 +577,5 @@ FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
 31  : N->rE;              
 32  : E->l                
 ==========================================================================================
-
-=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===
-IT (Identifier Table): size=9
-Index  Identifier      Type     DataType FirstLT      Scope           Value
---------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      STR      13           GLOBAL          'abc'
-2      L3              LIT      STR      17           GLOBAL          'def'
-3      L4              LIT      SHORT    32           GLOBAL          0
-4      s1              VAR      STR      6            MAIN            -
-5      s2              VAR      STR      9            MAIN            -
-6      pow             FUNC     SHORT    -1           GLOBAL          -
-7      itos            FUNC     STR      -1           GLOBAL          -
-8      topolish        FUNC     STR      -1           GLOBAL          -
-
---- FUNCTION METADATA DUMP ---
-FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
----------------------------------+--------------+----------------------------
-pow                              |            2 | INT, INT
-itos                             |            1 | INT
-topolish                         |            1 | STRING
----------------------------------+--------------+----------------------------
 Ошибка 717: Операции сравнения неприменимы к строковому типу string, строка 8
 

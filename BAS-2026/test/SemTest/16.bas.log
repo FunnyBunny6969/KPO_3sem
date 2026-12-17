@@ -1,4 +1,4 @@
----- Протокол ------ 10.12.2026 02:30:02 ----------------------
+---- Протокол ------ 18.12.2026 01:03:36 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\16.bas.log
 -out: 16.asm
@@ -41,11 +41,11 @@
 IT (Identifier Table): size=7
 Index  Identifier      Type     DataType FirstLT      Scope           Value
 --------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    13           GLOBAL          10
-2      L3              LIT      CHAR     17           GLOBAL          'Z'
-3      L4              LIT      SHORT    30           GLOBAL          1
-4      L5              LIT      SHORT    35           GLOBAL          0
+0      $L1             LIT      STR      1            GLOBAL          'StdLib'
+1      $L2             LIT      SHORT    13           GLOBAL          10
+2      $L3             LIT      CHAR     17           GLOBAL          'Z'
+3      $L4             LIT      SHORT    30           GLOBAL          1
+4      $L5             LIT      SHORT    35           GLOBAL          0
 5      a               VAR      SHORT    6            MAIN            -
 6      b               VAR      CHAR     9            MAIN            -
 
@@ -710,28 +710,5 @@ FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
 34  : N->rE;              
 35  : E->l                
 ==========================================================================================
-
-=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===
-IT (Identifier Table): size=10
-Index  Identifier      Type     DataType FirstLT      Scope           Value
---------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    13           GLOBAL          10
-2      L3              LIT      CHAR     17           GLOBAL          'Z'
-3      L4              LIT      SHORT    30           GLOBAL          1
-4      L5              LIT      SHORT    35           GLOBAL          0
-5      a               VAR      SHORT    6            MAIN            -
-6      b               VAR      CHAR     9            MAIN            -
-7      pow             FUNC     SHORT    -1           GLOBAL          -
-8      itos            FUNC     STR      -1           GLOBAL          -
-9      topolish        FUNC     STR      -1           GLOBAL          -
-
---- FUNCTION METADATA DUMP ---
-FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
----------------------------------+--------------+----------------------------
-pow                              |            2 | INT, INT
-itos                             |            1 | INT
-topolish                         |            1 | STRING
----------------------------------+--------------+----------------------------
 Ошибка 716: Несовместимые типы операндов в операции сравнения, строка 8
 

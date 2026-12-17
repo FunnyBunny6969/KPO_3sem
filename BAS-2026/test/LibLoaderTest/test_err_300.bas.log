@@ -1,4 +1,4 @@
----- Протокол ------ 10.12.2026 02:30:05 ----------------------
+---- Протокол ------ 18.12.2026 01:03:38 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\LibLoaderTest\test_err_300.bas.log
 -out: test_err_300.asm
@@ -28,8 +28,8 @@
 IT (Identifier Table): size=2
 Index  Identifier      Type     DataType FirstLT      Scope           Value
 --------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'NonExistentLib123'
-1      L2              LIT      SHORT    6            GLOBAL          0
+0      $L1             LIT      STR      1            GLOBAL          'NonExistentLib123'
+1      $L2             LIT      SHORT    6            GLOBAL          0
 
 --- FUNCTION METADATA DUMP ---
 FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
@@ -79,5 +79,7 @@ FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
 5   : N->rE;              
 6   : E->l                
 ==========================================================================================
-Ошибка 300: Не удалось открыть файл импортируемой библиотеки, строка 2
+Семантический анализ выполнен без ошибок.
+Ассемблерный код успешно сгенерирован.
 
+=== КОМПИЛЯЦИЯ ЗАВЕРШЕНА УСПЕШНО ===

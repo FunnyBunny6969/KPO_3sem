@@ -1,4 +1,4 @@
----- Протокол ------ 10.12.2026 02:30:02 ----------------------
+---- Протокол ------ 18.12.2026 01:03:36 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\11.bas.log
 -out: 11.asm
@@ -38,11 +38,11 @@
 IT (Identifier Table): size=9
 Index  Identifier      Type     DataType FirstLT      Scope           Value
 --------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    30           GLOBAL          1
-2      L3              LIT      SHORT    32           GLOBAL          2
-3      L4              LIT      SHORT    34           GLOBAL          3
-4      L5              LIT      SHORT    38           GLOBAL          0
+0      $L1             LIT      STR      1            GLOBAL          'StdLib'
+1      $L2             LIT      SHORT    30           GLOBAL          1
+2      $L3             LIT      SHORT    32           GLOBAL          2
+3      $L4             LIT      SHORT    34           GLOBAL          3
+4      $L5             LIT      SHORT    38           GLOBAL          0
 5      add             FUNC     SHORT    5            GLOBAL          -
 6      a               PARM     SHORT    8            add             -
 7      b               PARM     SHORT    11           add             -
@@ -897,31 +897,5 @@ add                              |            2 | INT, INT
 37  : N->rE;              
 38  : E->l                
 ==========================================================================================
-
-=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===
-IT (Identifier Table): size=12
-Index  Identifier      Type     DataType FirstLT      Scope           Value
---------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    30           GLOBAL          1
-2      L3              LIT      SHORT    32           GLOBAL          2
-3      L4              LIT      SHORT    34           GLOBAL          3
-4      L5              LIT      SHORT    38           GLOBAL          0
-5      add             FUNC     SHORT    5            GLOBAL          -
-6      a               PARM     SHORT    8            add             -
-7      b               PARM     SHORT    11           add             -
-8      r               VAR      SHORT    24           MAIN            -
-9      pow             FUNC     SHORT    -1           GLOBAL          -
-10     itos            FUNC     STR      -1           GLOBAL          -
-11     topolish        FUNC     STR      -1           GLOBAL          -
-
---- FUNCTION METADATA DUMP ---
-FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
----------------------------------+--------------+----------------------------
-add                              |            2 | INT, INT
-pow                              |            2 | INT, INT
-itos                             |            1 | INT
-topolish                         |            1 | STRING
----------------------------------+--------------+----------------------------
 Ошибка 711: Слишком много аргументов при вызове функции, строка 10
 

@@ -1,4 +1,4 @@
----- Протокол ------ 10.12.2026 02:30:02 ----------------------
+---- Протокол ------ 18.12.2026 01:03:36 ----------------------
 ---- Параметры ------
 -log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\SemTest\13.bas.log
 -out: 13.asm
@@ -38,10 +38,10 @@
 IT (Identifier Table): size=8
 Index  Identifier      Type     DataType FirstLT      Scope           Value
 --------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    30           GLOBAL          10
-2      L3              LIT      STR      32           GLOBAL          'text'
-3      L4              LIT      SHORT    36           GLOBAL          0
+0      $L1             LIT      STR      1            GLOBAL          'StdLib'
+1      $L2             LIT      SHORT    30           GLOBAL          10
+2      $L3             LIT      STR      32           GLOBAL          'text'
+3      $L4             LIT      SHORT    36           GLOBAL          0
 4      add             FUNC     SHORT    5            GLOBAL          -
 5      a               PARM     SHORT    8            add             -
 6      b               PARM     SHORT    11           add             -
@@ -818,30 +818,5 @@ add                              |            2 | INT, INT
 35  : N->rE;              
 36  : E->l                
 ==========================================================================================
-
-=== ТАБЛИЦА ИДЕНТИФИКАТОРОВ ПОСЛЕ IMPORT ===
-IT (Identifier Table): size=11
-Index  Identifier      Type     DataType FirstLT      Scope           Value
---------------------------------------------------------------------
-0      L1              LIT      STR      1            GLOBAL          'StdLib'
-1      L2              LIT      SHORT    30           GLOBAL          10
-2      L3              LIT      STR      32           GLOBAL          'text'
-3      L4              LIT      SHORT    36           GLOBAL          0
-4      add             FUNC     SHORT    5            GLOBAL          -
-5      a               PARM     SHORT    8            add             -
-6      b               PARM     SHORT    11           add             -
-7      r               VAR      SHORT    24           MAIN            -
-8      pow             FUNC     SHORT    -1           GLOBAL          -
-9      itos            FUNC     STR      -1           GLOBAL          -
-10     topolish        FUNC     STR      -1           GLOBAL          -
-
---- FUNCTION METADATA DUMP ---
-FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
----------------------------------+--------------+----------------------------
-add                              |            2 | INT, INT
-pow                              |            2 | INT, INT
-itos                             |            1 | INT
-topolish                         |            1 | STRING
----------------------------------+--------------+----------------------------
 Ошибка 713: Несовпадение типа аргумента при вызове функции, строка 10
 
