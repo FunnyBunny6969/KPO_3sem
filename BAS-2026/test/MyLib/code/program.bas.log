@@ -1,0 +1,1846 @@
+---- Протокол ------ 18.12.2026 07:29:39 ----------------------
+---- Параметры ------
+-log: X:\univer\courses\02\KPO_3sem\BAS-2026\test\MyLib\code\program.bas.log
+-out: program.asm
+-in: X:\univer\courses\02\KPO_3sem\BAS-2026\test\MyLib\code\program.bas
+---- Исходные данные ------
+Количество символов: 454
+Проигнорировано:     18
+Количество строк:    19
+
+=== ЛЕКСИЧЕСКИЙ АНАЛИЗ ===
+=== РЕЗУЛЬТАТ РАЗБИВКИ ===
+Строка 1 (3 слов): [import] ['../MyLib'] [;] 
+Строка 2 (8 слов): [:] [short] [function] [str_len] [(] [string] [)] [;] 
+Строка 3 (10 слов): [:] [string] [function] [str_concat] [(] [string] [,] [string] [)] [;] 
+Строка 4 (10 слов): [:] [char] [function] [char_at] [(] [string] [,] [short] [)] [;] 
+Строка 5 (10 слов): [:] [short] [function] [rand_range] [(] [short] [,] [short] [)] [;] 
+Строка 6 (8 слов): [:] [short] [function] [pause_ms] [(] [short] [)] [;] 
+Строка 7 (0 слов): 
+Строка 8 (1 слов): [main] 
+Строка 9 (1 слов): [{] 
+Строка 10 (3 слов): [string] [msg] [;] 
+Строка 11 (9 слов): [msg] [=] [str_concat] [(] ['Привет, '] [,] ['BAS-2026!'] [)] [;] 
+Строка 12 (3 слов): [print] [msg] [;] 
+Строка 13 (6 слов): [print] [str_len] [(] [msg] [)] [;] 
+Строка 14 (8 слов): [print] [char_at] [(] [msg] [,] [0] [)] [;] 
+Строка 15 (8 слов): [print] [rand_range] [(] [1] [,] [100] [)] [;] 
+Строка 16 (5 слов): [pause_ms] [(] [500] [)] [;] 
+Строка 17 (3 слов): [return] [0] [;] 
+Строка 18 (2 слов): [}] [;] 
+Всего строк: 18
+----- ТАБЛИЦА ЛЕКСЕМ -----
+01 Il;
+02 :tfi(t);
+03 :tfi(t,t);
+04 :tfi(t,t);
+05 :tfi(t,t);
+06 :tfi(t);
+08 m
+09 {
+10 ti;
+11 i=i(l,l);
+12 pi;
+13 pi(i);
+14 pi(i,l);
+15 pi(l,l);
+16 i(l);
+17 rl;
+18 };
+IT (Identifier Table): size=13
+Index  Identifier      Type     DataType FirstLT      Scope           Value
+--------------------------------------------------------------------
+0      $L1             LIT      STR      1            GLOBAL          '../MyLib'
+1      $L2             LIT      STR      58           GLOBAL          'Привет, '
+2      $L3             LIT      STR      60           GLOBAL          'BAS-2026!'
+3      $L4             LIT      SHORT    77           GLOBAL          0
+4      $L5             LIT      SHORT    83           GLOBAL          1
+5      $L6             LIT      SHORT    85           GLOBAL          100
+6      $L7             LIT      SHORT    90           GLOBAL          500
+7      str_len         FUNC     SHORT    6            GLOBAL          -
+8      str_concat      FUNC     STR      14           GLOBAL          -
+9      char_at         FUNC     CHAR     24           GLOBAL          -
+10     rand_range      FUNC     SHORT    34           GLOBAL          -
+11     pause_ms        FUNC     SHORT    44           GLOBAL          -
+12     msg             VAR      STR      52           MAIN            -
+
+--- FUNCTION METADATA DUMP ---
+FUNCTION NAME                    | PARAMS COUNT | PARAM TYPES
+---------------------------------+--------------+----------------------------
+str_len                          |            1 | STRING
+str_concat                       |            2 | STRING, STRING
+char_at                          |            2 | STRING, INT
+rand_range                       |            2 | INT, INT
+pause_ms                         |            1 | INT
+---------------------------------+--------------+----------------------------
+
+=== СИНТАКСИЧЕСКИЙ АНАЛИЗ (MFST) ===
+0   : S->Il;              Il;:tfi(t);:tfi(t,t);:tfi     S$                  
+0   : SAVESTATE:          1
+0   :                     Il;:tfi(t);:tfi(t,t);:tfi     Il;$                
+1   :                     l;:tfi(t);:tfi(t,t);:tfi(     l;$                 
+2   :                     ;:tfi(t);:tfi(t,t);:tfi(t     ;$                  
+3   :                     :tfi(t);:tfi(t,t);:tfi(t,     $                   
+4   : TS_NOK/NS_NORULECHAIN
+4   : RESSTATE            
+4   :                     Il;:tfi(t);:tfi(t,t);:tfi     S$                  
+5   : S->Il;S             Il;:tfi(t);:tfi(t,t);:tfi     S$                  
+5   : SAVESTATE:          1
+5   :                     Il;:tfi(t);:tfi(t,t);:tfi     Il;S$               
+6   :                     l;:tfi(t);:tfi(t,t);:tfi(     l;S$                
+7   :                     ;:tfi(t);:tfi(t,t);:tfi(t     ;S$                 
+8   :                     :tfi(t);:tfi(t,t);:tfi(t,     S$                  
+9   : S->:tfi();          :tfi(t);:tfi(t,t);:tfi(t,     S$                  
+9   : SAVESTATE:          2
+9   :                     :tfi(t);:tfi(t,t);:tfi(t,     :tfi();$            
+10  :                     tfi(t);:tfi(t,t);:tfi(t,t     tfi();$             
+11  :                     fi(t);:tfi(t,t);:tfi(t,t)     fi();$              
+12  :                     i(t);:tfi(t,t);:tfi(t,t);     i();$               
+13  :                     (t);:tfi(t,t);:tfi(t,t);:     ();$                
+14  :                     t);:tfi(t,t);:tfi(t,t);:t     );$                 
+15  : TS_NOK/NS_NORULECHAIN
+15  : RESSTATE            
+15  :                     :tfi(t);:tfi(t,t);:tfi(t,     S$                  
+16  : S->:tfi();S         :tfi(t);:tfi(t,t);:tfi(t,     S$                  
+16  : SAVESTATE:          2
+16  :                     :tfi(t);:tfi(t,t);:tfi(t,     :tfi();S$           
+17  :                     tfi(t);:tfi(t,t);:tfi(t,t     tfi();S$            
+18  :                     fi(t);:tfi(t,t);:tfi(t,t)     fi();S$             
+19  :                     i(t);:tfi(t,t);:tfi(t,t);     i();S$              
+20  :                     (t);:tfi(t,t);:tfi(t,t);:     ();S$               
+21  :                     t);:tfi(t,t);:tfi(t,t);:t     );S$                
+22  : TS_NOK/NS_NORULECHAIN
+22  : RESSTATE            
+22  :                     :tfi(t);:tfi(t,t);:tfi(t,     S$                  
+23  : S->:tfi(P);         :tfi(t);:tfi(t,t);:tfi(t,     S$                  
+23  : SAVESTATE:          2
+23  :                     :tfi(t);:tfi(t,t);:tfi(t,     :tfi(P);$           
+24  :                     tfi(t);:tfi(t,t);:tfi(t,t     tfi(P);$            
+25  :                     fi(t);:tfi(t,t);:tfi(t,t)     fi(P);$             
+26  :                     i(t);:tfi(t,t);:tfi(t,t);     i(P);$              
+27  :                     (t);:tfi(t,t);:tfi(t,t);:     (P);$               
+28  :                     t);:tfi(t,t);:tfi(t,t);:t     P);$                
+29  : P->t                t);:tfi(t,t);:tfi(t,t);:t     P);$                
+29  : SAVESTATE:          3
+29  :                     t);:tfi(t,t);:tfi(t,t);:t     t);$                
+30  :                     );:tfi(t,t);:tfi(t,t);:tf     );$                 
+31  :                     ;:tfi(t,t);:tfi(t,t);:tfi     ;$                  
+32  :                     :tfi(t,t);:tfi(t,t);:tfi(     $                   
+33  : TS_NOK/NS_NORULECHAIN
+33  : RESSTATE            
+33  :                     t);:tfi(t,t);:tfi(t,t);:t     P);$                
+34  : P->t,P              t);:tfi(t,t);:tfi(t,t);:t     P);$                
+34  : SAVESTATE:          3
+34  :                     t);:tfi(t,t);:tfi(t,t);:t     t,P);$              
+35  :                     );:tfi(t,t);:tfi(t,t);:tf     ,P);$               
+36  : TS_NOK/NS_NORULECHAIN
+36  : RESSTATE            
+36  :                     t);:tfi(t,t);:tfi(t,t);:t     P);$                
+37  : TNS_NORULECHAIN/NS_NORULE
+37  : RESSTATE            
+37  :                     :tfi(t);:tfi(t,t);:tfi(t,     S$                  
+38  : S->:tfi(P);S        :tfi(t);:tfi(t,t);:tfi(t,     S$                  
+38  : SAVESTATE:          2
+38  :                     :tfi(t);:tfi(t,t);:tfi(t,     :tfi(P);S$          
+39  :                     tfi(t);:tfi(t,t);:tfi(t,t     tfi(P);S$           
+40  :                     fi(t);:tfi(t,t);:tfi(t,t)     fi(P);S$            
+41  :                     i(t);:tfi(t,t);:tfi(t,t);     i(P);S$             
+42  :                     (t);:tfi(t,t);:tfi(t,t);:     (P);S$              
+43  :                     t);:tfi(t,t);:tfi(t,t);:t     P);S$               
+44  : P->t                t);:tfi(t,t);:tfi(t,t);:t     P);S$               
+44  : SAVESTATE:          3
+44  :                     t);:tfi(t,t);:tfi(t,t);:t     t);S$               
+45  :                     );:tfi(t,t);:tfi(t,t);:tf     );S$                
+46  :                     ;:tfi(t,t);:tfi(t,t);:tfi     ;S$                 
+47  :                     :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+48  : S->:tfi();          :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+48  : SAVESTATE:          4
+48  :                     :tfi(t,t);:tfi(t,t);:tfi(     :tfi();$            
+49  :                     tfi(t,t);:tfi(t,t);:tfi(t     tfi();$             
+50  :                     fi(t,t);:tfi(t,t);:tfi(t,     fi();$              
+51  :                     i(t,t);:tfi(t,t);:tfi(t,t     i();$               
+52  :                     (t,t);:tfi(t,t);:tfi(t,t)     ();$                
+53  :                     t,t);:tfi(t,t);:tfi(t,t);     );$                 
+54  : TS_NOK/NS_NORULECHAIN
+54  : RESSTATE            
+54  :                     :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+55  : S->:tfi();S         :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+55  : SAVESTATE:          4
+55  :                     :tfi(t,t);:tfi(t,t);:tfi(     :tfi();S$           
+56  :                     tfi(t,t);:tfi(t,t);:tfi(t     tfi();S$            
+57  :                     fi(t,t);:tfi(t,t);:tfi(t,     fi();S$             
+58  :                     i(t,t);:tfi(t,t);:tfi(t,t     i();S$              
+59  :                     (t,t);:tfi(t,t);:tfi(t,t)     ();S$               
+60  :                     t,t);:tfi(t,t);:tfi(t,t);     );S$                
+61  : TS_NOK/NS_NORULECHAIN
+61  : RESSTATE            
+61  :                     :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+62  : S->:tfi(P);         :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+62  : SAVESTATE:          4
+62  :                     :tfi(t,t);:tfi(t,t);:tfi(     :tfi(P);$           
+63  :                     tfi(t,t);:tfi(t,t);:tfi(t     tfi(P);$            
+64  :                     fi(t,t);:tfi(t,t);:tfi(t,     fi(P);$             
+65  :                     i(t,t);:tfi(t,t);:tfi(t,t     i(P);$              
+66  :                     (t,t);:tfi(t,t);:tfi(t,t)     (P);$               
+67  :                     t,t);:tfi(t,t);:tfi(t,t);     P);$                
+68  : P->t                t,t);:tfi(t,t);:tfi(t,t);     P);$                
+68  : SAVESTATE:          5
+68  :                     t,t);:tfi(t,t);:tfi(t,t);     t);$                
+69  :                     ,t);:tfi(t,t);:tfi(t,t);:     );$                 
+70  : TS_NOK/NS_NORULECHAIN
+70  : RESSTATE            
+70  :                     t,t);:tfi(t,t);:tfi(t,t);     P);$                
+71  : P->t,P              t,t);:tfi(t,t);:tfi(t,t);     P);$                
+71  : SAVESTATE:          5
+71  :                     t,t);:tfi(t,t);:tfi(t,t);     t,P);$              
+72  :                     ,t);:tfi(t,t);:tfi(t,t);:     ,P);$               
+73  :                     t);:tfi(t,t);:tfi(t,t);:t     P);$                
+74  : P->t                t);:tfi(t,t);:tfi(t,t);:t     P);$                
+74  : SAVESTATE:          6
+74  :                     t);:tfi(t,t);:tfi(t,t);:t     t);$                
+75  :                     );:tfi(t,t);:tfi(t,t);:tf     );$                 
+76  :                     ;:tfi(t,t);:tfi(t,t);:tfi     ;$                  
+77  :                     :tfi(t,t);:tfi(t,t);:tfi(     $                   
+78  : TS_NOK/NS_NORULECHAIN
+78  : RESSTATE            
+78  :                     t);:tfi(t,t);:tfi(t,t);:t     P);$                
+79  : P->t,P              t);:tfi(t,t);:tfi(t,t);:t     P);$                
+79  : SAVESTATE:          6
+79  :                     t);:tfi(t,t);:tfi(t,t);:t     t,P);$              
+80  :                     );:tfi(t,t);:tfi(t,t);:tf     ,P);$               
+81  : TS_NOK/NS_NORULECHAIN
+81  : RESSTATE            
+81  :                     t);:tfi(t,t);:tfi(t,t);:t     P);$                
+82  : TNS_NORULECHAIN/NS_NORULE
+82  : RESSTATE            
+82  :                     t,t);:tfi(t,t);:tfi(t,t);     P);$                
+83  : TNS_NORULECHAIN/NS_NORULE
+83  : RESSTATE            
+83  :                     :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+84  : S->:tfi(P);S        :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+84  : SAVESTATE:          4
+84  :                     :tfi(t,t);:tfi(t,t);:tfi(     :tfi(P);S$          
+85  :                     tfi(t,t);:tfi(t,t);:tfi(t     tfi(P);S$           
+86  :                     fi(t,t);:tfi(t,t);:tfi(t,     fi(P);S$            
+87  :                     i(t,t);:tfi(t,t);:tfi(t,t     i(P);S$             
+88  :                     (t,t);:tfi(t,t);:tfi(t,t)     (P);S$              
+89  :                     t,t);:tfi(t,t);:tfi(t,t);     P);S$               
+90  : P->t                t,t);:tfi(t,t);:tfi(t,t);     P);S$               
+90  : SAVESTATE:          5
+90  :                     t,t);:tfi(t,t);:tfi(t,t);     t);S$               
+91  :                     ,t);:tfi(t,t);:tfi(t,t);:     );S$                
+92  : TS_NOK/NS_NORULECHAIN
+92  : RESSTATE            
+92  :                     t,t);:tfi(t,t);:tfi(t,t);     P);S$               
+93  : P->t,P              t,t);:tfi(t,t);:tfi(t,t);     P);S$               
+93  : SAVESTATE:          5
+93  :                     t,t);:tfi(t,t);:tfi(t,t);     t,P);S$             
+94  :                     ,t);:tfi(t,t);:tfi(t,t);:     ,P);S$              
+95  :                     t);:tfi(t,t);:tfi(t,t);:t     P);S$               
+96  : P->t                t);:tfi(t,t);:tfi(t,t);:t     P);S$               
+96  : SAVESTATE:          6
+96  :                     t);:tfi(t,t);:tfi(t,t);:t     t);S$               
+97  :                     );:tfi(t,t);:tfi(t,t);:tf     );S$                
+98  :                     ;:tfi(t,t);:tfi(t,t);:tfi     ;S$                 
+99  :                     :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+100 : S->:tfi();          :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+100 : SAVESTATE:          7
+100 :                     :tfi(t,t);:tfi(t,t);:tfi(     :tfi();$            
+101 :                     tfi(t,t);:tfi(t,t);:tfi(t     tfi();$             
+102 :                     fi(t,t);:tfi(t,t);:tfi(t)     fi();$              
+103 :                     i(t,t);:tfi(t,t);:tfi(t);     i();$               
+104 :                     (t,t);:tfi(t,t);:tfi(t);m     ();$                
+105 :                     t,t);:tfi(t,t);:tfi(t);m{     );$                 
+106 : TS_NOK/NS_NORULECHAIN
+106 : RESSTATE            
+106 :                     :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+107 : S->:tfi();S         :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+107 : SAVESTATE:          7
+107 :                     :tfi(t,t);:tfi(t,t);:tfi(     :tfi();S$           
+108 :                     tfi(t,t);:tfi(t,t);:tfi(t     tfi();S$            
+109 :                     fi(t,t);:tfi(t,t);:tfi(t)     fi();S$             
+110 :                     i(t,t);:tfi(t,t);:tfi(t);     i();S$              
+111 :                     (t,t);:tfi(t,t);:tfi(t);m     ();S$               
+112 :                     t,t);:tfi(t,t);:tfi(t);m{     );S$                
+113 : TS_NOK/NS_NORULECHAIN
+113 : RESSTATE            
+113 :                     :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+114 : S->:tfi(P);         :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+114 : SAVESTATE:          7
+114 :                     :tfi(t,t);:tfi(t,t);:tfi(     :tfi(P);$           
+115 :                     tfi(t,t);:tfi(t,t);:tfi(t     tfi(P);$            
+116 :                     fi(t,t);:tfi(t,t);:tfi(t)     fi(P);$             
+117 :                     i(t,t);:tfi(t,t);:tfi(t);     i(P);$              
+118 :                     (t,t);:tfi(t,t);:tfi(t);m     (P);$               
+119 :                     t,t);:tfi(t,t);:tfi(t);m{     P);$                
+120 : P->t                t,t);:tfi(t,t);:tfi(t);m{     P);$                
+120 : SAVESTATE:          8
+120 :                     t,t);:tfi(t,t);:tfi(t);m{     t);$                
+121 :                     ,t);:tfi(t,t);:tfi(t);m{t     );$                 
+122 : TS_NOK/NS_NORULECHAIN
+122 : RESSTATE            
+122 :                     t,t);:tfi(t,t);:tfi(t);m{     P);$                
+123 : P->t,P              t,t);:tfi(t,t);:tfi(t);m{     P);$                
+123 : SAVESTATE:          8
+123 :                     t,t);:tfi(t,t);:tfi(t);m{     t,P);$              
+124 :                     ,t);:tfi(t,t);:tfi(t);m{t     ,P);$               
+125 :                     t);:tfi(t,t);:tfi(t);m{ti     P);$                
+126 : P->t                t);:tfi(t,t);:tfi(t);m{ti     P);$                
+126 : SAVESTATE:          9
+126 :                     t);:tfi(t,t);:tfi(t);m{ti     t);$                
+127 :                     );:tfi(t,t);:tfi(t);m{ti;     );$                 
+128 :                     ;:tfi(t,t);:tfi(t);m{ti;i     ;$                  
+129 :                     :tfi(t,t);:tfi(t);m{ti;i=     $                   
+130 : TS_NOK/NS_NORULECHAIN
+130 : RESSTATE            
+130 :                     t);:tfi(t,t);:tfi(t);m{ti     P);$                
+131 : P->t,P              t);:tfi(t,t);:tfi(t);m{ti     P);$                
+131 : SAVESTATE:          9
+131 :                     t);:tfi(t,t);:tfi(t);m{ti     t,P);$              
+132 :                     );:tfi(t,t);:tfi(t);m{ti;     ,P);$               
+133 : TS_NOK/NS_NORULECHAIN
+133 : RESSTATE            
+133 :                     t);:tfi(t,t);:tfi(t);m{ti     P);$                
+134 : TNS_NORULECHAIN/NS_NORULE
+134 : RESSTATE            
+134 :                     t,t);:tfi(t,t);:tfi(t);m{     P);$                
+135 : TNS_NORULECHAIN/NS_NORULE
+135 : RESSTATE            
+135 :                     :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+136 : S->:tfi(P);S        :tfi(t,t);:tfi(t,t);:tfi(     S$                  
+136 : SAVESTATE:          7
+136 :                     :tfi(t,t);:tfi(t,t);:tfi(     :tfi(P);S$          
+137 :                     tfi(t,t);:tfi(t,t);:tfi(t     tfi(P);S$           
+138 :                     fi(t,t);:tfi(t,t);:tfi(t)     fi(P);S$            
+139 :                     i(t,t);:tfi(t,t);:tfi(t);     i(P);S$             
+140 :                     (t,t);:tfi(t,t);:tfi(t);m     (P);S$              
+141 :                     t,t);:tfi(t,t);:tfi(t);m{     P);S$               
+142 : P->t                t,t);:tfi(t,t);:tfi(t);m{     P);S$               
+142 : SAVESTATE:          8
+142 :                     t,t);:tfi(t,t);:tfi(t);m{     t);S$               
+143 :                     ,t);:tfi(t,t);:tfi(t);m{t     );S$                
+144 : TS_NOK/NS_NORULECHAIN
+144 : RESSTATE            
+144 :                     t,t);:tfi(t,t);:tfi(t);m{     P);S$               
+145 : P->t,P              t,t);:tfi(t,t);:tfi(t);m{     P);S$               
+145 : SAVESTATE:          8
+145 :                     t,t);:tfi(t,t);:tfi(t);m{     t,P);S$             
+146 :                     ,t);:tfi(t,t);:tfi(t);m{t     ,P);S$              
+147 :                     t);:tfi(t,t);:tfi(t);m{ti     P);S$               
+148 : P->t                t);:tfi(t,t);:tfi(t);m{ti     P);S$               
+148 : SAVESTATE:          9
+148 :                     t);:tfi(t,t);:tfi(t);m{ti     t);S$               
+149 :                     );:tfi(t,t);:tfi(t);m{ti;     );S$                
+150 :                     ;:tfi(t,t);:tfi(t);m{ti;i     ;S$                 
+151 :                     :tfi(t,t);:tfi(t);m{ti;i=     S$                  
+152 : S->:tfi();          :tfi(t,t);:tfi(t);m{ti;i=     S$                  
+152 : SAVESTATE:          10
+152 :                     :tfi(t,t);:tfi(t);m{ti;i=     :tfi();$            
+153 :                     tfi(t,t);:tfi(t);m{ti;i=i     tfi();$             
+154 :                     fi(t,t);:tfi(t);m{ti;i=i(     fi();$              
+155 :                     i(t,t);:tfi(t);m{ti;i=i(l     i();$               
+156 :                     (t,t);:tfi(t);m{ti;i=i(l,     ();$                
+157 :                     t,t);:tfi(t);m{ti;i=i(l,l     );$                 
+158 : TS_NOK/NS_NORULECHAIN
+158 : RESSTATE            
+158 :                     :tfi(t,t);:tfi(t);m{ti;i=     S$                  
+159 : S->:tfi();S         :tfi(t,t);:tfi(t);m{ti;i=     S$                  
+159 : SAVESTATE:          10
+159 :                     :tfi(t,t);:tfi(t);m{ti;i=     :tfi();S$           
+160 :                     tfi(t,t);:tfi(t);m{ti;i=i     tfi();S$            
+161 :                     fi(t,t);:tfi(t);m{ti;i=i(     fi();S$             
+162 :                     i(t,t);:tfi(t);m{ti;i=i(l     i();S$              
+163 :                     (t,t);:tfi(t);m{ti;i=i(l,     ();S$               
+164 :                     t,t);:tfi(t);m{ti;i=i(l,l     );S$                
+165 : TS_NOK/NS_NORULECHAIN
+165 : RESSTATE            
+165 :                     :tfi(t,t);:tfi(t);m{ti;i=     S$                  
+166 : S->:tfi(P);         :tfi(t,t);:tfi(t);m{ti;i=     S$                  
+166 : SAVESTATE:          10
+166 :                     :tfi(t,t);:tfi(t);m{ti;i=     :tfi(P);$           
+167 :                     tfi(t,t);:tfi(t);m{ti;i=i     tfi(P);$            
+168 :                     fi(t,t);:tfi(t);m{ti;i=i(     fi(P);$             
+169 :                     i(t,t);:tfi(t);m{ti;i=i(l     i(P);$              
+170 :                     (t,t);:tfi(t);m{ti;i=i(l,     (P);$               
+171 :                     t,t);:tfi(t);m{ti;i=i(l,l     P);$                
+172 : P->t                t,t);:tfi(t);m{ti;i=i(l,l     P);$                
+172 : SAVESTATE:          11
+172 :                     t,t);:tfi(t);m{ti;i=i(l,l     t);$                
+173 :                     ,t);:tfi(t);m{ti;i=i(l,l)     );$                 
+174 : TS_NOK/NS_NORULECHAIN
+174 : RESSTATE            
+174 :                     t,t);:tfi(t);m{ti;i=i(l,l     P);$                
+175 : P->t,P              t,t);:tfi(t);m{ti;i=i(l,l     P);$                
+175 : SAVESTATE:          11
+175 :                     t,t);:tfi(t);m{ti;i=i(l,l     t,P);$              
+176 :                     ,t);:tfi(t);m{ti;i=i(l,l)     ,P);$               
+177 :                     t);:tfi(t);m{ti;i=i(l,l);     P);$                
+178 : P->t                t);:tfi(t);m{ti;i=i(l,l);     P);$                
+178 : SAVESTATE:          12
+178 :                     t);:tfi(t);m{ti;i=i(l,l);     t);$                
+179 :                     );:tfi(t);m{ti;i=i(l,l);p     );$                 
+180 :                     ;:tfi(t);m{ti;i=i(l,l);pi     ;$                  
+181 :                     :tfi(t);m{ti;i=i(l,l);pi;     $                   
+182 : TS_NOK/NS_NORULECHAIN
+182 : RESSTATE            
+182 :                     t);:tfi(t);m{ti;i=i(l,l);     P);$                
+183 : P->t,P              t);:tfi(t);m{ti;i=i(l,l);     P);$                
+183 : SAVESTATE:          12
+183 :                     t);:tfi(t);m{ti;i=i(l,l);     t,P);$              
+184 :                     );:tfi(t);m{ti;i=i(l,l);p     ,P);$               
+185 : TS_NOK/NS_NORULECHAIN
+185 : RESSTATE            
+185 :                     t);:tfi(t);m{ti;i=i(l,l);     P);$                
+186 : TNS_NORULECHAIN/NS_NORULE
+186 : RESSTATE            
+186 :                     t,t);:tfi(t);m{ti;i=i(l,l     P);$                
+187 : TNS_NORULECHAIN/NS_NORULE
+187 : RESSTATE            
+187 :                     :tfi(t,t);:tfi(t);m{ti;i=     S$                  
+188 : S->:tfi(P);S        :tfi(t,t);:tfi(t);m{ti;i=     S$                  
+188 : SAVESTATE:          10
+188 :                     :tfi(t,t);:tfi(t);m{ti;i=     :tfi(P);S$          
+189 :                     tfi(t,t);:tfi(t);m{ti;i=i     tfi(P);S$           
+190 :                     fi(t,t);:tfi(t);m{ti;i=i(     fi(P);S$            
+191 :                     i(t,t);:tfi(t);m{ti;i=i(l     i(P);S$             
+192 :                     (t,t);:tfi(t);m{ti;i=i(l,     (P);S$              
+193 :                     t,t);:tfi(t);m{ti;i=i(l,l     P);S$               
+194 : P->t                t,t);:tfi(t);m{ti;i=i(l,l     P);S$               
+194 : SAVESTATE:          11
+194 :                     t,t);:tfi(t);m{ti;i=i(l,l     t);S$               
+195 :                     ,t);:tfi(t);m{ti;i=i(l,l)     );S$                
+196 : TS_NOK/NS_NORULECHAIN
+196 : RESSTATE            
+196 :                     t,t);:tfi(t);m{ti;i=i(l,l     P);S$               
+197 : P->t,P              t,t);:tfi(t);m{ti;i=i(l,l     P);S$               
+197 : SAVESTATE:          11
+197 :                     t,t);:tfi(t);m{ti;i=i(l,l     t,P);S$             
+198 :                     ,t);:tfi(t);m{ti;i=i(l,l)     ,P);S$              
+199 :                     t);:tfi(t);m{ti;i=i(l,l);     P);S$               
+200 : P->t                t);:tfi(t);m{ti;i=i(l,l);     P);S$               
+200 : SAVESTATE:          12
+200 :                     t);:tfi(t);m{ti;i=i(l,l);     t);S$               
+201 :                     );:tfi(t);m{ti;i=i(l,l);p     );S$                
+202 :                     ;:tfi(t);m{ti;i=i(l,l);pi     ;S$                 
+203 :                     :tfi(t);m{ti;i=i(l,l);pi;     S$                  
+204 : S->:tfi();          :tfi(t);m{ti;i=i(l,l);pi;     S$                  
+204 : SAVESTATE:          13
+204 :                     :tfi(t);m{ti;i=i(l,l);pi;     :tfi();$            
+205 :                     tfi(t);m{ti;i=i(l,l);pi;p     tfi();$             
+206 :                     fi(t);m{ti;i=i(l,l);pi;pi     fi();$              
+207 :                     i(t);m{ti;i=i(l,l);pi;pi(     i();$               
+208 :                     (t);m{ti;i=i(l,l);pi;pi(i     ();$                
+209 :                     t);m{ti;i=i(l,l);pi;pi(i)     );$                 
+210 : TS_NOK/NS_NORULECHAIN
+210 : RESSTATE            
+210 :                     :tfi(t);m{ti;i=i(l,l);pi;     S$                  
+211 : S->:tfi();S         :tfi(t);m{ti;i=i(l,l);pi;     S$                  
+211 : SAVESTATE:          13
+211 :                     :tfi(t);m{ti;i=i(l,l);pi;     :tfi();S$           
+212 :                     tfi(t);m{ti;i=i(l,l);pi;p     tfi();S$            
+213 :                     fi(t);m{ti;i=i(l,l);pi;pi     fi();S$             
+214 :                     i(t);m{ti;i=i(l,l);pi;pi(     i();S$              
+215 :                     (t);m{ti;i=i(l,l);pi;pi(i     ();S$               
+216 :                     t);m{ti;i=i(l,l);pi;pi(i)     );S$                
+217 : TS_NOK/NS_NORULECHAIN
+217 : RESSTATE            
+217 :                     :tfi(t);m{ti;i=i(l,l);pi;     S$                  
+218 : S->:tfi(P);         :tfi(t);m{ti;i=i(l,l);pi;     S$                  
+218 : SAVESTATE:          13
+218 :                     :tfi(t);m{ti;i=i(l,l);pi;     :tfi(P);$           
+219 :                     tfi(t);m{ti;i=i(l,l);pi;p     tfi(P);$            
+220 :                     fi(t);m{ti;i=i(l,l);pi;pi     fi(P);$             
+221 :                     i(t);m{ti;i=i(l,l);pi;pi(     i(P);$              
+222 :                     (t);m{ti;i=i(l,l);pi;pi(i     (P);$               
+223 :                     t);m{ti;i=i(l,l);pi;pi(i)     P);$                
+224 : P->t                t);m{ti;i=i(l,l);pi;pi(i)     P);$                
+224 : SAVESTATE:          14
+224 :                     t);m{ti;i=i(l,l);pi;pi(i)     t);$                
+225 :                     );m{ti;i=i(l,l);pi;pi(i);     );$                 
+226 :                     ;m{ti;i=i(l,l);pi;pi(i);p     ;$                  
+227 :                     m{ti;i=i(l,l);pi;pi(i);pi     $                   
+228 : TS_NOK/NS_NORULECHAIN
+228 : RESSTATE            
+228 :                     t);m{ti;i=i(l,l);pi;pi(i)     P);$                
+229 : P->t,P              t);m{ti;i=i(l,l);pi;pi(i)     P);$                
+229 : SAVESTATE:          14
+229 :                     t);m{ti;i=i(l,l);pi;pi(i)     t,P);$              
+230 :                     );m{ti;i=i(l,l);pi;pi(i);     ,P);$               
+231 : TS_NOK/NS_NORULECHAIN
+231 : RESSTATE            
+231 :                     t);m{ti;i=i(l,l);pi;pi(i)     P);$                
+232 : TNS_NORULECHAIN/NS_NORULE
+232 : RESSTATE            
+232 :                     :tfi(t);m{ti;i=i(l,l);pi;     S$                  
+233 : S->:tfi(P);S        :tfi(t);m{ti;i=i(l,l);pi;     S$                  
+233 : SAVESTATE:          13
+233 :                     :tfi(t);m{ti;i=i(l,l);pi;     :tfi(P);S$          
+234 :                     tfi(t);m{ti;i=i(l,l);pi;p     tfi(P);S$           
+235 :                     fi(t);m{ti;i=i(l,l);pi;pi     fi(P);S$            
+236 :                     i(t);m{ti;i=i(l,l);pi;pi(     i(P);S$             
+237 :                     (t);m{ti;i=i(l,l);pi;pi(i     (P);S$              
+238 :                     t);m{ti;i=i(l,l);pi;pi(i)     P);S$               
+239 : P->t                t);m{ti;i=i(l,l);pi;pi(i)     P);S$               
+239 : SAVESTATE:          14
+239 :                     t);m{ti;i=i(l,l);pi;pi(i)     t);S$               
+240 :                     );m{ti;i=i(l,l);pi;pi(i);     );S$                
+241 :                     ;m{ti;i=i(l,l);pi;pi(i);p     ;S$                 
+242 :                     m{ti;i=i(l,l);pi;pi(i);pi     S$                  
+243 : S->m{N};            m{ti;i=i(l,l);pi;pi(i);pi     S$                  
+243 : SAVESTATE:          15
+243 :                     m{ti;i=i(l,l);pi;pi(i);pi     m{N};$              
+244 :                     {ti;i=i(l,l);pi;pi(i);pi(     {N};$               
+245 :                     ti;i=i(l,l);pi;pi(i);pi(i     N};$                
+246 : N->ti;              ti;i=i(l,l);pi;pi(i);pi(i     N};$                
+246 : SAVESTATE:          16
+246 :                     ti;i=i(l,l);pi;pi(i);pi(i     ti;};$              
+247 :                     i;i=i(l,l);pi;pi(i);pi(i,     i;};$               
+248 :                     ;i=i(l,l);pi;pi(i);pi(i,l     ;};$                
+249 :                     i=i(l,l);pi;pi(i);pi(i,l)     };$                 
+250 : TS_NOK/NS_NORULECHAIN
+250 : RESSTATE            
+250 :                     ti;i=i(l,l);pi;pi(i);pi(i     N};$                
+251 : N->ti;N             ti;i=i(l,l);pi;pi(i);pi(i     N};$                
+251 : SAVESTATE:          16
+251 :                     ti;i=i(l,l);pi;pi(i);pi(i     ti;N};$             
+252 :                     i;i=i(l,l);pi;pi(i);pi(i,     i;N};$              
+253 :                     ;i=i(l,l);pi;pi(i);pi(i,l     ;N};$               
+254 :                     i=i(l,l);pi;pi(i);pi(i,l)     N};$                
+255 : N->i=E;             i=i(l,l);pi;pi(i);pi(i,l)     N};$                
+255 : SAVESTATE:          17
+255 :                     i=i(l,l);pi;pi(i);pi(i,l)     i=E;};$             
+256 :                     =i(l,l);pi;pi(i);pi(i,l);     =E;};$              
+257 :                     i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+258 : E->i()              i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+258 : SAVESTATE:          18
+258 :                     i(l,l);pi;pi(i);pi(i,l);p     i();};$             
+259 :                     (l,l);pi;pi(i);pi(i,l);pi     ();};$              
+260 :                     l,l);pi;pi(i);pi(i,l);pi(     );};$               
+261 : TS_NOK/NS_NORULECHAIN
+261 : RESSTATE            
+261 :                     i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+262 : E->i()M             i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+262 : SAVESTATE:          18
+262 :                     i(l,l);pi;pi(i);pi(i,l);p     i()M;};$            
+263 :                     (l,l);pi;pi(i);pi(i,l);pi     ()M;};$             
+264 :                     l,l);pi;pi(i);pi(i,l);pi(     )M;};$              
+265 : TS_NOK/NS_NORULECHAIN
+265 : RESSTATE            
+265 :                     i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+266 : E->i(W)             i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+266 : SAVESTATE:          18
+266 :                     i(l,l);pi;pi(i);pi(i,l);p     i(W);};$            
+267 :                     (l,l);pi;pi(i);pi(i,l);pi     (W);};$             
+268 :                     l,l);pi;pi(i);pi(i,l);pi(     W);};$              
+269 : W->l                l,l);pi;pi(i);pi(i,l);pi(     W);};$              
+269 : SAVESTATE:          19
+269 :                     l,l);pi;pi(i);pi(i,l);pi(     l);};$              
+270 :                     ,l);pi;pi(i);pi(i,l);pi(l     );};$               
+271 : TS_NOK/NS_NORULECHAIN
+271 : RESSTATE            
+271 :                     l,l);pi;pi(i);pi(i,l);pi(     W);};$              
+272 : W->lM               l,l);pi;pi(i);pi(i,l);pi(     W);};$              
+272 : SAVESTATE:          19
+272 :                     l,l);pi;pi(i);pi(i,l);pi(     lM);};$             
+273 :                     ,l);pi;pi(i);pi(i,l);pi(l     M);};$              
+274 : TNS_NORULECHAIN/NS_NORULE
+274 : RESSTATE            
+274 :                     l,l);pi;pi(i);pi(i,l);pi(     W);};$              
+275 : W->l,W              l,l);pi;pi(i);pi(i,l);pi(     W);};$              
+275 : SAVESTATE:          19
+275 :                     l,l);pi;pi(i);pi(i,l);pi(     l,W);};$            
+276 :                     ,l);pi;pi(i);pi(i,l);pi(l     ,W);};$             
+277 :                     l);pi;pi(i);pi(i,l);pi(l,     W);};$              
+278 : W->l                l);pi;pi(i);pi(i,l);pi(l,     W);};$              
+278 : SAVESTATE:          20
+278 :                     l);pi;pi(i);pi(i,l);pi(l,     l);};$              
+279 :                     );pi;pi(i);pi(i,l);pi(l,l     );};$               
+280 :                     ;pi;pi(i);pi(i,l);pi(l,l)     ;};$                
+281 :                     pi;pi(i);pi(i,l);pi(l,l);     };$                 
+282 : TS_NOK/NS_NORULECHAIN
+282 : RESSTATE            
+282 :                     l);pi;pi(i);pi(i,l);pi(l,     W);};$              
+283 : W->lM               l);pi;pi(i);pi(i,l);pi(l,     W);};$              
+283 : SAVESTATE:          20
+283 :                     l);pi;pi(i);pi(i,l);pi(l,     lM);};$             
+284 :                     );pi;pi(i);pi(i,l);pi(l,l     M);};$              
+285 : TNS_NORULECHAIN/NS_NORULE
+285 : RESSTATE            
+285 :                     l);pi;pi(i);pi(i,l);pi(l,     W);};$              
+286 : W->l,W              l);pi;pi(i);pi(i,l);pi(l,     W);};$              
+286 : SAVESTATE:          20
+286 :                     l);pi;pi(i);pi(i,l);pi(l,     l,W);};$            
+287 :                     );pi;pi(i);pi(i,l);pi(l,l     ,W);};$             
+288 : TS_NOK/NS_NORULECHAIN
+288 : RESSTATE            
+288 :                     l);pi;pi(i);pi(i,l);pi(l,     W);};$              
+289 : W->lM,W             l);pi;pi(i);pi(i,l);pi(l,     W);};$              
+289 : SAVESTATE:          20
+289 :                     l);pi;pi(i);pi(i,l);pi(l,     lM,W);};$           
+290 :                     );pi;pi(i);pi(i,l);pi(l,l     M,W);};$            
+291 : TNS_NORULECHAIN/NS_NORULE
+291 : RESSTATE            
+291 :                     l);pi;pi(i);pi(i,l);pi(l,     W);};$              
+292 : TNS_NORULECHAIN/NS_NORULE
+292 : RESSTATE            
+292 :                     l,l);pi;pi(i);pi(i,l);pi(     W);};$              
+293 : W->lM,W             l,l);pi;pi(i);pi(i,l);pi(     W);};$              
+293 : SAVESTATE:          19
+293 :                     l,l);pi;pi(i);pi(i,l);pi(     lM,W);};$           
+294 :                     ,l);pi;pi(i);pi(i,l);pi(l     M,W);};$            
+295 : TNS_NORULECHAIN/NS_NORULE
+295 : RESSTATE            
+295 :                     l,l);pi;pi(i);pi(i,l);pi(     W);};$              
+296 : TNS_NORULECHAIN/NS_NORULE
+296 : RESSTATE            
+296 :                     i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+297 : E->i(W)M            i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+297 : SAVESTATE:          18
+297 :                     i(l,l);pi;pi(i);pi(i,l);p     i(W)M;};$           
+298 :                     (l,l);pi;pi(i);pi(i,l);pi     (W)M;};$            
+299 :                     l,l);pi;pi(i);pi(i,l);pi(     W)M;};$             
+300 : W->l                l,l);pi;pi(i);pi(i,l);pi(     W)M;};$             
+300 : SAVESTATE:          19
+300 :                     l,l);pi;pi(i);pi(i,l);pi(     l)M;};$             
+301 :                     ,l);pi;pi(i);pi(i,l);pi(l     )M;};$              
+302 : TS_NOK/NS_NORULECHAIN
+302 : RESSTATE            
+302 :                     l,l);pi;pi(i);pi(i,l);pi(     W)M;};$             
+303 : W->lM               l,l);pi;pi(i);pi(i,l);pi(     W)M;};$             
+303 : SAVESTATE:          19
+303 :                     l,l);pi;pi(i);pi(i,l);pi(     lM)M;};$            
+304 :                     ,l);pi;pi(i);pi(i,l);pi(l     M)M;};$             
+305 : TNS_NORULECHAIN/NS_NORULE
+305 : RESSTATE            
+305 :                     l,l);pi;pi(i);pi(i,l);pi(     W)M;};$             
+306 : W->l,W              l,l);pi;pi(i);pi(i,l);pi(     W)M;};$             
+306 : SAVESTATE:          19
+306 :                     l,l);pi;pi(i);pi(i,l);pi(     l,W)M;};$           
+307 :                     ,l);pi;pi(i);pi(i,l);pi(l     ,W)M;};$            
+308 :                     l);pi;pi(i);pi(i,l);pi(l,     W)M;};$             
+309 : W->l                l);pi;pi(i);pi(i,l);pi(l,     W)M;};$             
+309 : SAVESTATE:          20
+309 :                     l);pi;pi(i);pi(i,l);pi(l,     l)M;};$             
+310 :                     );pi;pi(i);pi(i,l);pi(l,l     )M;};$              
+311 :                     ;pi;pi(i);pi(i,l);pi(l,l)     M;};$               
+312 : TNS_NORULECHAIN/NS_NORULE
+312 : RESSTATE            
+312 :                     l);pi;pi(i);pi(i,l);pi(l,     W)M;};$             
+313 : W->lM               l);pi;pi(i);pi(i,l);pi(l,     W)M;};$             
+313 : SAVESTATE:          20
+313 :                     l);pi;pi(i);pi(i,l);pi(l,     lM)M;};$            
+314 :                     );pi;pi(i);pi(i,l);pi(l,l     M)M;};$             
+315 : TNS_NORULECHAIN/NS_NORULE
+315 : RESSTATE            
+315 :                     l);pi;pi(i);pi(i,l);pi(l,     W)M;};$             
+316 : W->l,W              l);pi;pi(i);pi(i,l);pi(l,     W)M;};$             
+316 : SAVESTATE:          20
+316 :                     l);pi;pi(i);pi(i,l);pi(l,     l,W)M;};$           
+317 :                     );pi;pi(i);pi(i,l);pi(l,l     ,W)M;};$            
+318 : TS_NOK/NS_NORULECHAIN
+318 : RESSTATE            
+318 :                     l);pi;pi(i);pi(i,l);pi(l,     W)M;};$             
+319 : W->lM,W             l);pi;pi(i);pi(i,l);pi(l,     W)M;};$             
+319 : SAVESTATE:          20
+319 :                     l);pi;pi(i);pi(i,l);pi(l,     lM,W)M;};$          
+320 :                     );pi;pi(i);pi(i,l);pi(l,l     M,W)M;};$           
+321 : TNS_NORULECHAIN/NS_NORULE
+321 : RESSTATE            
+321 :                     l);pi;pi(i);pi(i,l);pi(l,     W)M;};$             
+322 : TNS_NORULECHAIN/NS_NORULE
+322 : RESSTATE            
+322 :                     l,l);pi;pi(i);pi(i,l);pi(     W)M;};$             
+323 : W->lM,W             l,l);pi;pi(i);pi(i,l);pi(     W)M;};$             
+323 : SAVESTATE:          19
+323 :                     l,l);pi;pi(i);pi(i,l);pi(     lM,W)M;};$          
+324 :                     ,l);pi;pi(i);pi(i,l);pi(l     M,W)M;};$           
+325 : TNS_NORULECHAIN/NS_NORULE
+325 : RESSTATE            
+325 :                     l,l);pi;pi(i);pi(i,l);pi(     W)M;};$             
+326 : TNS_NORULECHAIN/NS_NORULE
+326 : RESSTATE            
+326 :                     i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+327 : E->i                i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+327 : SAVESTATE:          18
+327 :                     i(l,l);pi;pi(i);pi(i,l);p     i;};$               
+328 :                     (l,l);pi;pi(i);pi(i,l);pi     ;};$                
+329 : TS_NOK/NS_NORULECHAIN
+329 : RESSTATE            
+329 :                     i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+330 : E->iM               i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+330 : SAVESTATE:          18
+330 :                     i(l,l);pi;pi(i);pi(i,l);p     iM;};$              
+331 :                     (l,l);pi;pi(i);pi(i,l);pi     M;};$               
+332 : TNS_NORULECHAIN/NS_NORULE
+332 : RESSTATE            
+332 :                     i(l,l);pi;pi(i);pi(i,l);p     E;};$               
+333 : TNS_NORULECHAIN/NS_NORULE
+333 : RESSTATE            
+333 :                     i=i(l,l);pi;pi(i);pi(i,l)     N};$                
+334 : N->i=E;N            i=i(l,l);pi;pi(i);pi(i,l)     N};$                
+334 : SAVESTATE:          17
+334 :                     i=i(l,l);pi;pi(i);pi(i,l)     i=E;N};$            
+335 :                     =i(l,l);pi;pi(i);pi(i,l);     =E;N};$             
+336 :                     i(l,l);pi;pi(i);pi(i,l);p     E;N};$              
+337 : E->i()              i(l,l);pi;pi(i);pi(i,l);p     E;N};$              
+337 : SAVESTATE:          18
+337 :                     i(l,l);pi;pi(i);pi(i,l);p     i();N};$            
+338 :                     (l,l);pi;pi(i);pi(i,l);pi     ();N};$             
+339 :                     l,l);pi;pi(i);pi(i,l);pi(     );N};$              
+340 : TS_NOK/NS_NORULECHAIN
+340 : RESSTATE            
+340 :                     i(l,l);pi;pi(i);pi(i,l);p     E;N};$              
+341 : E->i()M             i(l,l);pi;pi(i);pi(i,l);p     E;N};$              
+341 : SAVESTATE:          18
+341 :                     i(l,l);pi;pi(i);pi(i,l);p     i()M;N};$           
+342 :                     (l,l);pi;pi(i);pi(i,l);pi     ()M;N};$            
+343 :                     l,l);pi;pi(i);pi(i,l);pi(     )M;N};$             
+344 : TS_NOK/NS_NORULECHAIN
+344 : RESSTATE            
+344 :                     i(l,l);pi;pi(i);pi(i,l);p     E;N};$              
+345 : E->i(W)             i(l,l);pi;pi(i);pi(i,l);p     E;N};$              
+345 : SAVESTATE:          18
+345 :                     i(l,l);pi;pi(i);pi(i,l);p     i(W);N};$           
+346 :                     (l,l);pi;pi(i);pi(i,l);pi     (W);N};$            
+347 :                     l,l);pi;pi(i);pi(i,l);pi(     W);N};$             
+348 : W->l                l,l);pi;pi(i);pi(i,l);pi(     W);N};$             
+348 : SAVESTATE:          19
+348 :                     l,l);pi;pi(i);pi(i,l);pi(     l);N};$             
+349 :                     ,l);pi;pi(i);pi(i,l);pi(l     );N};$              
+350 : TS_NOK/NS_NORULECHAIN
+350 : RESSTATE            
+350 :                     l,l);pi;pi(i);pi(i,l);pi(     W);N};$             
+351 : W->lM               l,l);pi;pi(i);pi(i,l);pi(     W);N};$             
+351 : SAVESTATE:          19
+351 :                     l,l);pi;pi(i);pi(i,l);pi(     lM);N};$            
+352 :                     ,l);pi;pi(i);pi(i,l);pi(l     M);N};$             
+353 : TNS_NORULECHAIN/NS_NORULE
+353 : RESSTATE            
+353 :                     l,l);pi;pi(i);pi(i,l);pi(     W);N};$             
+354 : W->l,W              l,l);pi;pi(i);pi(i,l);pi(     W);N};$             
+354 : SAVESTATE:          19
+354 :                     l,l);pi;pi(i);pi(i,l);pi(     l,W);N};$           
+355 :                     ,l);pi;pi(i);pi(i,l);pi(l     ,W);N};$            
+356 :                     l);pi;pi(i);pi(i,l);pi(l,     W);N};$             
+357 : W->l                l);pi;pi(i);pi(i,l);pi(l,     W);N};$             
+357 : SAVESTATE:          20
+357 :                     l);pi;pi(i);pi(i,l);pi(l,     l);N};$             
+358 :                     );pi;pi(i);pi(i,l);pi(l,l     );N};$              
+359 :                     ;pi;pi(i);pi(i,l);pi(l,l)     ;N};$               
+360 :                     pi;pi(i);pi(i,l);pi(l,l);     N};$                
+361 : N->pE;              pi;pi(i);pi(i,l);pi(l,l);     N};$                
+361 : SAVESTATE:          21
+361 :                     pi;pi(i);pi(i,l);pi(l,l);     pE;};$              
+362 :                     i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+363 : E->i()              i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+363 : SAVESTATE:          22
+363 :                     i;pi(i);pi(i,l);pi(l,l);i     i();};$             
+364 :                     ;pi(i);pi(i,l);pi(l,l);i(     ();};$              
+365 : TS_NOK/NS_NORULECHAIN
+365 : RESSTATE            
+365 :                     i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+366 : E->i()M             i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+366 : SAVESTATE:          22
+366 :                     i;pi(i);pi(i,l);pi(l,l);i     i()M;};$            
+367 :                     ;pi(i);pi(i,l);pi(l,l);i(     ()M;};$             
+368 : TS_NOK/NS_NORULECHAIN
+368 : RESSTATE            
+368 :                     i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+369 : E->i(W)             i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+369 : SAVESTATE:          22
+369 :                     i;pi(i);pi(i,l);pi(l,l);i     i(W);};$            
+370 :                     ;pi(i);pi(i,l);pi(l,l);i(     (W);};$             
+371 : TS_NOK/NS_NORULECHAIN
+371 : RESSTATE            
+371 :                     i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+372 : E->i(W)M            i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+372 : SAVESTATE:          22
+372 :                     i;pi(i);pi(i,l);pi(l,l);i     i(W)M;};$           
+373 :                     ;pi(i);pi(i,l);pi(l,l);i(     (W)M;};$            
+374 : TS_NOK/NS_NORULECHAIN
+374 : RESSTATE            
+374 :                     i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+375 : E->i                i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+375 : SAVESTATE:          22
+375 :                     i;pi(i);pi(i,l);pi(l,l);i     i;};$               
+376 :                     ;pi(i);pi(i,l);pi(l,l);i(     ;};$                
+377 :                     pi(i);pi(i,l);pi(l,l);i(l     };$                 
+378 : TS_NOK/NS_NORULECHAIN
+378 : RESSTATE            
+378 :                     i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+379 : E->iM               i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+379 : SAVESTATE:          22
+379 :                     i;pi(i);pi(i,l);pi(l,l);i     iM;};$              
+380 :                     ;pi(i);pi(i,l);pi(l,l);i(     M;};$               
+381 : TNS_NORULECHAIN/NS_NORULE
+381 : RESSTATE            
+381 :                     i;pi(i);pi(i,l);pi(l,l);i     E;};$               
+382 : TNS_NORULECHAIN/NS_NORULE
+382 : RESSTATE            
+382 :                     pi;pi(i);pi(i,l);pi(l,l);     N};$                
+383 : N->pE;N             pi;pi(i);pi(i,l);pi(l,l);     N};$                
+383 : SAVESTATE:          21
+383 :                     pi;pi(i);pi(i,l);pi(l,l);     pE;N};$             
+384 :                     i;pi(i);pi(i,l);pi(l,l);i     E;N};$              
+385 : E->i()              i;pi(i);pi(i,l);pi(l,l);i     E;N};$              
+385 : SAVESTATE:          22
+385 :                     i;pi(i);pi(i,l);pi(l,l);i     i();N};$            
+386 :                     ;pi(i);pi(i,l);pi(l,l);i(     ();N};$             
+387 : TS_NOK/NS_NORULECHAIN
+387 : RESSTATE            
+387 :                     i;pi(i);pi(i,l);pi(l,l);i     E;N};$              
+388 : E->i()M             i;pi(i);pi(i,l);pi(l,l);i     E;N};$              
+388 : SAVESTATE:          22
+388 :                     i;pi(i);pi(i,l);pi(l,l);i     i()M;N};$           
+389 :                     ;pi(i);pi(i,l);pi(l,l);i(     ()M;N};$            
+390 : TS_NOK/NS_NORULECHAIN
+390 : RESSTATE            
+390 :                     i;pi(i);pi(i,l);pi(l,l);i     E;N};$              
+391 : E->i(W)             i;pi(i);pi(i,l);pi(l,l);i     E;N};$              
+391 : SAVESTATE:          22
+391 :                     i;pi(i);pi(i,l);pi(l,l);i     i(W);N};$           
+392 :                     ;pi(i);pi(i,l);pi(l,l);i(     (W);N};$            
+393 : TS_NOK/NS_NORULECHAIN
+393 : RESSTATE            
+393 :                     i;pi(i);pi(i,l);pi(l,l);i     E;N};$              
+394 : E->i(W)M            i;pi(i);pi(i,l);pi(l,l);i     E;N};$              
+394 : SAVESTATE:          22
+394 :                     i;pi(i);pi(i,l);pi(l,l);i     i(W)M;N};$          
+395 :                     ;pi(i);pi(i,l);pi(l,l);i(     (W)M;N};$           
+396 : TS_NOK/NS_NORULECHAIN
+396 : RESSTATE            
+396 :                     i;pi(i);pi(i,l);pi(l,l);i     E;N};$              
+397 : E->i                i;pi(i);pi(i,l);pi(l,l);i     E;N};$              
+397 : SAVESTATE:          22
+397 :                     i;pi(i);pi(i,l);pi(l,l);i     i;N};$              
+398 :                     ;pi(i);pi(i,l);pi(l,l);i(     ;N};$               
+399 :                     pi(i);pi(i,l);pi(l,l);i(l     N};$                
+400 : N->pE;              pi(i);pi(i,l);pi(l,l);i(l     N};$                
+400 : SAVESTATE:          23
+400 :                     pi(i);pi(i,l);pi(l,l);i(l     pE;};$              
+401 :                     i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+402 : E->i()              i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+402 : SAVESTATE:          24
+402 :                     i(i);pi(i,l);pi(l,l);i(l)     i();};$             
+403 :                     (i);pi(i,l);pi(l,l);i(l);     ();};$              
+404 :                     i);pi(i,l);pi(l,l);i(l);r     );};$               
+405 : TS_NOK/NS_NORULECHAIN
+405 : RESSTATE            
+405 :                     i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+406 : E->i()M             i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+406 : SAVESTATE:          24
+406 :                     i(i);pi(i,l);pi(l,l);i(l)     i()M;};$            
+407 :                     (i);pi(i,l);pi(l,l);i(l);     ()M;};$             
+408 :                     i);pi(i,l);pi(l,l);i(l);r     )M;};$              
+409 : TS_NOK/NS_NORULECHAIN
+409 : RESSTATE            
+409 :                     i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+410 : E->i(W)             i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+410 : SAVESTATE:          24
+410 :                     i(i);pi(i,l);pi(l,l);i(l)     i(W);};$            
+411 :                     (i);pi(i,l);pi(l,l);i(l);     (W);};$             
+412 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+413 : W->i()              i);pi(i,l);pi(l,l);i(l);r     W);};$              
+413 : SAVESTATE:          25
+413 :                     i);pi(i,l);pi(l,l);i(l);r     i());};$            
+414 :                     );pi(i,l);pi(l,l);i(l);rl     ());};$             
+415 : TS_NOK/NS_NORULECHAIN
+415 : RESSTATE            
+415 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+416 : W->i()M             i);pi(i,l);pi(l,l);i(l);r     W);};$              
+416 : SAVESTATE:          25
+416 :                     i);pi(i,l);pi(l,l);i(l);r     i()M);};$           
+417 :                     );pi(i,l);pi(l,l);i(l);rl     ()M);};$            
+418 : TS_NOK/NS_NORULECHAIN
+418 : RESSTATE            
+418 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+419 : W->i(W)             i);pi(i,l);pi(l,l);i(l);r     W);};$              
+419 : SAVESTATE:          25
+419 :                     i);pi(i,l);pi(l,l);i(l);r     i(W));};$           
+420 :                     );pi(i,l);pi(l,l);i(l);rl     (W));};$            
+421 : TS_NOK/NS_NORULECHAIN
+421 : RESSTATE            
+421 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+422 : W->i(W)M            i);pi(i,l);pi(l,l);i(l);r     W);};$              
+422 : SAVESTATE:          25
+422 :                     i);pi(i,l);pi(l,l);i(l);r     i(W)M);};$          
+423 :                     );pi(i,l);pi(l,l);i(l);rl     (W)M);};$           
+424 : TS_NOK/NS_NORULECHAIN
+424 : RESSTATE            
+424 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+425 : W->i                i);pi(i,l);pi(l,l);i(l);r     W);};$              
+425 : SAVESTATE:          25
+425 :                     i);pi(i,l);pi(l,l);i(l);r     i);};$              
+426 :                     );pi(i,l);pi(l,l);i(l);rl     );};$               
+427 :                     ;pi(i,l);pi(l,l);i(l);rl;     ;};$                
+428 :                     pi(i,l);pi(l,l);i(l);rl;}     };$                 
+429 : TS_NOK/NS_NORULECHAIN
+429 : RESSTATE            
+429 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+430 : W->iM               i);pi(i,l);pi(l,l);i(l);r     W);};$              
+430 : SAVESTATE:          25
+430 :                     i);pi(i,l);pi(l,l);i(l);r     iM);};$             
+431 :                     );pi(i,l);pi(l,l);i(l);rl     M);};$              
+432 : TNS_NORULECHAIN/NS_NORULE
+432 : RESSTATE            
+432 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+433 : W->i(),W            i);pi(i,l);pi(l,l);i(l);r     W);};$              
+433 : SAVESTATE:          25
+433 :                     i);pi(i,l);pi(l,l);i(l);r     i(),W);};$          
+434 :                     );pi(i,l);pi(l,l);i(l);rl     (),W);};$           
+435 : TS_NOK/NS_NORULECHAIN
+435 : RESSTATE            
+435 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+436 : W->i()M,W           i);pi(i,l);pi(l,l);i(l);r     W);};$              
+436 : SAVESTATE:          25
+436 :                     i);pi(i,l);pi(l,l);i(l);r     i()M,W);};$         
+437 :                     );pi(i,l);pi(l,l);i(l);rl     ()M,W);};$          
+438 : TS_NOK/NS_NORULECHAIN
+438 : RESSTATE            
+438 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+439 : W->i(W),W           i);pi(i,l);pi(l,l);i(l);r     W);};$              
+439 : SAVESTATE:          25
+439 :                     i);pi(i,l);pi(l,l);i(l);r     i(W),W);};$         
+440 :                     );pi(i,l);pi(l,l);i(l);rl     (W),W);};$          
+441 : TS_NOK/NS_NORULECHAIN
+441 : RESSTATE            
+441 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+442 : W->i(W)M,W          i);pi(i,l);pi(l,l);i(l);r     W);};$              
+442 : SAVESTATE:          25
+442 :                     i);pi(i,l);pi(l,l);i(l);r     i(W)M,W);};$        
+443 :                     );pi(i,l);pi(l,l);i(l);rl     (W)M,W);};$         
+444 : TS_NOK/NS_NORULECHAIN
+444 : RESSTATE            
+444 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+445 : W->i,W              i);pi(i,l);pi(l,l);i(l);r     W);};$              
+445 : SAVESTATE:          25
+445 :                     i);pi(i,l);pi(l,l);i(l);r     i,W);};$            
+446 :                     );pi(i,l);pi(l,l);i(l);rl     ,W);};$             
+447 : TS_NOK/NS_NORULECHAIN
+447 : RESSTATE            
+447 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+448 : W->iM,W             i);pi(i,l);pi(l,l);i(l);r     W);};$              
+448 : SAVESTATE:          25
+448 :                     i);pi(i,l);pi(l,l);i(l);r     iM,W);};$           
+449 :                     );pi(i,l);pi(l,l);i(l);rl     M,W);};$            
+450 : TNS_NORULECHAIN/NS_NORULE
+450 : RESSTATE            
+450 :                     i);pi(i,l);pi(l,l);i(l);r     W);};$              
+451 : TNS_NORULECHAIN/NS_NORULE
+451 : RESSTATE            
+451 :                     i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+452 : E->i(W)M            i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+452 : SAVESTATE:          24
+452 :                     i(i);pi(i,l);pi(l,l);i(l)     i(W)M;};$           
+453 :                     (i);pi(i,l);pi(l,l);i(l);     (W)M;};$            
+454 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+455 : W->i()              i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+455 : SAVESTATE:          25
+455 :                     i);pi(i,l);pi(l,l);i(l);r     i())M;};$           
+456 :                     );pi(i,l);pi(l,l);i(l);rl     ())M;};$            
+457 : TS_NOK/NS_NORULECHAIN
+457 : RESSTATE            
+457 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+458 : W->i()M             i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+458 : SAVESTATE:          25
+458 :                     i);pi(i,l);pi(l,l);i(l);r     i()M)M;};$          
+459 :                     );pi(i,l);pi(l,l);i(l);rl     ()M)M;};$           
+460 : TS_NOK/NS_NORULECHAIN
+460 : RESSTATE            
+460 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+461 : W->i(W)             i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+461 : SAVESTATE:          25
+461 :                     i);pi(i,l);pi(l,l);i(l);r     i(W))M;};$          
+462 :                     );pi(i,l);pi(l,l);i(l);rl     (W))M;};$           
+463 : TS_NOK/NS_NORULECHAIN
+463 : RESSTATE            
+463 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+464 : W->i(W)M            i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+464 : SAVESTATE:          25
+464 :                     i);pi(i,l);pi(l,l);i(l);r     i(W)M)M;};$         
+465 :                     );pi(i,l);pi(l,l);i(l);rl     (W)M)M;};$          
+466 : TS_NOK/NS_NORULECHAIN
+466 : RESSTATE            
+466 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+467 : W->i                i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+467 : SAVESTATE:          25
+467 :                     i);pi(i,l);pi(l,l);i(l);r     i)M;};$             
+468 :                     );pi(i,l);pi(l,l);i(l);rl     )M;};$              
+469 :                     ;pi(i,l);pi(l,l);i(l);rl;     M;};$               
+470 : TNS_NORULECHAIN/NS_NORULE
+470 : RESSTATE            
+470 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+471 : W->iM               i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+471 : SAVESTATE:          25
+471 :                     i);pi(i,l);pi(l,l);i(l);r     iM)M;};$            
+472 :                     );pi(i,l);pi(l,l);i(l);rl     M)M;};$             
+473 : TNS_NORULECHAIN/NS_NORULE
+473 : RESSTATE            
+473 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+474 : W->i(),W            i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+474 : SAVESTATE:          25
+474 :                     i);pi(i,l);pi(l,l);i(l);r     i(),W)M;};$         
+475 :                     );pi(i,l);pi(l,l);i(l);rl     (),W)M;};$          
+476 : TS_NOK/NS_NORULECHAIN
+476 : RESSTATE            
+476 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+477 : W->i()M,W           i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+477 : SAVESTATE:          25
+477 :                     i);pi(i,l);pi(l,l);i(l);r     i()M,W)M;};$        
+478 :                     );pi(i,l);pi(l,l);i(l);rl     ()M,W)M;};$         
+479 : TS_NOK/NS_NORULECHAIN
+479 : RESSTATE            
+479 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+480 : W->i(W),W           i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+480 : SAVESTATE:          25
+480 :                     i);pi(i,l);pi(l,l);i(l);r     i(W),W)M;};$        
+481 :                     );pi(i,l);pi(l,l);i(l);rl     (W),W)M;};$         
+482 : TS_NOK/NS_NORULECHAIN
+482 : RESSTATE            
+482 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+483 : W->i(W)M,W          i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+483 : SAVESTATE:          25
+483 :                     i);pi(i,l);pi(l,l);i(l);r     i(W)M,W)M;};$       
+484 :                     );pi(i,l);pi(l,l);i(l);rl     (W)M,W)M;};$        
+485 : TS_NOK/NS_NORULECHAIN
+485 : RESSTATE            
+485 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+486 : W->i,W              i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+486 : SAVESTATE:          25
+486 :                     i);pi(i,l);pi(l,l);i(l);r     i,W)M;};$           
+487 :                     );pi(i,l);pi(l,l);i(l);rl     ,W)M;};$            
+488 : TS_NOK/NS_NORULECHAIN
+488 : RESSTATE            
+488 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+489 : W->iM,W             i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+489 : SAVESTATE:          25
+489 :                     i);pi(i,l);pi(l,l);i(l);r     iM,W)M;};$          
+490 :                     );pi(i,l);pi(l,l);i(l);rl     M,W)M;};$           
+491 : TNS_NORULECHAIN/NS_NORULE
+491 : RESSTATE            
+491 :                     i);pi(i,l);pi(l,l);i(l);r     W)M;};$             
+492 : TNS_NORULECHAIN/NS_NORULE
+492 : RESSTATE            
+492 :                     i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+493 : E->i                i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+493 : SAVESTATE:          24
+493 :                     i(i);pi(i,l);pi(l,l);i(l)     i;};$               
+494 :                     (i);pi(i,l);pi(l,l);i(l);     ;};$                
+495 : TS_NOK/NS_NORULECHAIN
+495 : RESSTATE            
+495 :                     i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+496 : E->iM               i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+496 : SAVESTATE:          24
+496 :                     i(i);pi(i,l);pi(l,l);i(l)     iM;};$              
+497 :                     (i);pi(i,l);pi(l,l);i(l);     M;};$               
+498 : TNS_NORULECHAIN/NS_NORULE
+498 : RESSTATE            
+498 :                     i(i);pi(i,l);pi(l,l);i(l)     E;};$               
+499 : TNS_NORULECHAIN/NS_NORULE
+499 : RESSTATE            
+499 :                     pi(i);pi(i,l);pi(l,l);i(l     N};$                
+500 : N->pE;N             pi(i);pi(i,l);pi(l,l);i(l     N};$                
+500 : SAVESTATE:          23
+500 :                     pi(i);pi(i,l);pi(l,l);i(l     pE;N};$             
+501 :                     i(i);pi(i,l);pi(l,l);i(l)     E;N};$              
+502 : E->i()              i(i);pi(i,l);pi(l,l);i(l)     E;N};$              
+502 : SAVESTATE:          24
+502 :                     i(i);pi(i,l);pi(l,l);i(l)     i();N};$            
+503 :                     (i);pi(i,l);pi(l,l);i(l);     ();N};$             
+504 :                     i);pi(i,l);pi(l,l);i(l);r     );N};$              
+505 : TS_NOK/NS_NORULECHAIN
+505 : RESSTATE            
+505 :                     i(i);pi(i,l);pi(l,l);i(l)     E;N};$              
+506 : E->i()M             i(i);pi(i,l);pi(l,l);i(l)     E;N};$              
+506 : SAVESTATE:          24
+506 :                     i(i);pi(i,l);pi(l,l);i(l)     i()M;N};$           
+507 :                     (i);pi(i,l);pi(l,l);i(l);     ()M;N};$            
+508 :                     i);pi(i,l);pi(l,l);i(l);r     )M;N};$             
+509 : TS_NOK/NS_NORULECHAIN
+509 : RESSTATE            
+509 :                     i(i);pi(i,l);pi(l,l);i(l)     E;N};$              
+510 : E->i(W)             i(i);pi(i,l);pi(l,l);i(l)     E;N};$              
+510 : SAVESTATE:          24
+510 :                     i(i);pi(i,l);pi(l,l);i(l)     i(W);N};$           
+511 :                     (i);pi(i,l);pi(l,l);i(l);     (W);N};$            
+512 :                     i);pi(i,l);pi(l,l);i(l);r     W);N};$             
+513 : W->i()              i);pi(i,l);pi(l,l);i(l);r     W);N};$             
+513 : SAVESTATE:          25
+513 :                     i);pi(i,l);pi(l,l);i(l);r     i());N};$           
+514 :                     );pi(i,l);pi(l,l);i(l);rl     ());N};$            
+515 : TS_NOK/NS_NORULECHAIN
+515 : RESSTATE            
+515 :                     i);pi(i,l);pi(l,l);i(l);r     W);N};$             
+516 : W->i()M             i);pi(i,l);pi(l,l);i(l);r     W);N};$             
+516 : SAVESTATE:          25
+516 :                     i);pi(i,l);pi(l,l);i(l);r     i()M);N};$          
+517 :                     );pi(i,l);pi(l,l);i(l);rl     ()M);N};$           
+518 : TS_NOK/NS_NORULECHAIN
+518 : RESSTATE            
+518 :                     i);pi(i,l);pi(l,l);i(l);r     W);N};$             
+519 : W->i(W)             i);pi(i,l);pi(l,l);i(l);r     W);N};$             
+519 : SAVESTATE:          25
+519 :                     i);pi(i,l);pi(l,l);i(l);r     i(W));N};$          
+520 :                     );pi(i,l);pi(l,l);i(l);rl     (W));N};$           
+521 : TS_NOK/NS_NORULECHAIN
+521 : RESSTATE            
+521 :                     i);pi(i,l);pi(l,l);i(l);r     W);N};$             
+522 : W->i(W)M            i);pi(i,l);pi(l,l);i(l);r     W);N};$             
+522 : SAVESTATE:          25
+522 :                     i);pi(i,l);pi(l,l);i(l);r     i(W)M);N};$         
+523 :                     );pi(i,l);pi(l,l);i(l);rl     (W)M);N};$          
+524 : TS_NOK/NS_NORULECHAIN
+524 : RESSTATE            
+524 :                     i);pi(i,l);pi(l,l);i(l);r     W);N};$             
+525 : W->i                i);pi(i,l);pi(l,l);i(l);r     W);N};$             
+525 : SAVESTATE:          25
+525 :                     i);pi(i,l);pi(l,l);i(l);r     i);N};$             
+526 :                     );pi(i,l);pi(l,l);i(l);rl     );N};$              
+527 :                     ;pi(i,l);pi(l,l);i(l);rl;     ;N};$               
+528 :                     pi(i,l);pi(l,l);i(l);rl;}     N};$                
+529 : N->pE;              pi(i,l);pi(l,l);i(l);rl;}     N};$                
+529 : SAVESTATE:          26
+529 :                     pi(i,l);pi(l,l);i(l);rl;}     pE;};$              
+530 :                     i(i,l);pi(l,l);i(l);rl;};     E;};$               
+531 : E->i()              i(i,l);pi(l,l);i(l);rl;};     E;};$               
+531 : SAVESTATE:          27
+531 :                     i(i,l);pi(l,l);i(l);rl;};     i();};$             
+532 :                     (i,l);pi(l,l);i(l);rl;};      ();};$              
+533 :                     i,l);pi(l,l);i(l);rl;};       );};$               
+534 : TS_NOK/NS_NORULECHAIN
+534 : RESSTATE            
+534 :                     i(i,l);pi(l,l);i(l);rl;};     E;};$               
+535 : E->i()M             i(i,l);pi(l,l);i(l);rl;};     E;};$               
+535 : SAVESTATE:          27
+535 :                     i(i,l);pi(l,l);i(l);rl;};     i()M;};$            
+536 :                     (i,l);pi(l,l);i(l);rl;};      ()M;};$             
+537 :                     i,l);pi(l,l);i(l);rl;};       )M;};$              
+538 : TS_NOK/NS_NORULECHAIN
+538 : RESSTATE            
+538 :                     i(i,l);pi(l,l);i(l);rl;};     E;};$               
+539 : E->i(W)             i(i,l);pi(l,l);i(l);rl;};     E;};$               
+539 : SAVESTATE:          27
+539 :                     i(i,l);pi(l,l);i(l);rl;};     i(W);};$            
+540 :                     (i,l);pi(l,l);i(l);rl;};      (W);};$             
+541 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+542 : W->i()              i,l);pi(l,l);i(l);rl;};       W);};$              
+542 : SAVESTATE:          28
+542 :                     i,l);pi(l,l);i(l);rl;};       i());};$            
+543 :                     ,l);pi(l,l);i(l);rl;};        ());};$             
+544 : TS_NOK/NS_NORULECHAIN
+544 : RESSTATE            
+544 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+545 : W->i()M             i,l);pi(l,l);i(l);rl;};       W);};$              
+545 : SAVESTATE:          28
+545 :                     i,l);pi(l,l);i(l);rl;};       i()M);};$           
+546 :                     ,l);pi(l,l);i(l);rl;};        ()M);};$            
+547 : TS_NOK/NS_NORULECHAIN
+547 : RESSTATE            
+547 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+548 : W->i(W)             i,l);pi(l,l);i(l);rl;};       W);};$              
+548 : SAVESTATE:          28
+548 :                     i,l);pi(l,l);i(l);rl;};       i(W));};$           
+549 :                     ,l);pi(l,l);i(l);rl;};        (W));};$            
+550 : TS_NOK/NS_NORULECHAIN
+550 : RESSTATE            
+550 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+551 : W->i(W)M            i,l);pi(l,l);i(l);rl;};       W);};$              
+551 : SAVESTATE:          28
+551 :                     i,l);pi(l,l);i(l);rl;};       i(W)M);};$          
+552 :                     ,l);pi(l,l);i(l);rl;};        (W)M);};$           
+553 : TS_NOK/NS_NORULECHAIN
+553 : RESSTATE            
+553 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+554 : W->i                i,l);pi(l,l);i(l);rl;};       W);};$              
+554 : SAVESTATE:          28
+554 :                     i,l);pi(l,l);i(l);rl;};       i);};$              
+555 :                     ,l);pi(l,l);i(l);rl;};        );};$               
+556 : TS_NOK/NS_NORULECHAIN
+556 : RESSTATE            
+556 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+557 : W->iM               i,l);pi(l,l);i(l);rl;};       W);};$              
+557 : SAVESTATE:          28
+557 :                     i,l);pi(l,l);i(l);rl;};       iM);};$             
+558 :                     ,l);pi(l,l);i(l);rl;};        M);};$              
+559 : TNS_NORULECHAIN/NS_NORULE
+559 : RESSTATE            
+559 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+560 : W->i(),W            i,l);pi(l,l);i(l);rl;};       W);};$              
+560 : SAVESTATE:          28
+560 :                     i,l);pi(l,l);i(l);rl;};       i(),W);};$          
+561 :                     ,l);pi(l,l);i(l);rl;};        (),W);};$           
+562 : TS_NOK/NS_NORULECHAIN
+562 : RESSTATE            
+562 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+563 : W->i()M,W           i,l);pi(l,l);i(l);rl;};       W);};$              
+563 : SAVESTATE:          28
+563 :                     i,l);pi(l,l);i(l);rl;};       i()M,W);};$         
+564 :                     ,l);pi(l,l);i(l);rl;};        ()M,W);};$          
+565 : TS_NOK/NS_NORULECHAIN
+565 : RESSTATE            
+565 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+566 : W->i(W),W           i,l);pi(l,l);i(l);rl;};       W);};$              
+566 : SAVESTATE:          28
+566 :                     i,l);pi(l,l);i(l);rl;};       i(W),W);};$         
+567 :                     ,l);pi(l,l);i(l);rl;};        (W),W);};$          
+568 : TS_NOK/NS_NORULECHAIN
+568 : RESSTATE            
+568 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+569 : W->i(W)M,W          i,l);pi(l,l);i(l);rl;};       W);};$              
+569 : SAVESTATE:          28
+569 :                     i,l);pi(l,l);i(l);rl;};       i(W)M,W);};$        
+570 :                     ,l);pi(l,l);i(l);rl;};        (W)M,W);};$         
+571 : TS_NOK/NS_NORULECHAIN
+571 : RESSTATE            
+571 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+572 : W->i,W              i,l);pi(l,l);i(l);rl;};       W);};$              
+572 : SAVESTATE:          28
+572 :                     i,l);pi(l,l);i(l);rl;};       i,W);};$            
+573 :                     ,l);pi(l,l);i(l);rl;};        ,W);};$             
+574 :                     l);pi(l,l);i(l);rl;};         W);};$              
+575 : W->l                l);pi(l,l);i(l);rl;};         W);};$              
+575 : SAVESTATE:          29
+575 :                     l);pi(l,l);i(l);rl;};         l);};$              
+576 :                     );pi(l,l);i(l);rl;};          );};$               
+577 :                     ;pi(l,l);i(l);rl;};           ;};$                
+578 :                     pi(l,l);i(l);rl;};            };$                 
+579 : TS_NOK/NS_NORULECHAIN
+579 : RESSTATE            
+579 :                     l);pi(l,l);i(l);rl;};         W);};$              
+580 : W->lM               l);pi(l,l);i(l);rl;};         W);};$              
+580 : SAVESTATE:          29
+580 :                     l);pi(l,l);i(l);rl;};         lM);};$             
+581 :                     );pi(l,l);i(l);rl;};          M);};$              
+582 : TNS_NORULECHAIN/NS_NORULE
+582 : RESSTATE            
+582 :                     l);pi(l,l);i(l);rl;};         W);};$              
+583 : W->l,W              l);pi(l,l);i(l);rl;};         W);};$              
+583 : SAVESTATE:          29
+583 :                     l);pi(l,l);i(l);rl;};         l,W);};$            
+584 :                     );pi(l,l);i(l);rl;};          ,W);};$             
+585 : TS_NOK/NS_NORULECHAIN
+585 : RESSTATE            
+585 :                     l);pi(l,l);i(l);rl;};         W);};$              
+586 : W->lM,W             l);pi(l,l);i(l);rl;};         W);};$              
+586 : SAVESTATE:          29
+586 :                     l);pi(l,l);i(l);rl;};         lM,W);};$           
+587 :                     );pi(l,l);i(l);rl;};          M,W);};$            
+588 : TNS_NORULECHAIN/NS_NORULE
+588 : RESSTATE            
+588 :                     l);pi(l,l);i(l);rl;};         W);};$              
+589 : TNS_NORULECHAIN/NS_NORULE
+589 : RESSTATE            
+589 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+590 : W->iM,W             i,l);pi(l,l);i(l);rl;};       W);};$              
+590 : SAVESTATE:          28
+590 :                     i,l);pi(l,l);i(l);rl;};       iM,W);};$           
+591 :                     ,l);pi(l,l);i(l);rl;};        M,W);};$            
+592 : TNS_NORULECHAIN/NS_NORULE
+592 : RESSTATE            
+592 :                     i,l);pi(l,l);i(l);rl;};       W);};$              
+593 : TNS_NORULECHAIN/NS_NORULE
+593 : RESSTATE            
+593 :                     i(i,l);pi(l,l);i(l);rl;};     E;};$               
+594 : E->i(W)M            i(i,l);pi(l,l);i(l);rl;};     E;};$               
+594 : SAVESTATE:          27
+594 :                     i(i,l);pi(l,l);i(l);rl;};     i(W)M;};$           
+595 :                     (i,l);pi(l,l);i(l);rl;};      (W)M;};$            
+596 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+597 : W->i()              i,l);pi(l,l);i(l);rl;};       W)M;};$             
+597 : SAVESTATE:          28
+597 :                     i,l);pi(l,l);i(l);rl;};       i())M;};$           
+598 :                     ,l);pi(l,l);i(l);rl;};        ())M;};$            
+599 : TS_NOK/NS_NORULECHAIN
+599 : RESSTATE            
+599 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+600 : W->i()M             i,l);pi(l,l);i(l);rl;};       W)M;};$             
+600 : SAVESTATE:          28
+600 :                     i,l);pi(l,l);i(l);rl;};       i()M)M;};$          
+601 :                     ,l);pi(l,l);i(l);rl;};        ()M)M;};$           
+602 : TS_NOK/NS_NORULECHAIN
+602 : RESSTATE            
+602 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+603 : W->i(W)             i,l);pi(l,l);i(l);rl;};       W)M;};$             
+603 : SAVESTATE:          28
+603 :                     i,l);pi(l,l);i(l);rl;};       i(W))M;};$          
+604 :                     ,l);pi(l,l);i(l);rl;};        (W))M;};$           
+605 : TS_NOK/NS_NORULECHAIN
+605 : RESSTATE            
+605 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+606 : W->i(W)M            i,l);pi(l,l);i(l);rl;};       W)M;};$             
+606 : SAVESTATE:          28
+606 :                     i,l);pi(l,l);i(l);rl;};       i(W)M)M;};$         
+607 :                     ,l);pi(l,l);i(l);rl;};        (W)M)M;};$          
+608 : TS_NOK/NS_NORULECHAIN
+608 : RESSTATE            
+608 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+609 : W->i                i,l);pi(l,l);i(l);rl;};       W)M;};$             
+609 : SAVESTATE:          28
+609 :                     i,l);pi(l,l);i(l);rl;};       i)M;};$             
+610 :                     ,l);pi(l,l);i(l);rl;};        )M;};$              
+611 : TS_NOK/NS_NORULECHAIN
+611 : RESSTATE            
+611 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+612 : W->iM               i,l);pi(l,l);i(l);rl;};       W)M;};$             
+612 : SAVESTATE:          28
+612 :                     i,l);pi(l,l);i(l);rl;};       iM)M;};$            
+613 :                     ,l);pi(l,l);i(l);rl;};        M)M;};$             
+614 : TNS_NORULECHAIN/NS_NORULE
+614 : RESSTATE            
+614 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+615 : W->i(),W            i,l);pi(l,l);i(l);rl;};       W)M;};$             
+615 : SAVESTATE:          28
+615 :                     i,l);pi(l,l);i(l);rl;};       i(),W)M;};$         
+616 :                     ,l);pi(l,l);i(l);rl;};        (),W)M;};$          
+617 : TS_NOK/NS_NORULECHAIN
+617 : RESSTATE            
+617 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+618 : W->i()M,W           i,l);pi(l,l);i(l);rl;};       W)M;};$             
+618 : SAVESTATE:          28
+618 :                     i,l);pi(l,l);i(l);rl;};       i()M,W)M;};$        
+619 :                     ,l);pi(l,l);i(l);rl;};        ()M,W)M;};$         
+620 : TS_NOK/NS_NORULECHAIN
+620 : RESSTATE            
+620 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+621 : W->i(W),W           i,l);pi(l,l);i(l);rl;};       W)M;};$             
+621 : SAVESTATE:          28
+621 :                     i,l);pi(l,l);i(l);rl;};       i(W),W)M;};$        
+622 :                     ,l);pi(l,l);i(l);rl;};        (W),W)M;};$         
+623 : TS_NOK/NS_NORULECHAIN
+623 : RESSTATE            
+623 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+624 : W->i(W)M,W          i,l);pi(l,l);i(l);rl;};       W)M;};$             
+624 : SAVESTATE:          28
+624 :                     i,l);pi(l,l);i(l);rl;};       i(W)M,W)M;};$       
+625 :                     ,l);pi(l,l);i(l);rl;};        (W)M,W)M;};$        
+626 : TS_NOK/NS_NORULECHAIN
+626 : RESSTATE            
+626 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+627 : W->i,W              i,l);pi(l,l);i(l);rl;};       W)M;};$             
+627 : SAVESTATE:          28
+627 :                     i,l);pi(l,l);i(l);rl;};       i,W)M;};$           
+628 :                     ,l);pi(l,l);i(l);rl;};        ,W)M;};$            
+629 :                     l);pi(l,l);i(l);rl;};         W)M;};$             
+630 : W->l                l);pi(l,l);i(l);rl;};         W)M;};$             
+630 : SAVESTATE:          29
+630 :                     l);pi(l,l);i(l);rl;};         l)M;};$             
+631 :                     );pi(l,l);i(l);rl;};          )M;};$              
+632 :                     ;pi(l,l);i(l);rl;};           M;};$               
+633 : TNS_NORULECHAIN/NS_NORULE
+633 : RESSTATE            
+633 :                     l);pi(l,l);i(l);rl;};         W)M;};$             
+634 : W->lM               l);pi(l,l);i(l);rl;};         W)M;};$             
+634 : SAVESTATE:          29
+634 :                     l);pi(l,l);i(l);rl;};         lM)M;};$            
+635 :                     );pi(l,l);i(l);rl;};          M)M;};$             
+636 : TNS_NORULECHAIN/NS_NORULE
+636 : RESSTATE            
+636 :                     l);pi(l,l);i(l);rl;};         W)M;};$             
+637 : W->l,W              l);pi(l,l);i(l);rl;};         W)M;};$             
+637 : SAVESTATE:          29
+637 :                     l);pi(l,l);i(l);rl;};         l,W)M;};$           
+638 :                     );pi(l,l);i(l);rl;};          ,W)M;};$            
+639 : TS_NOK/NS_NORULECHAIN
+639 : RESSTATE            
+639 :                     l);pi(l,l);i(l);rl;};         W)M;};$             
+640 : W->lM,W             l);pi(l,l);i(l);rl;};         W)M;};$             
+640 : SAVESTATE:          29
+640 :                     l);pi(l,l);i(l);rl;};         lM,W)M;};$          
+641 :                     );pi(l,l);i(l);rl;};          M,W)M;};$           
+642 : TNS_NORULECHAIN/NS_NORULE
+642 : RESSTATE            
+642 :                     l);pi(l,l);i(l);rl;};         W)M;};$             
+643 : TNS_NORULECHAIN/NS_NORULE
+643 : RESSTATE            
+643 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+644 : W->iM,W             i,l);pi(l,l);i(l);rl;};       W)M;};$             
+644 : SAVESTATE:          28
+644 :                     i,l);pi(l,l);i(l);rl;};       iM,W)M;};$          
+645 :                     ,l);pi(l,l);i(l);rl;};        M,W)M;};$           
+646 : TNS_NORULECHAIN/NS_NORULE
+646 : RESSTATE            
+646 :                     i,l);pi(l,l);i(l);rl;};       W)M;};$             
+647 : TNS_NORULECHAIN/NS_NORULE
+647 : RESSTATE            
+647 :                     i(i,l);pi(l,l);i(l);rl;};     E;};$               
+648 : E->i                i(i,l);pi(l,l);i(l);rl;};     E;};$               
+648 : SAVESTATE:          27
+648 :                     i(i,l);pi(l,l);i(l);rl;};     i;};$               
+649 :                     (i,l);pi(l,l);i(l);rl;};      ;};$                
+650 : TS_NOK/NS_NORULECHAIN
+650 : RESSTATE            
+650 :                     i(i,l);pi(l,l);i(l);rl;};     E;};$               
+651 : E->iM               i(i,l);pi(l,l);i(l);rl;};     E;};$               
+651 : SAVESTATE:          27
+651 :                     i(i,l);pi(l,l);i(l);rl;};     iM;};$              
+652 :                     (i,l);pi(l,l);i(l);rl;};      M;};$               
+653 : TNS_NORULECHAIN/NS_NORULE
+653 : RESSTATE            
+653 :                     i(i,l);pi(l,l);i(l);rl;};     E;};$               
+654 : TNS_NORULECHAIN/NS_NORULE
+654 : RESSTATE            
+654 :                     pi(i,l);pi(l,l);i(l);rl;}     N};$                
+655 : N->pE;N             pi(i,l);pi(l,l);i(l);rl;}     N};$                
+655 : SAVESTATE:          26
+655 :                     pi(i,l);pi(l,l);i(l);rl;}     pE;N};$             
+656 :                     i(i,l);pi(l,l);i(l);rl;};     E;N};$              
+657 : E->i()              i(i,l);pi(l,l);i(l);rl;};     E;N};$              
+657 : SAVESTATE:          27
+657 :                     i(i,l);pi(l,l);i(l);rl;};     i();N};$            
+658 :                     (i,l);pi(l,l);i(l);rl;};      ();N};$             
+659 :                     i,l);pi(l,l);i(l);rl;};       );N};$              
+660 : TS_NOK/NS_NORULECHAIN
+660 : RESSTATE            
+660 :                     i(i,l);pi(l,l);i(l);rl;};     E;N};$              
+661 : E->i()M             i(i,l);pi(l,l);i(l);rl;};     E;N};$              
+661 : SAVESTATE:          27
+661 :                     i(i,l);pi(l,l);i(l);rl;};     i()M;N};$           
+662 :                     (i,l);pi(l,l);i(l);rl;};      ()M;N};$            
+663 :                     i,l);pi(l,l);i(l);rl;};       )M;N};$             
+664 : TS_NOK/NS_NORULECHAIN
+664 : RESSTATE            
+664 :                     i(i,l);pi(l,l);i(l);rl;};     E;N};$              
+665 : E->i(W)             i(i,l);pi(l,l);i(l);rl;};     E;N};$              
+665 : SAVESTATE:          27
+665 :                     i(i,l);pi(l,l);i(l);rl;};     i(W);N};$           
+666 :                     (i,l);pi(l,l);i(l);rl;};      (W);N};$            
+667 :                     i,l);pi(l,l);i(l);rl;};       W);N};$             
+668 : W->i()              i,l);pi(l,l);i(l);rl;};       W);N};$             
+668 : SAVESTATE:          28
+668 :                     i,l);pi(l,l);i(l);rl;};       i());N};$           
+669 :                     ,l);pi(l,l);i(l);rl;};        ());N};$            
+670 : TS_NOK/NS_NORULECHAIN
+670 : RESSTATE            
+670 :                     i,l);pi(l,l);i(l);rl;};       W);N};$             
+671 : W->i()M             i,l);pi(l,l);i(l);rl;};       W);N};$             
+671 : SAVESTATE:          28
+671 :                     i,l);pi(l,l);i(l);rl;};       i()M);N};$          
+672 :                     ,l);pi(l,l);i(l);rl;};        ()M);N};$           
+673 : TS_NOK/NS_NORULECHAIN
+673 : RESSTATE            
+673 :                     i,l);pi(l,l);i(l);rl;};       W);N};$             
+674 : W->i(W)             i,l);pi(l,l);i(l);rl;};       W);N};$             
+674 : SAVESTATE:          28
+674 :                     i,l);pi(l,l);i(l);rl;};       i(W));N};$          
+675 :                     ,l);pi(l,l);i(l);rl;};        (W));N};$           
+676 : TS_NOK/NS_NORULECHAIN
+676 : RESSTATE            
+676 :                     i,l);pi(l,l);i(l);rl;};       W);N};$             
+677 : W->i(W)M            i,l);pi(l,l);i(l);rl;};       W);N};$             
+677 : SAVESTATE:          28
+677 :                     i,l);pi(l,l);i(l);rl;};       i(W)M);N};$         
+678 :                     ,l);pi(l,l);i(l);rl;};        (W)M);N};$          
+679 : TS_NOK/NS_NORULECHAIN
+679 : RESSTATE            
+679 :                     i,l);pi(l,l);i(l);rl;};       W);N};$             
+680 : W->i                i,l);pi(l,l);i(l);rl;};       W);N};$             
+680 : SAVESTATE:          28
+680 :                     i,l);pi(l,l);i(l);rl;};       i);N};$             
+681 :                     ,l);pi(l,l);i(l);rl;};        );N};$              
+682 : TS_NOK/NS_NORULECHAIN
+682 : RESSTATE            
+682 :                     i,l);pi(l,l);i(l);rl;};       W);N};$             
+683 : W->iM               i,l);pi(l,l);i(l);rl;};       W);N};$             
+683 : SAVESTATE:          28
+683 :                     i,l);pi(l,l);i(l);rl;};       iM);N};$            
+684 :                     ,l);pi(l,l);i(l);rl;};        M);N};$             
+685 : TNS_NORULECHAIN/NS_NORULE
+685 : RESSTATE            
+685 :                     i,l);pi(l,l);i(l);rl;};       W);N};$             
+686 : W->i(),W            i,l);pi(l,l);i(l);rl;};       W);N};$             
+686 : SAVESTATE:          28
+686 :                     i,l);pi(l,l);i(l);rl;};       i(),W);N};$         
+687 :                     ,l);pi(l,l);i(l);rl;};        (),W);N};$          
+688 : TS_NOK/NS_NORULECHAIN
+688 : RESSTATE            
+688 :                     i,l);pi(l,l);i(l);rl;};       W);N};$             
+689 : W->i()M,W           i,l);pi(l,l);i(l);rl;};       W);N};$             
+689 : SAVESTATE:          28
+689 :                     i,l);pi(l,l);i(l);rl;};       i()M,W);N};$        
+690 :                     ,l);pi(l,l);i(l);rl;};        ()M,W);N};$         
+691 : TS_NOK/NS_NORULECHAIN
+691 : RESSTATE            
+691 :                     i,l);pi(l,l);i(l);rl;};       W);N};$             
+692 : W->i(W),W           i,l);pi(l,l);i(l);rl;};       W);N};$             
+692 : SAVESTATE:          28
+692 :                     i,l);pi(l,l);i(l);rl;};       i(W),W);N};$        
+693 :                     ,l);pi(l,l);i(l);rl;};        (W),W);N};$         
+694 : TS_NOK/NS_NORULECHAIN
+694 : RESSTATE            
+694 :                     i,l);pi(l,l);i(l);rl;};       W);N};$             
+695 : W->i(W)M,W          i,l);pi(l,l);i(l);rl;};       W);N};$             
+695 : SAVESTATE:          28
+695 :                     i,l);pi(l,l);i(l);rl;};       i(W)M,W);N};$       
+696 :                     ,l);pi(l,l);i(l);rl;};        (W)M,W);N};$        
+697 : TS_NOK/NS_NORULECHAIN
+697 : RESSTATE            
+697 :                     i,l);pi(l,l);i(l);rl;};       W);N};$             
+698 : W->i,W              i,l);pi(l,l);i(l);rl;};       W);N};$             
+698 : SAVESTATE:          28
+698 :                     i,l);pi(l,l);i(l);rl;};       i,W);N};$           
+699 :                     ,l);pi(l,l);i(l);rl;};        ,W);N};$            
+700 :                     l);pi(l,l);i(l);rl;};         W);N};$             
+701 : W->l                l);pi(l,l);i(l);rl;};         W);N};$             
+701 : SAVESTATE:          29
+701 :                     l);pi(l,l);i(l);rl;};         l);N};$             
+702 :                     );pi(l,l);i(l);rl;};          );N};$              
+703 :                     ;pi(l,l);i(l);rl;};           ;N};$               
+704 :                     pi(l,l);i(l);rl;};            N};$                
+705 : N->pE;              pi(l,l);i(l);rl;};            N};$                
+705 : SAVESTATE:          30
+705 :                     pi(l,l);i(l);rl;};            pE;};$              
+706 :                     i(l,l);i(l);rl;};             E;};$               
+707 : E->i()              i(l,l);i(l);rl;};             E;};$               
+707 : SAVESTATE:          31
+707 :                     i(l,l);i(l);rl;};             i();};$             
+708 :                     (l,l);i(l);rl;};              ();};$              
+709 :                     l,l);i(l);rl;};               );};$               
+710 : TS_NOK/NS_NORULECHAIN
+710 : RESSTATE            
+710 :                     i(l,l);i(l);rl;};             E;};$               
+711 : E->i()M             i(l,l);i(l);rl;};             E;};$               
+711 : SAVESTATE:          31
+711 :                     i(l,l);i(l);rl;};             i()M;};$            
+712 :                     (l,l);i(l);rl;};              ()M;};$             
+713 :                     l,l);i(l);rl;};               )M;};$              
+714 : TS_NOK/NS_NORULECHAIN
+714 : RESSTATE            
+714 :                     i(l,l);i(l);rl;};             E;};$               
+715 : E->i(W)             i(l,l);i(l);rl;};             E;};$               
+715 : SAVESTATE:          31
+715 :                     i(l,l);i(l);rl;};             i(W);};$            
+716 :                     (l,l);i(l);rl;};              (W);};$             
+717 :                     l,l);i(l);rl;};               W);};$              
+718 : W->l                l,l);i(l);rl;};               W);};$              
+718 : SAVESTATE:          32
+718 :                     l,l);i(l);rl;};               l);};$              
+719 :                     ,l);i(l);rl;};                );};$               
+720 : TS_NOK/NS_NORULECHAIN
+720 : RESSTATE            
+720 :                     l,l);i(l);rl;};               W);};$              
+721 : W->lM               l,l);i(l);rl;};               W);};$              
+721 : SAVESTATE:          32
+721 :                     l,l);i(l);rl;};               lM);};$             
+722 :                     ,l);i(l);rl;};                M);};$              
+723 : TNS_NORULECHAIN/NS_NORULE
+723 : RESSTATE            
+723 :                     l,l);i(l);rl;};               W);};$              
+724 : W->l,W              l,l);i(l);rl;};               W);};$              
+724 : SAVESTATE:          32
+724 :                     l,l);i(l);rl;};               l,W);};$            
+725 :                     ,l);i(l);rl;};                ,W);};$             
+726 :                     l);i(l);rl;};                 W);};$              
+727 : W->l                l);i(l);rl;};                 W);};$              
+727 : SAVESTATE:          33
+727 :                     l);i(l);rl;};                 l);};$              
+728 :                     );i(l);rl;};                  );};$               
+729 :                     ;i(l);rl;};                   ;};$                
+730 :                     i(l);rl;};                    };$                 
+731 : TS_NOK/NS_NORULECHAIN
+731 : RESSTATE            
+731 :                     l);i(l);rl;};                 W);};$              
+732 : W->lM               l);i(l);rl;};                 W);};$              
+732 : SAVESTATE:          33
+732 :                     l);i(l);rl;};                 lM);};$             
+733 :                     );i(l);rl;};                  M);};$              
+734 : TNS_NORULECHAIN/NS_NORULE
+734 : RESSTATE            
+734 :                     l);i(l);rl;};                 W);};$              
+735 : W->l,W              l);i(l);rl;};                 W);};$              
+735 : SAVESTATE:          33
+735 :                     l);i(l);rl;};                 l,W);};$            
+736 :                     );i(l);rl;};                  ,W);};$             
+737 : TS_NOK/NS_NORULECHAIN
+737 : RESSTATE            
+737 :                     l);i(l);rl;};                 W);};$              
+738 : W->lM,W             l);i(l);rl;};                 W);};$              
+738 : SAVESTATE:          33
+738 :                     l);i(l);rl;};                 lM,W);};$           
+739 :                     );i(l);rl;};                  M,W);};$            
+740 : TNS_NORULECHAIN/NS_NORULE
+740 : RESSTATE            
+740 :                     l);i(l);rl;};                 W);};$              
+741 : TNS_NORULECHAIN/NS_NORULE
+741 : RESSTATE            
+741 :                     l,l);i(l);rl;};               W);};$              
+742 : W->lM,W             l,l);i(l);rl;};               W);};$              
+742 : SAVESTATE:          32
+742 :                     l,l);i(l);rl;};               lM,W);};$           
+743 :                     ,l);i(l);rl;};                M,W);};$            
+744 : TNS_NORULECHAIN/NS_NORULE
+744 : RESSTATE            
+744 :                     l,l);i(l);rl;};               W);};$              
+745 : TNS_NORULECHAIN/NS_NORULE
+745 : RESSTATE            
+745 :                     i(l,l);i(l);rl;};             E;};$               
+746 : E->i(W)M            i(l,l);i(l);rl;};             E;};$               
+746 : SAVESTATE:          31
+746 :                     i(l,l);i(l);rl;};             i(W)M;};$           
+747 :                     (l,l);i(l);rl;};              (W)M;};$            
+748 :                     l,l);i(l);rl;};               W)M;};$             
+749 : W->l                l,l);i(l);rl;};               W)M;};$             
+749 : SAVESTATE:          32
+749 :                     l,l);i(l);rl;};               l)M;};$             
+750 :                     ,l);i(l);rl;};                )M;};$              
+751 : TS_NOK/NS_NORULECHAIN
+751 : RESSTATE            
+751 :                     l,l);i(l);rl;};               W)M;};$             
+752 : W->lM               l,l);i(l);rl;};               W)M;};$             
+752 : SAVESTATE:          32
+752 :                     l,l);i(l);rl;};               lM)M;};$            
+753 :                     ,l);i(l);rl;};                M)M;};$             
+754 : TNS_NORULECHAIN/NS_NORULE
+754 : RESSTATE            
+754 :                     l,l);i(l);rl;};               W)M;};$             
+755 : W->l,W              l,l);i(l);rl;};               W)M;};$             
+755 : SAVESTATE:          32
+755 :                     l,l);i(l);rl;};               l,W)M;};$           
+756 :                     ,l);i(l);rl;};                ,W)M;};$            
+757 :                     l);i(l);rl;};                 W)M;};$             
+758 : W->l                l);i(l);rl;};                 W)M;};$             
+758 : SAVESTATE:          33
+758 :                     l);i(l);rl;};                 l)M;};$             
+759 :                     );i(l);rl;};                  )M;};$              
+760 :                     ;i(l);rl;};                   M;};$               
+761 : TNS_NORULECHAIN/NS_NORULE
+761 : RESSTATE            
+761 :                     l);i(l);rl;};                 W)M;};$             
+762 : W->lM               l);i(l);rl;};                 W)M;};$             
+762 : SAVESTATE:          33
+762 :                     l);i(l);rl;};                 lM)M;};$            
+763 :                     );i(l);rl;};                  M)M;};$             
+764 : TNS_NORULECHAIN/NS_NORULE
+764 : RESSTATE            
+764 :                     l);i(l);rl;};                 W)M;};$             
+765 : W->l,W              l);i(l);rl;};                 W)M;};$             
+765 : SAVESTATE:          33
+765 :                     l);i(l);rl;};                 l,W)M;};$           
+766 :                     );i(l);rl;};                  ,W)M;};$            
+767 : TS_NOK/NS_NORULECHAIN
+767 : RESSTATE            
+767 :                     l);i(l);rl;};                 W)M;};$             
+768 : W->lM,W             l);i(l);rl;};                 W)M;};$             
+768 : SAVESTATE:          33
+768 :                     l);i(l);rl;};                 lM,W)M;};$          
+769 :                     );i(l);rl;};                  M,W)M;};$           
+770 : TNS_NORULECHAIN/NS_NORULE
+770 : RESSTATE            
+770 :                     l);i(l);rl;};                 W)M;};$             
+771 : TNS_NORULECHAIN/NS_NORULE
+771 : RESSTATE            
+771 :                     l,l);i(l);rl;};               W)M;};$             
+772 : W->lM,W             l,l);i(l);rl;};               W)M;};$             
+772 : SAVESTATE:          32
+772 :                     l,l);i(l);rl;};               lM,W)M;};$          
+773 :                     ,l);i(l);rl;};                M,W)M;};$           
+774 : TNS_NORULECHAIN/NS_NORULE
+774 : RESSTATE            
+774 :                     l,l);i(l);rl;};               W)M;};$             
+775 : TNS_NORULECHAIN/NS_NORULE
+775 : RESSTATE            
+775 :                     i(l,l);i(l);rl;};             E;};$               
+776 : E->i                i(l,l);i(l);rl;};             E;};$               
+776 : SAVESTATE:          31
+776 :                     i(l,l);i(l);rl;};             i;};$               
+777 :                     (l,l);i(l);rl;};              ;};$                
+778 : TS_NOK/NS_NORULECHAIN
+778 : RESSTATE            
+778 :                     i(l,l);i(l);rl;};             E;};$               
+779 : E->iM               i(l,l);i(l);rl;};             E;};$               
+779 : SAVESTATE:          31
+779 :                     i(l,l);i(l);rl;};             iM;};$              
+780 :                     (l,l);i(l);rl;};              M;};$               
+781 : TNS_NORULECHAIN/NS_NORULE
+781 : RESSTATE            
+781 :                     i(l,l);i(l);rl;};             E;};$               
+782 : TNS_NORULECHAIN/NS_NORULE
+782 : RESSTATE            
+782 :                     pi(l,l);i(l);rl;};            N};$                
+783 : N->pE;N             pi(l,l);i(l);rl;};            N};$                
+783 : SAVESTATE:          30
+783 :                     pi(l,l);i(l);rl;};            pE;N};$             
+784 :                     i(l,l);i(l);rl;};             E;N};$              
+785 : E->i()              i(l,l);i(l);rl;};             E;N};$              
+785 : SAVESTATE:          31
+785 :                     i(l,l);i(l);rl;};             i();N};$            
+786 :                     (l,l);i(l);rl;};              ();N};$             
+787 :                     l,l);i(l);rl;};               );N};$              
+788 : TS_NOK/NS_NORULECHAIN
+788 : RESSTATE            
+788 :                     i(l,l);i(l);rl;};             E;N};$              
+789 : E->i()M             i(l,l);i(l);rl;};             E;N};$              
+789 : SAVESTATE:          31
+789 :                     i(l,l);i(l);rl;};             i()M;N};$           
+790 :                     (l,l);i(l);rl;};              ()M;N};$            
+791 :                     l,l);i(l);rl;};               )M;N};$             
+792 : TS_NOK/NS_NORULECHAIN
+792 : RESSTATE            
+792 :                     i(l,l);i(l);rl;};             E;N};$              
+793 : E->i(W)             i(l,l);i(l);rl;};             E;N};$              
+793 : SAVESTATE:          31
+793 :                     i(l,l);i(l);rl;};             i(W);N};$           
+794 :                     (l,l);i(l);rl;};              (W);N};$            
+795 :                     l,l);i(l);rl;};               W);N};$             
+796 : W->l                l,l);i(l);rl;};               W);N};$             
+796 : SAVESTATE:          32
+796 :                     l,l);i(l);rl;};               l);N};$             
+797 :                     ,l);i(l);rl;};                );N};$              
+798 : TS_NOK/NS_NORULECHAIN
+798 : RESSTATE            
+798 :                     l,l);i(l);rl;};               W);N};$             
+799 : W->lM               l,l);i(l);rl;};               W);N};$             
+799 : SAVESTATE:          32
+799 :                     l,l);i(l);rl;};               lM);N};$            
+800 :                     ,l);i(l);rl;};                M);N};$             
+801 : TNS_NORULECHAIN/NS_NORULE
+801 : RESSTATE            
+801 :                     l,l);i(l);rl;};               W);N};$             
+802 : W->l,W              l,l);i(l);rl;};               W);N};$             
+802 : SAVESTATE:          32
+802 :                     l,l);i(l);rl;};               l,W);N};$           
+803 :                     ,l);i(l);rl;};                ,W);N};$            
+804 :                     l);i(l);rl;};                 W);N};$             
+805 : W->l                l);i(l);rl;};                 W);N};$             
+805 : SAVESTATE:          33
+805 :                     l);i(l);rl;};                 l);N};$             
+806 :                     );i(l);rl;};                  );N};$              
+807 :                     ;i(l);rl;};                   ;N};$               
+808 :                     i(l);rl;};                    N};$                
+809 : N->i=E;             i(l);rl;};                    N};$                
+809 : SAVESTATE:          34
+809 :                     i(l);rl;};                    i=E;};$             
+810 :                     (l);rl;};                     =E;};$              
+811 : TS_NOK/NS_NORULECHAIN
+811 : RESSTATE            
+811 :                     i(l);rl;};                    N};$                
+812 : N->i=E;N            i(l);rl;};                    N};$                
+812 : SAVESTATE:          34
+812 :                     i(l);rl;};                    i=E;N};$            
+813 :                     (l);rl;};                     =E;N};$             
+814 : TS_NOK/NS_NORULECHAIN
+814 : RESSTATE            
+814 :                     i(l);rl;};                    N};$                
+815 : N->i();             i(l);rl;};                    N};$                
+815 : SAVESTATE:          34
+815 :                     i(l);rl;};                    i();};$             
+816 :                     (l);rl;};                     ();};$              
+817 :                     l);rl;};                      );};$               
+818 : TS_NOK/NS_NORULECHAIN
+818 : RESSTATE            
+818 :                     i(l);rl;};                    N};$                
+819 : N->i();N            i(l);rl;};                    N};$                
+819 : SAVESTATE:          34
+819 :                     i(l);rl;};                    i();N};$            
+820 :                     (l);rl;};                     ();N};$             
+821 :                     l);rl;};                      );N};$              
+822 : TS_NOK/NS_NORULECHAIN
+822 : RESSTATE            
+822 :                     i(l);rl;};                    N};$                
+823 : N->i(W);            i(l);rl;};                    N};$                
+823 : SAVESTATE:          34
+823 :                     i(l);rl;};                    i(W);};$            
+824 :                     (l);rl;};                     (W);};$             
+825 :                     l);rl;};                      W);};$              
+826 : W->l                l);rl;};                      W);};$              
+826 : SAVESTATE:          35
+826 :                     l);rl;};                      l);};$              
+827 :                     );rl;};                       );};$               
+828 :                     ;rl;};                        ;};$                
+829 :                     rl;};                         };$                 
+830 : TS_NOK/NS_NORULECHAIN
+830 : RESSTATE            
+830 :                     l);rl;};                      W);};$              
+831 : W->lM               l);rl;};                      W);};$              
+831 : SAVESTATE:          35
+831 :                     l);rl;};                      lM);};$             
+832 :                     );rl;};                       M);};$              
+833 : TNS_NORULECHAIN/NS_NORULE
+833 : RESSTATE            
+833 :                     l);rl;};                      W);};$              
+834 : W->l,W              l);rl;};                      W);};$              
+834 : SAVESTATE:          35
+834 :                     l);rl;};                      l,W);};$            
+835 :                     );rl;};                       ,W);};$             
+836 : TS_NOK/NS_NORULECHAIN
+836 : RESSTATE            
+836 :                     l);rl;};                      W);};$              
+837 : W->lM,W             l);rl;};                      W);};$              
+837 : SAVESTATE:          35
+837 :                     l);rl;};                      lM,W);};$           
+838 :                     );rl;};                       M,W);};$            
+839 : TNS_NORULECHAIN/NS_NORULE
+839 : RESSTATE            
+839 :                     l);rl;};                      W);};$              
+840 : TNS_NORULECHAIN/NS_NORULE
+840 : RESSTATE            
+840 :                     i(l);rl;};                    N};$                
+841 : N->i(W);N           i(l);rl;};                    N};$                
+841 : SAVESTATE:          34
+841 :                     i(l);rl;};                    i(W);N};$           
+842 :                     (l);rl;};                     (W);N};$            
+843 :                     l);rl;};                      W);N};$             
+844 : W->l                l);rl;};                      W);N};$             
+844 : SAVESTATE:          35
+844 :                     l);rl;};                      l);N};$             
+845 :                     );rl;};                       );N};$              
+846 :                     ;rl;};                        ;N};$               
+847 :                     rl;};                         N};$                
+848 : N->rE;              rl;};                         N};$                
+848 : SAVESTATE:          36
+848 :                     rl;};                         rE;};$              
+849 :                     l;};                          E;};$               
+850 : E->l                l;};                          E;};$               
+850 : SAVESTATE:          37
+850 :                     l;};                          l;};$               
+851 :                     ;};                           ;};$                
+852 :                     };                            };$                 
+853 :                     ;                             ;$                  
+854 :                                                   $                   
+855 : LENTA_END           
+856 : -------> NS_LENTA_END
+--------------------------------------------------------------
+Всего лексем 98, Синтаксический анализ выполнен без ошибок
+== ДЕРЕВО РАЗБОРА ==
+
+0   : S->Il;S             
+3   : S->:tfi(P);S        
+8   : P->t                
+11  : S->:tfi(P);S        
+16  : P->t,P              
+18  : P->t                
+21  : S->:tfi(P);S        
+26  : P->t,P              
+28  : P->t                
+31  : S->:tfi(P);S        
+36  : P->t,P              
+38  : P->t                
+41  : S->:tfi(P);S        
+46  : P->t                
+49  : S->m{N};            
+51  : N->ti;N             
+54  : N->i=E;N            
+56  : E->i(W)             
+58  : W->l,W              
+60  : W->l                
+63  : N->pE;N             
+64  : E->i                
+66  : N->pE;N             
+67  : E->i(W)             
+69  : W->i                
+72  : N->pE;N             
+73  : E->i(W)             
+75  : W->i,W              
+77  : W->l                
+80  : N->pE;N             
+81  : E->i(W)             
+83  : W->l,W              
+85  : W->l                
+88  : N->i(W);N           
+90  : W->l                
+93  : N->rE;              
+94  : E->l                
+==========================================================================================
+Семантический анализ выполнен без ошибок.
+Ассемблерный код успешно сгенерирован.
+
+=== КОМПИЛЯЦИЯ ЗАВЕРШЕНА УСПЕШНО ===

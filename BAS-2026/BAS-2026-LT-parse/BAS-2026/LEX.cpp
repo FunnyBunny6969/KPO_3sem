@@ -91,7 +91,7 @@ namespace LEX {
 			}
 
 			// 3. Строковые и символьные литералы
-			if (c == QM || c == '\'') {
+			if (c == QM) {
 				flushWord();
 				char quoteType = c;
 				currentWord += c;
