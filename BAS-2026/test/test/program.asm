@@ -25,39 +25,40 @@ __acrt_iob_func PROTO C :DWORD         ; Получение дескриптор
     fmt_in_s  BYTE "%hd", 0         ; Формат разбора short из строки (sscanf)
     V_$L1_0 SDWORD 10
     V_$L2_1 SDWORD 3
-    V_$L3_2_RAW BYTE 115, 0, 0
-    V_$L3_2 DWORD OFFSET V_$L3_2_RAW
-    V_$L4_3 SDWORD 0
+    V_$L3_2 SDWORD 1
+    V_$L4_3_RAW BYTE 115, 0, 0
+    V_$L4_3 DWORD OFFSET V_$L4_3_RAW
+    V_$L5_4 SDWORD 0
 
 .data
-    V_a_7 SDWORD 0
-    V_b_8 SDWORD 0
-    V_r_9 SDWORD 0
-    V_test_str_10 DWORD OFFSET EMPTY_STR
+    V_a_8 SDWORD 0
+    V_b_9 SDWORD 0
+    V_r_10 SDWORD 0
+    V_test_str_11 DWORD OFFSET EMPTY_STR
 
 .code
 
-F_calc_4 PROC P_ARG_0:SDWORD, P_ARG_1:SDWORD
-    LOCAL V_a_5:SDWORD
-    LOCAL V_b_6:SDWORD
+F_calc_5 PROC P_ARG_0:SDWORD, P_ARG_1:SDWORD
+    LOCAL V_a_6:SDWORD
+    LOCAL V_b_7:SDWORD
 
     mov eax, P_ARG_0
-    mov V_a_5, eax
+    mov V_a_6, eax
     mov eax, P_ARG_1
-    mov V_b_6, eax
+    mov V_b_7, eax
 
-    mov eax, V_a_5
+    mov eax, V_a_6
     push eax
-    mov eax, V_b_6
+    mov eax, V_b_7
     mov ebx, eax
     pop eax
     add ax, bx
     movsx eax, ax
     movsx eax, ax
-    jmp EXIT_F_calc_4_1
-EXIT_F_calc_4_1:
+    jmp EXIT_F_calc_5_1
+EXIT_F_calc_5_1:
     ret
-F_calc_4 ENDP
+F_calc_5 ENDP
 
 main PROC
     push 1251
@@ -67,30 +68,30 @@ main PROC
 
     mov eax, V_$L1_0
     movsx eax, ax
-    mov V_a_7, eax
+    mov V_a_8, eax
     mov eax, V_$L2_1
     movsx eax, ax
-    mov V_b_8, eax
-    mov eax, V_b_8
+    mov V_b_9, eax
+    mov eax, V_$L3_2
     push eax
-    mov eax, V_a_7
+    mov eax, V_a_8
     push eax
-    call F_calc_4
+    call F_calc_5
     movsx eax, ax
-    mov V_r_9, eax
-    mov eax, V_r_9
+    mov V_r_10, eax
+    mov eax, V_r_10
     push eax
     push OFFSET fmt_out_s
     call printf
     add esp, 8
-    mov eax, V_$L3_2
-    mov V_test_str_10, eax
-    mov eax, V_test_str_10
+    mov eax, V_$L4_3
+    mov V_test_str_11, eax
+    mov eax, V_test_str_11
     push eax
     push OFFSET fmt_out_t
     call printf
     add esp, 8
-    mov eax, V_$L4_3
+    mov eax, V_$L5_4
     movsx eax, ax
     jmp EXIT_main_2
 EXIT_main_2:

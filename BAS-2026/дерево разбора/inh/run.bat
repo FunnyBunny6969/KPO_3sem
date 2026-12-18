@@ -1,1 +1,1 @@
-py gen.py && py topdf.py && py topng.py
+py generate_tree_svg.py && py topdf.py && py topng.py

@@ -10,11 +10,11 @@ SetConsoleCP PROTO :DWORD           ; Установка кодовой стра
 SetConsoleOutputCP PROTO :DWORD     ; Установка кодовой страницы вывода (1251)
 
 ; --- Функции msvcrt.lib (соглашение C / cdecl для ввода-вывода и памяти) ---
-printf PROTO C :VARARG              ; Форматированный вывод в консоль (оператор print)
-fgets  PROTO C :DWORD, :DWORD, :DWORD ; Чтение всей строки до Enter в буфер (очистка буфера в get)
-sscanf PROTO C :VARARG              ; Парсинг числа short из прочитанного буфера в get
-malloc PROTO C :DWORD               ; Выделение 256 байт памяти под строку при вводе get
-__acrt_iob_func PROTO C :DWORD      ; Получение дескриптора потока stdin (вызов с 0)
+printf PROTO C :VARARG                 ; Форматированный вывод в консоль (оператор print)
+fgets  PROTO C :DWORD, :DWORD, :DWORD  ; Чтение всей строки до Enter в буфер (очистка буфера в get)
+sscanf PROTO C :VARARG                 ; Парсинг числа short из прочитанного буфера в get
+malloc PROTO C :DWORD                  ; Выделение 256 байт памяти под строку при вводе get
+__acrt_iob_func PROTO C :DWORD         ; Получение дескриптора потока stdin (вызов с 0)
 
 ; --- Внешние функции из импортированных библиотек ---
 power PROTO :SDWORD, :SDWORD
@@ -38,89 +38,89 @@ topolish PROTO :DWORD
     V_$L21_7 SDWORD -5
     V_$L23_8 SDWORD 10
     V_$L25_9 SDWORD -32768
-    V_$L26_10 SDWORD -26
-    V_$L27_11 DWORD 65
-    V_$L28_12_RAW BYTE 207, 240, 238, 226, 229, 240, 234, 224, 32, 234, 232, 240, 232, 235, 235, 232
+    V_$L27_10 SDWORD -26
+    V_$L28_11 DWORD 65
+    V_$L29_12_RAW BYTE 207, 240, 238, 226, 229, 240, 234, 224, 32, 234, 232, 240, 232, 235, 235, 232
         BYTE 246, 251, 44, 32, 242, 224, 225, 243, 235, 255, 246, 232, 232, 58, 9, 91
         BYTE 79, 75, 93, 10, 207, 229, 240, 229, 237, 238, 241, 32, 241, 242, 240, 238
         BYTE 234, 232, 32, 226, 251, 239, 238, 235, 237, 229, 237, 33, 0
-    V_$L28_12 DWORD OFFSET V_$L28_12_RAW
-    V_$L29_13_RAW BYTE 61, 61, 61, 32, 49, 46, 32, 210, 229, 241, 242, 32, 242, 232, 239, 238
+    V_$L29_12 DWORD OFFSET V_$L29_12_RAW
+    V_$L30_13_RAW BYTE 61, 61, 61, 32, 49, 46, 32, 210, 229, 241, 242, 32, 242, 232, 239, 238
         BYTE 226, 32, 228, 224, 237, 237, 251, 245, 32, 232, 32, 235, 232, 242, 229, 240
         BYTE 224, 235, 238, 226, 32, 61, 61, 61, 0
-    V_$L29_13 DWORD OFFSET V_$L29_13_RAW
-    V_$L30_14_RAW BYTE 209, 232, 236, 226, 238, 235, 252, 237, 224, 255, 32, 238, 246, 229, 237, 234
+    V_$L30_13 DWORD OFFSET V_$L30_13_RAW
+    V_$L31_14_RAW BYTE 209, 232, 236, 226, 238, 235, 252, 237, 224, 255, 32, 238, 246, 229, 237, 234
         BYTE 224, 58, 32, 0
-    V_$L30_14 DWORD OFFSET V_$L30_14_RAW
-    V_$L31_15_RAW BYTE 204, 232, 237, 232, 236, 224, 235, 252, 237, 251, 233, 32, 115, 104, 111, 114
+    V_$L31_14 DWORD OFFSET V_$L31_14_RAW
+    V_$L32_15_RAW BYTE 204, 232, 237, 232, 236, 224, 235, 252, 237, 251, 233, 32, 115, 104, 111, 114
         BYTE 116, 32, 40, 45, 51, 50, 55, 54, 56, 41, 58, 32, 0
-    V_$L31_15 DWORD OFFSET V_$L31_15_RAW
-    V_$L32_16_RAW BYTE 216, 229, 241, 242, 237, 224, 228, 246, 224, 242, 229, 240, 232, 247, 237, 251
+    V_$L32_15 DWORD OFFSET V_$L32_15_RAW
+    V_$L33_16_RAW BYTE 216, 229, 241, 242, 237, 224, 228, 246, 224, 242, 229, 240, 232, 247, 237, 251
         BYTE 233, 32, 235, 232, 242, 229, 240, 224, 235, 32, 40, 45, 48, 120, 48, 48
         BYTE 49, 65, 32, 61, 32, 45, 50, 54, 41, 58, 32, 0
-    V_$L32_16 DWORD OFFSET V_$L32_16_RAW
-    V_$L34_17 SDWORD 15
-    V_$L35_18 SDWORD 4
-    V_$L37_19 SDWORD 254
-    V_$L39_20 SDWORD 8
-    V_$L40_21_RAW BYTE 61, 61, 61, 32, 50, 46, 32, 208, 229, 231, 243, 235, 252, 242, 224, 242
+    V_$L33_16 DWORD OFFSET V_$L33_16_RAW
+    V_$L35_17 SDWORD 15
+    V_$L36_18 SDWORD 4
+    V_$L38_19 SDWORD 254
+    V_$L40_20 SDWORD 8
+    V_$L41_21_RAW BYTE 61, 61, 61, 32, 50, 46, 32, 208, 229, 231, 243, 235, 252, 242, 224, 242
         BYTE 32, 241, 235, 238, 230, 237, 238, 227, 238, 32, 226, 251, 240, 224, 230, 229
         BYTE 237, 232, 255, 32, 40, 238, 230, 232, 228, 224, 229, 242, 241, 255, 32, 50
         BYTE 57, 41, 32, 61, 61, 61, 0
-    V_$L40_21 DWORD OFFSET V_$L40_21_RAW
-    V_$L42_22 SDWORD 6
-    V_$L43_23_RAW BYTE 40, 97, 32, 43, 32, 98, 41, 32, 42, 32, 40, 99, 32, 45, 32, 50
+    V_$L41_21 DWORD OFFSET V_$L41_21_RAW
+    V_$L43_22 SDWORD 6
+    V_$L44_23_RAW BYTE 40, 97, 32, 43, 32, 98, 41, 32, 42, 32, 40, 99, 32, 45, 32, 50
         BYTE 41, 32, 47, 32, 126, 100, 0
-    V_$L43_23 DWORD OFFSET V_$L43_23_RAW
-    V_$L44_24_RAW BYTE 61, 61, 61, 32, 51, 46, 32, 209, 242, 224, 237, 228, 224, 240, 242, 237
+    V_$L44_23 DWORD OFFSET V_$L44_23_RAW
+    V_$L45_24_RAW BYTE 61, 61, 61, 32, 51, 46, 32, 209, 242, 224, 237, 228, 224, 240, 242, 237
         BYTE 224, 255, 32, 225, 232, 225, 235, 232, 238, 242, 229, 234, 224, 32, 40, 112
         BYTE 111, 119, 101, 114, 44, 32, 105, 116, 111, 115, 44, 32, 116, 111, 112, 111
         BYTE 108, 105, 115, 104, 41, 32, 61, 61, 61, 0
-    V_$L44_24 DWORD OFFSET V_$L44_24_RAW
-    V_$L45_25_RAW BYTE 50, 32, 226, 32, 241, 242, 229, 239, 229, 237, 232, 32, 54, 32, 40, 241
+    V_$L45_24 DWORD OFFSET V_$L45_24_RAW
+    V_$L46_25_RAW BYTE 50, 32, 226, 32, 241, 242, 229, 239, 229, 237, 232, 32, 54, 32, 40, 241
         BYTE 242, 240, 238, 234, 238, 233, 32, 247, 229, 240, 229, 231, 32, 105, 116, 111
         BYTE 115, 41, 58, 32, 0
-    V_$L45_25 DWORD OFFSET V_$L45_25_RAW
-    V_$L46_26_RAW BYTE 206, 225, 240, 224, 242, 237, 224, 255, 32, 239, 238, 235, 252, 241, 234, 224
+    V_$L46_25 DWORD OFFSET V_$L46_25_RAW
+    V_$L47_26_RAW BYTE 206, 225, 240, 224, 242, 237, 224, 255, 32, 239, 238, 235, 252, 241, 234, 224
         BYTE 255, 32, 231, 224, 239, 232, 241, 252, 58, 32, 0
-    V_$L46_26 DWORD OFFSET V_$L46_26_RAW
-    V_$L47_27 SDWORD 7
-    V_$L52_28_RAW BYTE 61, 61, 61, 32, 52, 46, 32, 208, 229, 234, 243, 240, 241, 232, 255, 44
+    V_$L47_26 DWORD OFFSET V_$L47_26_RAW
+    V_$L48_27 SDWORD 7
+    V_$L53_28_RAW BYTE 61, 61, 61, 32, 52, 46, 32, 208, 229, 234, 243, 240, 241, 232, 255, 44
         BYTE 32, 241, 240, 224, 226, 237, 229, 237, 232, 255, 32, 232, 32, 226, 235, 238
         BYTE 230, 229, 237, 237, 251, 229, 32, 246, 232, 234, 235, 251, 32, 61, 61, 61, 0
-    V_$L52_28 DWORD OFFSET V_$L52_28_RAW
-    V_$L53_29_RAW BYTE 102, 105, 98, 40, 55, 41, 32, 40, 238, 230, 232, 228, 224, 229, 242, 241
+    V_$L53_28 DWORD OFFSET V_$L53_28_RAW
+    V_$L54_29_RAW BYTE 102, 105, 98, 40, 55, 41, 32, 40, 238, 230, 232, 228, 224, 229, 242, 241
         BYTE 255, 32, 49, 51, 41, 58, 32, 0
-    V_$L53_29 DWORD OFFSET V_$L53_29_RAW
-    V_$L54_30_RAW BYTE 207, 240, 238, 233, 228, 229, 237, 238, 32, 241, 240, 224, 226, 237, 229, 237
+    V_$L54_29 DWORD OFFSET V_$L54_29_RAW
+    V_$L55_30_RAW BYTE 207, 240, 238, 233, 228, 229, 237, 238, 32, 241, 240, 224, 226, 237, 229, 237
         BYTE 232, 233, 32, 40, 238, 230, 232, 228, 224, 229, 242, 241, 255, 32, 54, 41
         BYTE 58, 32, 0
-    V_$L54_30 DWORD OFFSET V_$L54_30_RAW
-    V_$L55_31_RAW BYTE 202, 238, 237, 242, 240, 238, 235, 252, 237, 224, 255, 32, 241, 243, 236, 236
+    V_$L55_30 DWORD OFFSET V_$L55_30_RAW
+    V_$L56_31_RAW BYTE 202, 238, 237, 242, 240, 238, 235, 252, 237, 224, 255, 32, 241, 243, 236, 236
         BYTE 224, 32, 226, 235, 238, 230, 229, 237, 237, 251, 245, 32, 246, 232, 234, 235
         BYTE 238, 226, 32, 40, 238, 230, 232, 228, 224, 229, 242, 241, 255, 32, 51, 51
         BYTE 51, 41, 58, 32, 0
-    V_$L55_31 DWORD OFFSET V_$L55_31_RAW
-    V_$L56_32_RAW BYTE 61, 61, 61, 32, 53, 46, 32, 210, 229, 241, 242, 32, 226, 226, 238, 228
+    V_$L56_31 DWORD OFFSET V_$L56_31_RAW
+    V_$L57_32_RAW BYTE 61, 61, 61, 32, 53, 46, 32, 210, 229, 241, 242, 32, 226, 226, 238, 228
         BYTE 224, 32, 40, 115, 104, 111, 114, 116, 44, 32, 99, 104, 97, 114, 44, 32
         BYTE 115, 116, 114, 105, 110, 103, 41, 32, 61, 61, 61, 0
-    V_$L56_32 DWORD OFFSET V_$L56_32_RAW
-    V_$L57_33_RAW BYTE 194, 226, 229, 228, 232, 242, 229, 32, 246, 229, 235, 238, 229, 32, 247, 232
+    V_$L57_32 DWORD OFFSET V_$L57_32_RAW
+    V_$L58_33_RAW BYTE 194, 226, 229, 228, 232, 242, 229, 32, 246, 229, 235, 238, 229, 32, 247, 232
         BYTE 241, 235, 238, 32, 40, 115, 104, 111, 114, 116, 41, 58, 32, 0
-    V_$L57_33 DWORD OFFSET V_$L57_33_RAW
-    V_$L58_34_RAW BYTE 215, 232, 241, 235, 238, 32, 43, 32, 49, 48, 32, 61, 32, 0
-    V_$L58_34 DWORD OFFSET V_$L58_34_RAW
-    V_$L60_35_RAW BYTE 194, 226, 229, 228, 232, 242, 229, 32, 238, 228, 232, 237, 32, 241, 232, 236
+    V_$L58_33 DWORD OFFSET V_$L58_33_RAW
+    V_$L59_34_RAW BYTE 215, 232, 241, 235, 238, 32, 43, 32, 49, 48, 32, 61, 32, 0
+    V_$L59_34 DWORD OFFSET V_$L59_34_RAW
+    V_$L61_35_RAW BYTE 194, 226, 229, 228, 232, 242, 229, 32, 238, 228, 232, 237, 32, 241, 232, 236
         BYTE 226, 238, 235, 32, 40, 99, 104, 97, 114, 41, 58, 32, 0
-    V_$L60_35 DWORD OFFSET V_$L60_35_RAW
-    V_$L61_36_RAW BYTE 209, 232, 236, 226, 238, 235, 58, 32, 0
-    V_$L61_36 DWORD OFFSET V_$L61_36_RAW
-    V_$L62_37_RAW BYTE 194, 226, 229, 228, 232, 242, 229, 32, 241, 242, 240, 238, 234, 243, 32, 241
+    V_$L61_35 DWORD OFFSET V_$L61_35_RAW
+    V_$L62_36_RAW BYTE 209, 232, 236, 226, 238, 235, 58, 32, 0
+    V_$L62_36 DWORD OFFSET V_$L62_36_RAW
+    V_$L63_37_RAW BYTE 194, 226, 229, 228, 232, 242, 229, 32, 241, 242, 240, 238, 234, 243, 32, 241
         BYTE 32, 239, 240, 238, 225, 229, 235, 224, 236, 232, 32, 40, 115, 116, 114, 105
         BYTE 110, 103, 41, 58, 32, 0
-    V_$L62_37 DWORD OFFSET V_$L62_37_RAW
-    V_$L63_38_RAW BYTE 209, 242, 240, 238, 234, 224, 58, 32, 0
-    V_$L63_38 DWORD OFFSET V_$L63_38_RAW
+    V_$L63_37 DWORD OFFSET V_$L63_37_RAW
+    V_$L64_38_RAW BYTE 209, 242, 240, 238, 234, 224, 58, 32, 0
+    V_$L64_38 DWORD OFFSET V_$L64_38_RAW
 
 .data
     V_dec_min_56 SDWORD 0
@@ -554,14 +554,23 @@ main PROC
     mov eax, V_$L25_9
     movsx eax, ax
     mov V_dec_min_56, eax
-    mov eax, V_$L26_10
+    mov eax, V_dec_min_56
+    push eax
+    mov eax, V_$L4_2
+    mov ebx, eax
+    pop eax
+    sub ax, bx
+    movsx eax, ax
+    movsx eax, ax
+    mov V_dec_min_56, eax
+    mov eax, V_$L27_10
     movsx eax, ax
     mov V_hex_val_57, eax
-    mov eax, V_$L27_11
+    mov eax, V_$L28_11
     mov V_grade_64, eax
-    mov eax, V_$L28_12
+    mov eax, V_$L29_12
     mov V_text_info_66, eax
-    mov eax, V_$L29_13
+    mov eax, V_$L30_13
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -571,7 +580,7 @@ main PROC
     push OFFSET fmt_out_t
     call printf
     add esp, 8
-    mov eax, V_$L30_14
+    mov eax, V_$L31_14
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -581,7 +590,7 @@ main PROC
     push OFFSET fmt_out_c
     call printf
     add esp, 8
-    mov eax, V_$L31_15
+    mov eax, V_$L32_15
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -591,7 +600,7 @@ main PROC
     push OFFSET fmt_out_s
     call printf
     add esp, 8
-    mov eax, V_$L32_16
+    mov eax, V_$L33_16
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -603,13 +612,13 @@ main PROC
     add esp, 8
     mov eax, V_$L21_7
     push eax
-    mov eax, V_$L34_17
+    mov eax, V_$L35_17
     mov ebx, eax
     pop eax
     add ax, bx
     movsx eax, ax
     push eax
-    mov eax, V_$L35_18
+    mov eax, V_$L36_18
     push eax
     mov eax, V_$L4_2
     mov ebx, eax
@@ -621,7 +630,7 @@ main PROC
     imul bx
     movsx eax, ax
     push eax
-    mov eax, V_$L37_19
+    mov eax, V_$L38_19
     not ax
     movsx eax, ax
     push eax
@@ -635,14 +644,14 @@ main PROC
     add ax, bx
     movsx eax, ax
     push eax
-    mov eax, V_$L39_20
+    mov eax, V_$L40_20
     mov ebx, eax
     pop eax
     or ax, bx
     movsx eax, ax
     movsx eax, ax
     mov V_expr_res_58, eax
-    mov eax, V_$L40_21
+    mov eax, V_$L41_21
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -652,7 +661,7 @@ main PROC
     push OFFSET fmt_out_s
     call printf
     add esp, 8
-    mov eax, V_$L42_22
+    mov eax, V_$L43_22
     push eax
     mov eax, V_$L4_2
     push eax
@@ -663,16 +672,16 @@ main PROC
     push eax
     call itos
     mov V_num_as_str_67, eax
-    mov eax, V_$L43_23
+    mov eax, V_$L44_23
     push eax
     call topolish
     mov V_polish_res_68, eax
-    mov eax, V_$L44_24
+    mov eax, V_$L45_24
     push eax
     push OFFSET fmt_out_t
     call printf
     add esp, 8
-    mov eax, V_$L45_25
+    mov eax, V_$L46_25
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -682,7 +691,7 @@ main PROC
     push OFFSET fmt_out_t
     call printf
     add esp, 8
-    mov eax, V_$L46_26
+    mov eax, V_$L47_26
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -692,7 +701,7 @@ main PROC
     push OFFSET fmt_out_t
     call printf
     add esp, 8
-    mov eax, V_$L47_27
+    mov eax, V_$L48_27
     push eax
     call F_fib_42
     movsx eax, ax
@@ -711,12 +720,12 @@ main PROC
     call F_calc_checksum_45
     movsx eax, ax
     mov V_chk_sum_62, eax
-    mov eax, V_$L52_28
+    mov eax, V_$L53_28
     push eax
     push OFFSET fmt_out_t
     call printf
     add esp, 8
-    mov eax, V_$L53_29
+    mov eax, V_$L54_29
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -726,7 +735,7 @@ main PROC
     push OFFSET fmt_out_s
     call printf
     add esp, 8
-    mov eax, V_$L54_30
+    mov eax, V_$L55_30
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -736,7 +745,7 @@ main PROC
     push OFFSET fmt_out_s
     call printf
     add esp, 8
-    mov eax, V_$L55_31
+    mov eax, V_$L56_31
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -746,12 +755,12 @@ main PROC
     push OFFSET fmt_out_s
     call printf
     add esp, 8
-    mov eax, V_$L56_32
+    mov eax, V_$L57_32
     push eax
     push OFFSET fmt_out_t
     call printf
     add esp, 8
-    mov eax, V_$L57_33
+    mov eax, V_$L58_33
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -792,7 +801,7 @@ TRIM_DONE_50:
     add esp, 12
     movsx eax, WORD PTR V_user_num_63
     mov V_user_num_63, eax
-    mov eax, V_$L58_34
+    mov eax, V_$L59_34
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -808,7 +817,7 @@ TRIM_DONE_50:
     push OFFSET fmt_out_s
     call printf
     add esp, 8
-    mov eax, V_$L60_35
+    mov eax, V_$L61_35
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -842,7 +851,7 @@ zeroTRIM_LOOP_51:
 TRIM_DONE_52:
     movzx eax, BYTE PTR [esi]
     mov V_user_char_65, eax
-    mov eax, V_$L61_36
+    mov eax, V_$L62_36
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -852,7 +861,7 @@ TRIM_DONE_52:
     push OFFSET fmt_out_c
     call printf
     add esp, 8
-    mov eax, V_$L62_37
+    mov eax, V_$L63_37
     push eax
     push OFFSET fmt_out_t
     call printf
@@ -885,7 +894,7 @@ zeroTRIM_LOOP_53:
     mov BYTE PTR [edi], 0
 TRIM_DONE_54:
     mov V_user_str_69, esi
-    mov eax, V_$L63_38
+    mov eax, V_$L64_38
     push eax
     push OFFSET fmt_out_t
     call printf
