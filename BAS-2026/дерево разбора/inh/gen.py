@@ -15,6 +15,114 @@ MIN_KEPT = 45
 MIN_TAIL = 45
 
 
+MAX_PAGE_W = 1120.0   # максимальная ширина листа (px), например A4/альбом
+MAX_PAGE_H = 790.0    # максимальная высота листа (px)
+
+
+def clone_subtree(node, parent=None):
+    """Глубокая копия поддерева, чтобы не портить исходные ссылки."""
+    copy = Node(node.label, node.pos, parent=parent)
+    for ch in node.children:
+        copy.children.append(clone_subtree(ch, parent=copy))
+    return copy
+
+
+def count_subtree(node):
+    return 1 + sum(count_subtree(ch) for ch in node.children)
+
+
+def measure_layout(root):
+    """Возвращает (floors, width, height) для текущего дерева."""
+    floors = collect_floors(root)
+    init_floor_positions(floors)
+    resolve_layer_by_layer(floors)
+
+    all_nodes = [n for row in floors for n in row]
+    min_x = min((n.x for n in all_nodes), default=0.0)
+    min_y = min((n.y for n in all_nodes), default=0.0)
+    max_x = max((n.x for n in all_nodes), default=0.0)
+    max_y = max((n.y for n in all_nodes), default=0.0)
+
+    margin = 24.0
+    width = (max_x - min_x) + 2.0 * (margin + R)
+    height = (max_y - min_y) + 2.0 * (margin + R)
+    return floors, width, height
+
+
+def find_single_cut_node(root, floors, max_h):
+    """
+    Выбирает 1 узел с потомками для переноса на следующий лист.
+    Приоритет: узлы на границе допустимой высоты с наибольшим поддеревом.
+    """
+    candidates = []
+    for row in floors:
+        for node in row:
+            if node is root:
+                continue
+            if not node.children:
+                continue
+            # Кандидат должен помещаться на текущем листе по высоте
+            if node.y + 2.0 * R <= max_h:
+                candidates.append((node.floor, count_subtree(node), node))
+
+    if not candidates:
+        # Если даже первый этаж слишком высокий — берём самого тяжелого ребёнка корня
+        heavy = [ch for ch in root.children if ch.children]
+        if heavy:
+            return max(heavy, key=count_subtree)
+        return None
+
+    # Берём узел с самым большим поддеревом (при равенстве — ниже по этажу)
+    candidates.sort(key=lambda item: (item[1], item[0]), reverse=True)
+    return candidates[0][2]
+
+
+def split_tree_into_pages(root, max_w=MAX_PAGE_W, max_h=MAX_PAGE_H, out_prefix="tree_page"):
+    """
+    Режет дерево на последовательность листов: на каждом листе ровно 1 переход дальше.
+    Сохраняет tree_page_1.svg, tree_page_2.svg, ...
+    """
+    curr_root = clone_subtree(root)
+    page_num = 1
+    results = []
+
+    while True:
+        floors, w, h = measure_layout(curr_root)
+
+        if w <= max_w and h <= max_h:
+            out_path = f"{out_prefix}_{page_num}.svg"
+            render_svg(floors, out_path)
+            results.append((page_num, out_path, w, h, None))
+            break
+
+        cut_node = find_single_cut_node(curr_root, floors, max_h)
+        if cut_node is None:
+            # Резать больше нечего — сохраняем как есть
+            out_path = f"{out_prefix}_{page_num}.svg"
+            render_svg(floors, out_path)
+            results.append((page_num, out_path, w, h, None))
+            break
+
+        # Копия для следующего листа (начиная с cut_node)
+        next_root = clone_subtree(cut_node, parent=None)
+        next_page = page_num + 1
+
+        # На текущем листе оставляем cut_node как переход на следующий лист
+        cut_node.children = []
+        cut_node.label = f"{cut_node.label}→{next_page}"
+
+        # Пересчитываем текущий лист уже без отрезанного поддерева и сохраняем
+        page_floors, pw, ph = measure_layout(curr_root)
+        out_path = f"{out_prefix}_{page_num}.svg"
+        render_svg(page_floors, out_path)
+        results.append((page_num, out_path, pw, ph, next_page))
+
+        curr_root = next_root
+        page_num = next_page
+
+    return results
+
+
 class Node:
     def __init__(self, label, pos=""):
         self.label = label
